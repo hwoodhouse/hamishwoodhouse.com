@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="intro">
+    <h1>{{ SITENAME }}</h1>
+    {% for p in pages if p.slug == 'about' %}
+      {{ p.content }}
+    {% endfor %}
+  </section>
+
+  <section class="posts">
+    <h2>Writing</h2>
+    <ul class="post-list">
+      {% for article in articles %}
+        <li class="post-list-item">
+          <a class="post-list-link" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+          <time class="post-list-date" datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+          {% if article.summary %}<p class="post-list-summary">{{ article.summary|striptags }}</p>{% endif %}
+        </li>
+      {% else %}
+        <li class="post-list-item">Nothing published yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

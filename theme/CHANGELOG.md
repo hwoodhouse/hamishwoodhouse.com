@@ -1,0 +1,7 @@
+# Theme changelog
+
+One line per night, newest last. The retheme agent appends to this and reads it
+back to avoid repeating recent directions.
+
+- 2026-07-20 — Starter theme. Plain system-font layout, single measure column,
+  light/dark via `prefers-color-scheme`. Structure over style; raw material.

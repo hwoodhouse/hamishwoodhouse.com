@@ -1,0 +1,174 @@
+/* ---------------------------------------------------------------------------
+   Starter theme — deliberately plain.
+
+   This file is rewritten every night by the retheme agent. It is structured
+   rather than styled: custom properties up top, then one block per region of
+   the page, so a redesign has obvious handles to grab.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --ink: #1a1a1a;
+  --ink-muted: #56585c;
+  --bg: #fdfdfc;
+  --accent: #14507d;
+  --rule: #d9d7d2;
+
+  --measure: 38rem;
+  --gap: 1.5rem;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececea;
+    --ink-muted: #a8a8a4;
+    --bg: #16171a;
+    --accent: #7fb8e6;
+    --rule: #34363b;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 var(--gap);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Visible only when focused — keyboard users get a way past the nav. */
+.skip-link {
+  position: absolute;
+  left: -100vw;
+}
+.skip-link:focus {
+  left: var(--gap);
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* --- Regions ------------------------------------------------------------- */
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem var(--gap);
+  padding: var(--gap) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.site-main { padding: calc(var(--gap) * 1.5) 0; }
+
+.site-footer {
+  padding: var(--gap) 0 calc(var(--gap) * 2);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+/* --- Typography ---------------------------------------------------------- */
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 2rem 0 0.5rem;
+}
+h1 { font-size: 1.75rem; margin-top: 0; }
+h2 { font-size: 1.3125rem; }
+h3 { font-size: 1.0625rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+
+a { color: var(--accent); }
+a:hover { text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code, pre { font-family: var(--font-mono); font-size: 0.9375em; }
+pre {
+  padding: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+}
+
+blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-muted);
+}
+
+img { max-width: 100%; height: auto; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* --- Post lists ---------------------------------------------------------- */
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+
+.post-list-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.post-list-item:last-child { border-bottom: 0; }
+
+.post-list-link {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.post-list-date,
+.post-date {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.post-list-summary { margin: 0.375rem 0 0; color: var(--ink-muted); }
+
+/* --- Single post / page -------------------------------------------------- */
+
+.post-header, .page-header { margin-bottom: var(--gap); }
+
+.post-nav {
+  margin-top: calc(var(--gap) * 2);
+  padding-top: var(--gap);
+  border-top: 1px solid var(--rule);
+}

@@ -1,0 +1,66 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Callable so the nightly retheme can publish directly. A push made with
+  # GITHUB_TOKEN does NOT trigger other workflows, so the nightly job cannot
+  # rely on its own commit firing the `push` trigger above.
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build site
+        env:
+          # Absolute so the Atom feed is valid. Override with a SITE_URL repo
+          # variable while testing on <user>.github.io, before DNS is live.
+          SITEURL: ${{ vars.SITE_URL || 'https://hamishwoodhouse.com' }}
+        run: python -m pelican content -o output -s pelicanconf.py
+
+      - name: Fold archived days into the site
+        run: |
+          mkdir -p output/archive
+          if [ -d archive ]; then
+            cp -r archive/. output/archive/
+          fi
+          echo "Archived days: $(find output/archive -maxdepth 1 -type d | tail -n +2 | wc -l)"
+
+      - name: Add CNAME
+        run: echo "hamishwoodhouse.com" > output/CNAME
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

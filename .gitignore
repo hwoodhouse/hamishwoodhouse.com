@@ -1,0 +1,7 @@
+output/
+.validate-output/
+.venv/
+__pycache__/
+*.pyc
+prompts/_override.md
+.DS_Store
