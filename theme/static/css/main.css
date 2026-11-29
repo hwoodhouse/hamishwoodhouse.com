@@ -1,70 +1,82 @@
 /* ---------------------------------------------------------------------------
-   Starter theme — deliberately plain.
+   Instrument Panel — phosphor display on dark glass.
 
-   This file is rewritten every night by the retheme agent. It is structured
-   rather than styled: custom properties up top, then one block per region of
-   the page, so a redesign has obvious handles to grab.
+   Near-black field with faint coordinate grid. Monospace everywhere.
+   Amber phosphor headings, steel for body, golden-orange for datums.
+   Post cards are instrument readouts with status-bracket headers.
    --------------------------------------------------------------------------- */
 
 :root {
-  --ink: #1a1a1a;
-  --ink-muted: #56585c;
-  --bg: #fdfdfc;
-  --accent: #14507d;
-  --rule: #d9d7d2;
+  --ink:       #f5deb3;        /* wheat phosphor glow */
+  --ink-strong:#ffcc44;        /* bright amber for headings */
+  --ink-muted: #7a8a99;        /* steel-blue secondary */
+  --datum:     #ffb347;        /* golden-orange for dates/metadata */
+  --bg:        #0b0d10;        /* near-black glass */
+  --grid:      rgba(180, 210, 240, 0.06);  /* faint coordinate cross */
+  --border:    #ffb347;        /* instrument-panel rule colour */
+  --badge-bg:  rgba(255, 179, 71, 0.08);
+  --card-bg:   #111519;        /* instrument panel */
+  --radius:    0;             /* strict geometry — zero rounding */
 
-  --measure: 38rem;
-  --gap: 1.5rem;
-
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --measure:  48rem;           /* wider measure for wide monitors */
+  --gap:      1.5rem;
+  --font-mono: "SF Mono", "Cascadia Code", "Fira Code", "JetBrains Mono",
+               ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #ececea;
-    --ink-muted: #a8a8a4;
-    --bg: #16171a;
-    --accent: #7fb8e6;
-    --rule: #34363b;
-  }
+/* --- Background grid ----------------------------------------------------- */
+
+html, body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* --- Reset & base -------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  margin: 0;
-  padding: 0 var(--gap);
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   line-height: 1.65;
+  color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Visible only when focused — keyboard users get a way past the nav. */
+/* --- Skip link ----------------------------------------------------------- */
+
 .skip-link {
   position: absolute;
   left: -100vw;
-}
-.skip-link:focus {
-  left: var(--gap);
   top: 0.5rem;
   z-index: 10;
   padding: 0.5rem 0.75rem;
-  background: var(--accent);
+  background: var(--ink-strong);
   color: var(--bg);
+  font: inherit;
+  text-decoration: none;
 }
+.skip-link:focus { left: var(--gap); }
 
-/* --- Regions ------------------------------------------------------------- */
+/* --- Layout regions ------------------------------------------------------ */
 
 .site-header,
 .site-main,
 .site-footer {
   max-width: var(--measure);
   margin-inline: auto;
+  padding-inline: var(--gap);
 }
+
+.site-main { padding-block: calc(var(--gap) * 2); }
+.site-footer { padding-bottom: calc(var(--gap) * 3); }
+
+/* --- Header: instrument bezel ------------------------------------------- */
 
 .site-header {
   display: flex;
@@ -72,103 +84,277 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem var(--gap);
-  padding: var(--gap) 0;
-  border-bottom: 1px solid var(--rule);
+  padding-top: var(--gap);
+  padding-bottom: 0;
+  border-bottom: 2px solid var(--border);
+  min-height: 3rem;
 }
 
 .site-title {
-  font-size: 1.125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--ink-strong);
   text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Subtle phosphor glow on the title */
+  text-shadow: 0 0 8px rgba(255, 204, 68, 0.35);
 }
+.site-title:hover { text-shadow: 0 0 12px rgba(255, 204, 68, 0.6); }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
 }
+.site-nav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--ink-strong);
+  text-shadow: 0 0 6px rgba(255, 204, 68, 0.4);
+}
 
-.site-main { padding: calc(var(--gap) * 1.5) 0; }
+/* --- Footer ------------------------------------------------------------ */
 
 .site-footer {
-  padding: var(--gap) 0 calc(var(--gap) * 2);
-  border-top: 1px solid var(--rule);
+  border-top: 1px dashed var(--grid);
   color: var(--ink-muted);
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
+.site-footer a { color: var(--datum); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
 
 /* --- Typography ---------------------------------------------------------- */
 
 h1, h2, h3 {
+  color: var(--ink-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
-  margin: 2rem 0 0.5rem;
 }
-h1 { font-size: 1.75rem; margin-top: 0; }
-h2 { font-size: 1.3125rem; }
-h3 { font-size: 1.0625rem; }
+h1 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 1rem;
+  border-left: 3px solid var(--border);
+  padding-left: 0.75rem;
+}
+h2 {
+  font-size: 1.125rem;
+  margin: 2rem 0 1rem;
+}
+h3 { font-size: 0.9375rem; margin: 1.5rem 0 0.5rem; }
 
 p, ul, ol { margin: 0 0 1rem; }
+p { line-height: 1.7; }
 
-a { color: var(--accent); }
-a:hover { text-decoration: none; }
+/* Links — amber underlines */
+
+a {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 204, 68, 0.4);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s ease;
+}
+a:hover { text-decoration-color: var(--ink-strong); }
+
+/* Focus-visible: amber ring */
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink-strong);
   outline-offset: 2px;
 }
 
-code, pre { font-family: var(--font-mono); font-size: 0.9375em; }
-pre {
-  padding: 0.75rem;
-  overflow-x: auto;
-  border: 1px solid var(--rule);
-  border-radius: 0.25rem;
+/* Inline code and preformatted */
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
+pre {
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: var(--card-bg);
+  border-left: 3px solid var(--datum);
+  border-radius: 0;
+}
+code {
+  background: var(--badge-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 0;
+}
+
+/* Blockquote: datum margin note */
 
 blockquote {
   margin: 0 0 1rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--rule);
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 2px solid var(--ink-muted);
   color: var(--ink-muted);
+  font-style: italic;
 }
 
-img { max-width: 100%; height: auto; }
+/* Images */
 
-hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+img { max-width: 100%; height: auto; display: block; }
 
-/* --- Post lists ---------------------------------------------------------- */
+/* Horizontal rule */
 
-.post-list { list-style: none; margin: 0; padding: 0; }
-
-.post-list-item {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--rule);
+hr {
+  border: 0;
+  border-top: 1px solid var(--grid);
+  margin: 2.5rem 0;
 }
-.post-list-item:last-child { border-bottom: 0; }
 
-.post-list-link {
+/* Scrollbar: slim amber */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--ink-muted); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--datum); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Post list: grid of instrument panels ------------------------------- */
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-grid-item {
+  background: var(--card-bg);
+  border: 1px solid var(--grid);
+  padding: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.post-grid-item:hover,
+.post-grid-item:focus-within {
+  border-color: var(--border);
+  box-shadow: 0 0 12px rgba(255, 179, 71, 0.12);
+}
+
+/* Instrument header: [ TITLE …  DD.MM.YY ] */
+
+.instrument-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--grid);
+  background: var(--badge-bg);
+}
+
+.instrument-badge {
+  font-size: 0.6875rem;
+  color: var(--datum);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Post title link */
+
+.instrument-body { padding: 0.75rem; }
+
+.post-grid-title {
   display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.post-list-date,
-.post-date {
-  display: block;
-  color: var(--ink-muted);
   font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.post-grid-title:hover,
+.post-grid-title:focus-visible {
+  text-shadow: 0 0 6px rgba(255, 204, 68, 0.4);
 }
 
-.post-list-summary { margin: 0.375rem 0 0; color: var(--ink-muted); }
+.post-summary {
+  margin: 0.5rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
 
-/* --- Single post / page -------------------------------------------------- */
+/* --- Single post / page: wider measure --------------------------------- */
 
-.post-header, .page-header { margin-bottom: var(--gap); }
+.post-article,
+.page-article {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.post-article h1,
+.page-article h1 {
+  margin-top: 0;
+  font-size: 1.625rem;
+}
+
+.post-body,
+.page-body {
+  font-size: 0.9375rem;
+}
+
+/* Post metadata header */
+
+.post-meta {
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--grid);
+}
+
+.post-meta-time {
+  color: var(--datum);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Navigation back */
 
 .post-nav {
-  margin-top: calc(var(--gap) * 2);
-  padding-top: var(--gap);
-  border-top: 1px solid var(--rule);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--grid);
 }
+.post-nav a {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Archives: same grid as home */
+
+.archives-section {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Timeline: minimal override for chrome inside scoped style ------------- */
+/* ── kept separate; see timeline.html `<style>` block ─── */
