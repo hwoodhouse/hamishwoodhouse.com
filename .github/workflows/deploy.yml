@@ -3,11 +3,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Hermes pushes with a deploy key, so its nightly retheme commit fires the
+  # push trigger above like any other push.
   workflow_dispatch:
-  # Callable so the nightly retheme can publish directly. A push made with
-  # GITHUB_TOKEN does NOT trigger other workflows, so the nightly job cannot
-  # rely on its own commit firing the `push` trigger above.
-  workflow_call:
 
 permissions:
   contents: read

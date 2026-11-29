@@ -1,17 +1,24 @@
 # hamishwoodhouse.com — standing rules
 
 This is a Pelican site whose **theme is redesigned every night** by an agent
-(you, most likely) running in GitHub Actions. The words stay put; the design
-does not.
+(you, most likely: Hermes, on the VPS). The words stay put; the design does
+not. Every change goes live through `scripts/site.py`, never a bare
+`git push`: it syncs, enforces the folder rules, runs the gate, archives and
+pushes. A push to `main` makes GitHub Pages publish.
 
 ## The one hard rule
 
 **Edit files under `theme/` only.**
 
 Never touch `content/`, `prompts/`, `archive/`, `scripts/`, `pelicanconf.py`,
-`requirements.txt`, or `.github/`. The nightly workflow reverts everything
+`requirements.txt`, or `.github/`. `site.py publish --theme` reverts everything
 outside `theme/` before it validates, so edits elsewhere are silently thrown
 away — you will have wasted the run.
+
+The exception is an edit Hamish asks for in chat (a new post, a CV change, a
+brief for a future night). Those may touch `content/`, `prompts/` and `theme/`,
+and go out with `site.py publish --content -m "<what changed>"`. It refuses
+anything outside those three folders; the machinery is changed by hand.
 
 ## What must keep working
 
@@ -63,7 +70,7 @@ Constraints on how, not what:
 Run the gate and get it clean:
 
 ```bash
-python scripts/validate_theme.py
+.venv/bin/python scripts/site.py check
 ```
 
 It checks the site builds, every page still exists, no raw `{{ }}` leaked, no
@@ -74,3 +81,7 @@ so iterate until it passes.
 Then append one line to `theme/CHANGELOG.md`: the date and a one-sentence
 description of the direction you took. Read the last several entries first and
 don't repeat a recent direction.
+
+Last, publish: `.venv/bin/python scripts/site.py publish --theme`. Exit 0 means
+it is live (or there was nothing to publish); exit 1 means the gate failed and
+nothing shipped.

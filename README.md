@@ -7,68 +7,61 @@ while I sleep. Every day's build is archived and browsable at
 
 ## How it works
 
+[Hermes](https://hermes-agent.nousresearch.com) on the VPS owns the site. It
+keeps a working copy at `~/sites/hamishwoodhouse.com` (user `hermes`) and pushes
+with a deploy key that can write to this repo only.
+
 ```
-02:00 UTC, nightly (.github/workflows/nightly-retheme.yml)
-  ├─ scripts/select_prompt.py      → tonight's brief (dated file, else _master.md)
-  ├─ claude-code-action            → rewrites theme/ per the brief + CLAUDE.md
-  ├─ git confinement step          → reverts any change outside theme/
-  ├─ scripts/validate_theme.py     → HARD GATE: fail = no commit = old theme stays
-  ├─ scripts/snapshot.py           → standalone build into archive/<date>/
-  └─ commit theme/ + archive/      → publish job reuses deploy.yml
+02:00 UTC, nightly (Hermes cron job "website-retheme")
+  ├─ scripts/site.py start          → sync to origin/main, print tonight's brief
+  ├─ Hermes                         → rewrites theme/ per the brief + CLAUDE.md
+  └─ scripts/site.py publish --theme
+       ├─ reverts any change outside theme/
+       ├─ scripts/validate_theme.py → HARD GATE: fail = no commit = old theme stays
+       ├─ scripts/snapshot.py       → standalone build into archive/<date>/
+       └─ commit theme/ + archive/, push → .github/workflows/deploy.yml publishes
 ```
 
-- `deploy.yml` builds with Pelican, folds `archive/` into the output, adds the
-  CNAME, and publishes to GitHub Pages.
-- Failure anywhere = the workflow stops before the commit, so a broken redesign
-  can never reach the live site.
+On request, in chat ("add a post about…", "update my CV"), Hermes edits
+`content/`, `prompts/` or `theme/` and runs
+`scripts/site.py publish --content -m "…"`, which refuses anything outside
+those folders, runs the same gate, and pushes.
+
+- `deploy.yml` runs on every push to `main`: it builds with Pelican, folds
+  `archive/` into the output, and publishes to GitHub Pages.
+- Failure anywhere = nothing is pushed, so a broken redesign can never reach
+  the live site.
 - The agent's rules live in [CLAUDE.md](CLAUDE.md); briefs in
-  [prompts/](prompts/README.md).
+  [prompts/](prompts/README.md). The script, the gate, `.github/` and
+  `pelicanconf.py` are changed by hand only.
 
-## One-time setup (manual, ~30 min)
+## Hosting and domain
 
-Everything in the repo is ready; these are the steps only a human with the
-accounts can do.
-
-1. **Create the GitHub repo** — public (required for free Pages), e.g.
-   `hamishwoodhouse.com`, and push this directory to `main`.
-2. **API key** — console.anthropic.com → create a key → repo Settings →
-   Secrets and variables → Actions → new secret `ANTHROPIC_API_KEY`.
-3. **Claude GitHub App** — install on the repo: run `/install-github-app` from
-   Claude Code inside the repo, or install manually at
-   github.com/apps/claude. (Needed by `claude-code-action`.)
-4. **Pages** — repo Settings → Pages → Source: **GitHub Actions**.
-5. **First deploy** — Actions → Deploy → Run workflow. While DNS isn't live
-   yet, set repo **variable** `SITE_URL` to `https://<username>.github.io/<repo>`
-   so feed/meta URLs are honest during testing; delete the variable once the
-   domain works.
-6. **DNS** at the registrar:
-   - Apex `A` records → `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153`
-   - `www` `CNAME` → `<username>.github.io`
-7. **Custom domain** — Settings → Pages → Custom domain
-   `hamishwoodhouse.com` → wait for the DNS check → tick **Enforce HTTPS**.
-8. **Test the nightly job** — Actions → Nightly retheme → Run workflow
-   (optionally type a `prompt_override`). Watch it retheme, validate,
-   snapshot, commit, and deploy. Only then trust the cron.
-9. **Replace the placeholder content** in `content/pages/about.md` and
-   `content/pages/cv.md`.
+- GitHub Pages, Source: **GitHub Actions**, custom domain `hamishwoodhouse.com`
+  with **Enforce HTTPS**.
+- DNS for the apex: `A` records `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153`; `www` is a `CNAME` to
+  `hwoodhouse.github.io`. Leave the MX and SPF records alone.
+- While the site is served from `hwoodhouse.github.io/hamishwoodhouse.com`,
+  the repo **variable** `SITE_URL` must hold that URL. Delete it once the
+  custom domain works, then re-run Deploy.
 
 ### Knobs
 
 | Where | What |
 |---|---|
-| repo variable `RETHEME_MODEL` | agent model (default `claude-sonnet-5`) |
-| repo variable `SITE_URL` | build-time site URL override (testing only) |
 | `prompts/YYYY-MM-DD.md` | brief for a specific night |
-| workflow_dispatch `prompt_override` | ad-hoc brief for a manual run |
+| Hermes chat | ad-hoc brief, or "skip tonight" |
+| Hermes cron job `website-retheme` | schedule and model for the nightly run |
+| repo variable `SITE_URL` | build-time site URL override (github.io only) |
 
-### Costs & guardrails
+### If something breaks
 
-`--max-turns 30`, `timeout-minutes: 30`, and a `concurrency` group bound the
-nightly spend; watch the Anthropic console for the first week. The nightly
-commit also keeps the repo active, so GitHub won't disable the cron for
-inactivity. If the archive ever gets heavy (years of snapshots), move old days
-to a separate branch — nothing else needs changing.
+- `ssh vps`, then `cd ~/sites/hamishwoodhouse.com && .venv/bin/python scripts/site.py check`
+  reproduces the gate.
+- A failed night leaves its edits in the working copy; the next
+  `site.py start` sets them aside (`git stash list`) and starts clean.
+- Pushing by hand from anywhere else is fine: `site.py` rebases onto it.
 
 ## Local development
 
