@@ -27,7 +27,7 @@ These templates must all continue to exist and render:
 | Template | Becomes |
 |---|---|
 | `base.html` | the shell every page extends |
-| `index.html` | `/` — intro (pulled from the `about` page) + post list |
+| `index.html` | `/` — intro (pulled from the `about` page) + post list + floating timeline bar |
 | `article.html` | `/posts/<slug>/` |
 | `page.html` | `/cv/`, `/about/` |
 | `archives.html` | `/posts/` |
@@ -43,6 +43,11 @@ Also:
 - The timeline page keeps its slider (`id="tl-slider"`), its iframe
   (`id="tl-frame"`), and its fetch of `archive/index.json`. Restyle it freely;
   do not remove its moving parts.
+- The home page keeps its floating timeline bar: `index.html` must keep
+  `{% include "_timeline_bar.html" %}`, and `_timeline_bar.html` keeps its
+  slider (`id="tlb-slider"`), overlay iframe (`id="tlb-frame"`) and fetch of
+  `archive/index.json`. It carries its own scoped styles so it works on any
+  theme; restyle it to match if you like, but don't remove or hide it.
 - Pelican template variables keep working: `article.content`, `page.content`,
   `article.locale_date`, `articles`, `dates`, `pages`.
 

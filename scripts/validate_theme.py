@@ -182,6 +182,22 @@ def check_timeline() -> None:
             fail(f"timeline page lost its {what} ({needle})")
 
 
+def check_home_timeline_bar() -> None:
+    """The home page carries a floating theme-timeline bar; keep it."""
+    page = BUILD / "index.html"
+    if not page.is_file():
+        return  # already reported by check_required_pages
+    html = page.read_text(encoding="utf-8", errors="replace")
+    for needle, what in (
+        ('id="tlb-slider"', "floating timeline slider"),
+        ('id="tlb-frame"', "floating timeline overlay"),
+        ("archive/index.json", "archive index fetch"),
+    ):
+        if needle not in html:
+            fail(f"home page lost its {what} ({needle}) — keep "
+                 '{% include "_timeline_bar.html" %} in index.html')
+
+
 def main() -> int:
     if not build():
         report()
@@ -201,6 +217,7 @@ def main() -> int:
     check_required_pages()
     check_css()
     check_timeline()
+    check_home_timeline_bar()
 
     # Nav only has to survive on the main pages; article pages inherit it.
     for rel in ("index.html", "timeline/index.html"):
