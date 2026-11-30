@@ -48,6 +48,11 @@ Also:
   inside a Shadow DOM, so it looks the same every night. Don't restyle,
   replicate or work around it; leave clear space at the bottom of the home
   page (it adds its own bottom padding to `<body>`).
+- The words live in `content/` only. `archive/<date>/` keeps each night's
+  theme (templates + static), not the built site; every deploy renders
+  today's content through every archived theme, so past days show the
+  current text in their old design. Templates must therefore render from
+  content alone, and keep building with the variables below.
 - Pelican template variables keep working: `article.content`, `page.content`,
   `article.locale_date`, `articles`, `dates`, `pages`.
 

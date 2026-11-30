@@ -199,6 +199,21 @@ def check_home_timeline_bar() -> None:
                  "timeline_bar plugin in pelicanconf.py must stay enabled")
 
 
+def check_archive() -> None:
+    """Render current content through every archived theme. Not fatal: a day
+    that no longer builds is skipped at deploy, but say so loudly."""
+    out = BUILD / ".archive-check"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_archive.py"), str(out)],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if proc.stderr.strip():
+        print(proc.stderr.strip(), file=sys.stderr)
+    last = (proc.stdout.strip().splitlines() or ["archive build gave no output"])[-1]
+    notes.append(last)
+    shutil.rmtree(out, ignore_errors=True)
+
+
 def main() -> int:
     if not build():
         report()
@@ -225,6 +240,8 @@ def main() -> int:
         page = BUILD / rel
         if page.is_file():
             check_nav(page.read_text(encoding="utf-8", errors="replace"), rel)
+
+    check_archive()
 
     notes.append(f"{len(pages)} HTML page(s) checked")
     report()

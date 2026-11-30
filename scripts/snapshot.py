@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
-"""Archive today's site as a standalone, browsable copy.
+"""Archive tonight's *theme* (not the built site).
 
-This is a *separate* Pelican build with SITEURL=/archive/<date> rather than a
-copy of output/. A copy would carry links pointing at the live site, so every
-archived day would silently render with today's CSS. Building it with its own
-SITEURL means each snapshot resolves entirely within its own directory.
-
-Recursion isn't possible here: the snapshot is built from content/, and
-archive/ is only folded into the site by deploy.yml, at publish time.
+archive/<date>/ holds a copy of theme/templates and theme/static as they were
+that night. The words live in content/ and are never archived: at deploy time
+scripts/build_archive.py renders today's content through every archived theme,
+so each past day shows the current text in that day's design.
 """
 
 import json
 import os
 import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+THEME = ROOT / "theme"
 ARCHIVE = ROOT / "archive"
 INDEX = ARCHIVE / "index.json"
+PARTS = ("templates", "static")
 
 
 def main() -> int:
@@ -29,18 +27,14 @@ def main() -> int:
 
     if dest.exists():
         shutil.rmtree(dest)
-    dest.mkdir(parents=True, exist_ok=True)
-
-    env = dict(os.environ, SITEURL=f"/archive/{date}")
-    result = subprocess.run(
-        [sys.executable, "-m", "pelican", "content",
-         "-o", str(dest), "-s", str(ROOT / "pelicanconf.py")],
-        cwd=ROOT,
-        env=env,
-    )
-    if result.returncode != 0:
-        print("ERROR: snapshot build failed", file=sys.stderr)
-        return result.returncode
+    dest.mkdir(parents=True)
+    for part in PARTS:
+        src = THEME / part
+        if not src.is_dir():
+            print(f"ERROR: theme/{part} missing; nothing archived", file=sys.stderr)
+            shutil.rmtree(dest)
+            return 1
+        shutil.copytree(src, dest / part)
 
     # Rebuild the index from what's actually on disk rather than appending to
     # the old file — self-healing if a run half-failed or a day was deleted.
@@ -50,7 +44,7 @@ def main() -> int:
     )
     INDEX.write_text(json.dumps(days, indent=0) + "\n", encoding="utf-8")
 
-    print(f"Archived archive/{date} — {len(days)} day(s) in index")
+    print(f"Archived theme as archive/{date} — {len(days)} day(s) in index")
     return 0
 
 

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="intro">
+    {% for p in pages if p.slug == 'about' %}
+      {{ p.content }}
+    {% endfor %}
+  </section>
+
+  <section class="posts">
+    <hr>
+    <h2>Signals</h2>
+    <ul class="post-grid">
+      {% for article in articles %}
+        <li class="post-grid-item">
+          <div class="instrument-header">
+            <span class="instrument-badge">#{{ loop.index }}</span>
+            <time class="instrument-badge" datetime="{{ article.date.isoformat() }}">
+              {{ article.locale_date }}
+            </time>
+          </div>
+          <div class="instrument-body">
+            <a class="post-grid-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+            {% if article.summary %}
+              <p class="post-summary">{{ article.summary|striptags }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="post-grid-item">
+          <p class="no-signals">— no signals received —</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

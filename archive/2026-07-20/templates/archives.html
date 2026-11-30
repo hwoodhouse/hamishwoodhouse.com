@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Posts — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+  <section class="posts">
+    <h1>Posts</h1>
+    <ul class="post-list">
+      {% for article in dates %}
+        <li class="post-list-item">
+          <a class="post-list-link" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+          <time class="post-list-date" datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+          {% if article.summary %}<p class="post-list-summary">{{ article.summary|striptags }}</p>{% endif %}
+        </li>
+      {% else %}
+        <li class="post-list-item">Nothing published yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

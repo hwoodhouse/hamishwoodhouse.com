@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Timeline — Hamish Woodhouse</title>
-  <meta name="description" content="Personal site. The theme is redesigned by an AI agent every night.">
-  <link rel="stylesheet" href="/archive/2026-11-29/theme/css/main.css">
-  <link rel="alternate" type="application/atom+xml" title="Hamish Woodhouse" href="/archive/2026-11-29/feed.xml">
+{% extends "base.html" %}
+
+{% block title %}Timeline — {{ SITENAME }}{% endblock %}
+
+{% block head %}
 <style>
   /* Scoped, self-contained chrome. The nightly agent may restyle the rest of
      the site freely; these rules keep the slider usable whatever it does. */
@@ -25,21 +21,9 @@
   .tl-note { opacity: 0.85; }
   @media (max-width: 30rem) { .tl-frame { height: 60vh; } }
 </style>
-</head>
-<body>
-  <a class="skip-link" href="#content">Skip to content</a>
+{% endblock %}
 
-  <header class="site-header">
-    <a class="site-title" href="/archive/2026-11-29/">Hamish Woodhouse</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="/archive/2026-11-29/">Home</a>
-      <a href="/archive/2026-11-29/cv/">CV</a>
-      <a href="/archive/2026-11-29/posts/">Posts</a>
-      <a href="/archive/2026-11-29/timeline/">Timeline</a>
-    </nav>
-  </header>
-
-  <main id="content" class="site-main">
+{% block content %}
 <section class="tl">
   <h1>Timeline</h1>
   <p class="tl-note">
@@ -66,7 +50,7 @@
 
 <script>
 (function () {
-  var base = "/archive/2026-11-29";
+  var base = "{{ SITEURL }}";
   var slider = document.getElementById("tl-slider");
   var dateEl = document.getElementById("tl-date");
   var frame  = document.getElementById("tl-frame");
@@ -112,10 +96,4 @@
     .catch(unavailable);
 })();
 </script>
-  </main>
-
-  <footer class="site-footer">
-    <p>This theme was designed by an agent overnight. <a href="/archive/2026-11-29/timeline/">See previous days</a>.</p>
-  </footer>
-</body>
-</html>
+{% endblock %}

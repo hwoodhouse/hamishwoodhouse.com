@@ -36,13 +36,10 @@ jobs:
           SITEURL: ${{ vars.SITE_URL || 'https://hamishwoodhouse.com' }}
         run: python -m pelican content -o output -s pelicanconf.py
 
-      - name: Fold archived days into the site
-        run: |
-          mkdir -p output/archive
-          if [ -d archive ]; then
-            cp -r archive/. output/archive/
-          fi
-          echo "Archived days: $(find output/archive -maxdepth 1 -type d | tail -n +2 | wc -l)"
+      # archive/<date>/ holds each night's theme only. Render today's content
+      # through every one, so past days show current words in old designs.
+      - name: Build archived days
+        run: python scripts/build_archive.py output
 
       - name: Add CNAME
         run: echo "hamishwoodhouse.com" > output/CNAME
