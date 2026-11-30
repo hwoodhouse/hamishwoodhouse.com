@@ -27,7 +27,7 @@ These templates must all continue to exist and render:
 | Template | Becomes |
 |---|---|
 | `base.html` | the shell every page extends |
-| `index.html` | `/` — intro (pulled from the `about` page) + post list |
+| `index.html` | `/` — intro (pulled from the `about` page) + post list. The name appears once, in the site header; don't add a second name heading to the intro |
 | `article.html` | `/posts/<slug>/` |
 | `page.html` | `/cv/`, `/about/` |
 | `archives.html` | `/posts/` |

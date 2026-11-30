@@ -2,7 +2,6 @@
 
 {% block content %}
   <section class="intro">
-    <h1>{{ SITENAME }}</h1>
     {% for p in pages if p.slug == 'about' %}
       {{ p.content }}
     {% endfor %}

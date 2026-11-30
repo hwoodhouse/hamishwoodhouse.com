@@ -1,11 +1,8 @@
 Title: About
 Slug: about
 
-<!-- PLACEHOLDER — replace with your own words before going live. -->
-
-One or two sentences on who you are and what you do.
-
-A second paragraph with more detail: what you're currently working on, what
-you're interested in, anything you'd want a stranger landing here to know.
+Implementing software and improving process, all powered by the latest AI
+toolkits to drive organisations forward. I've worked across every industry from
+Plumbing to Investment banking, and can add value in any context.
 
 Contact: [hawoodhouse@gmail.com](mailto:hawoodhouse@gmail.com)
