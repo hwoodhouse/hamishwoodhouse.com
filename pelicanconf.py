@@ -22,6 +22,11 @@ DEFAULT_DATE_FORMAT = "%d %B %Y"
 
 THEME = "theme"
 
+# Injects the floating theme-timeline bar into the home page after the theme
+# renders. It lives outside theme/ so the nightly retheme can't touch it.
+PLUGIN_PATHS = ["plugins"]
+PLUGINS = ["timeline_bar"]
+
 ARTICLE_URL = "posts/{slug}/"
 ARTICLE_SAVE_AS = "posts/{slug}/index.html"
 PAGE_URL = "{slug}/"

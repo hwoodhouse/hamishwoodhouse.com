@@ -1,0 +1,221 @@
+<template id="tlb-tpl">
+<style>
+  :host { all: initial; }
+  *, *::before, *::after { box-sizing: border-box; }
+  .tlb {
+    position: fixed; left: 50%; bottom: max(0.75rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    width: min(44rem, calc(100vw - 1.5rem));
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+    padding: 0.5rem 0.625rem;
+    font: 500 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #f5f5f4;
+    background: rgba(20, 20, 22, 0.85);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: width 0.2s ease, border-radius 0.2s ease;
+  }
+  [hidden] { display: none !important; }
+  .btn {
+    all: unset; box-sizing: border-box;
+    display: inline-grid; place-items: center;
+    min-width: 36px; height: 36px; padding: 0 8px;
+    border-radius: 999px; cursor: pointer;
+    color: inherit; font: inherit; font-size: 16px; line-height: 1;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .btn:disabled { opacity: 0.35; cursor: default; background: none; }
+  .btn:focus-visible, .slider:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  .label { display: flex; flex-direction: column; min-width: 7.5rem; padding: 0 4px; }
+  .kicker { font-size: 11px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.08em; }
+  .date { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .live {
+    display: inline-block; margin-left: 6px; padding: 0 6px;
+    border-radius: 999px; background: #15803d; color: #fff;
+    font-size: 11px; font-weight: 700; vertical-align: 1px;
+  }
+  .track { flex: 1 1 10rem; display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .slider {
+    flex: 1 1 auto; min-width: 0; width: 100%; margin: 0; height: 36px;
+    accent-color: #fbbf24; background: transparent; cursor: pointer;
+  }
+  .actions { display: flex; align-items: center; gap: 2px; }
+
+  .tlb.is-min { width: auto; padding: 4px; }
+  .tlb.is-min .label, .tlb.is-min .track,
+  .tlb.is-min .open, .tlb.is-min .full { display: none; }
+
+  .frame {
+    position: fixed; inset: 0; z-index: 2147483646;
+    width: 100vw; height: 100vh; height: 100dvh;
+    border: 0; margin: 0; padding: 0; background: #fff;
+  }
+
+  @media (max-width: 34rem) {
+    .tlb { border-radius: 20px; }
+    .label { flex: 1 1 auto; }
+    .track { order: 3; flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tlb { transition: none; } }
+</style>
+
+<iframe class="frame" id="tlb-frame" title="This site as it looked on an earlier day"
+        referrerpolicy="no-referrer" hidden></iframe>
+
+<div class="tlb" id="tlb" role="region" aria-label="Theme timeline" hidden>
+  <div class="label">
+    <span class="kicker">Site as of</span>
+    <span class="date" id="tlb-date" aria-live="polite"></span>
+  </div>
+  <div class="track">
+    <button type="button" class="btn" id="tlb-prev" aria-label="Previous day">&lsaquo;</button>
+    <input type="range" class="slider" id="tlb-slider" min="0" max="0" value="0" step="1"
+           aria-label="Site date">
+    <button type="button" class="btn" id="tlb-next" aria-label="Next day">&rsaquo;</button>
+  </div>
+  <div class="actions">
+    <a class="btn open" id="tlb-open" href="#" target="_blank" rel="noopener"
+       aria-label="Open this day in a new tab" title="Open this day in a new tab" hidden>&#8599;</a>
+    <a class="btn full" href="__TLB_BASE__/timeline/"
+       aria-label="Timeline page" title="Timeline page">&#9776;</a>
+    <button type="button" class="btn" id="tlb-min" aria-expanded="true"
+            aria-label="Hide timeline" title="Hide timeline">&ndash;</button>
+  </div>
+</div>
+</template>
+
+<script>
+(function () {
+  if (window.self !== window.top) return;           // never inside an iframe
+  var tpl = document.getElementById("tlb-tpl");
+  if (!tpl || !document.body || !document.body.attachShadow) return;
+
+  // Shadow DOM: the theme's CSS cannot reach inside. Inline !important on the
+  // host beats any theme rule that targets it.
+  var host = document.createElement("hw-timeline-bar");
+  host.style.cssText = "all: initial !important; display: contents !important;";
+  var root = host.attachShadow({ mode: "open" });
+  root.appendChild(tpl.content.cloneNode(true));
+  document.body.appendChild(host);
+
+  var base   = __TLB_BASE_JSON__;
+  var $      = function (id) { return root.getElementById(id); };
+  var bar    = $("tlb"),      frame = $("tlb-frame"), slider = $("tlb-slider");
+  var dateEl = $("tlb-date"), prev  = $("tlb-prev"),  next   = $("tlb-next");
+  var openEl = $("tlb-open"), minBtn = $("tlb-min");
+  var dates = [], current = null, sub = "", timer = null, KEY = "tlb-min";
+  var basePath = new URL((base || "") + "/", location.href).pathname;  // ends in "/"
+
+  function fmt(d) {
+    var p = d.split("-");
+    var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return isNaN(dt) ? d : dt.toLocaleDateString(undefined,
+      { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  function dayUrl(day, path) { return (base || "") + "/archive/" + day + "/" + (path || ""); }
+
+  // Remember which page the visitor is on inside the archived day, so moving
+  // to another date keeps them on the same page (e.g. the CV) where it exists.
+  frame.addEventListener("load", function () {
+    try {
+      var p = frame.contentWindow.location.pathname;
+      var prefix = basePath + "archive/" + current + "/";
+      if (current && p.indexOf(prefix) === 0) sub = p.slice(prefix.length);
+    } catch (e) {}
+  });
+
+  function load(day) {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var target = dayUrl(day, sub), home = dayUrl(day, "");
+      openEl.href = target;
+      if (!sub) { frame.src = home; return; }
+      fetch(target, { method: "HEAD" })
+        .then(function (r) { return r.ok ? target : home; })
+        .catch(function () { return home; })
+        .then(function (url) {
+          if (current !== day) return;
+          if (url === home) sub = "";
+          openEl.href = url;
+          frame.src = url;
+        });
+    }, 120);
+  }
+
+  function show(i) {
+    i = Math.max(0, Math.min(dates.length - 1, i));
+    slider.value = String(i);
+    var day = dates[i], live = (i === dates.length - 1), label = fmt(day);
+    dateEl.textContent = label;
+    if (live) {
+      var tag = document.createElement("span");
+      tag.className = "live"; tag.textContent = "LIVE";
+      dateEl.appendChild(tag);
+    }
+    slider.setAttribute("aria-valuetext", label + (live ? " (live)" : ""));
+    prev.disabled = (i === 0);
+    next.disabled = live;
+    current = live ? null : day;
+
+    if (live) {
+      clearTimeout(timer);
+      sub = "";
+      frame.hidden = true;
+      frame.removeAttribute("src");
+      openEl.hidden = true;
+      document.documentElement.style.removeProperty("overflow");
+    } else {
+      frame.hidden = false;
+      openEl.hidden = false;
+      document.documentElement.style.setProperty("overflow", "hidden", "important");
+      load(day);
+    }
+  }
+
+  function setMin(on) {
+    bar.classList.toggle("is-min", on);
+    minBtn.setAttribute("aria-expanded", String(!on));
+    minBtn.setAttribute("aria-label", on ? "Show timeline" : "Hide timeline");
+    minBtn.title = on ? "Show timeline" : "Hide timeline";
+    minBtn.innerHTML = on ? "&#9719;" : "&ndash;";
+    try { localStorage.setItem(KEY, on ? "1" : ""); } catch (e) {}
+    pad();
+  }
+
+  // Keep the page's last lines (e.g. its footer) clear of the floating bar.
+  var basePad = null;
+  function pad() {
+    if (bar.hidden) return;
+    if (basePad === null) basePad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    document.body.style.setProperty("padding-bottom", (basePad + bar.offsetHeight + 24) + "px", "important");
+  }
+
+  slider.addEventListener("input", function () { show(Number(slider.value)); });
+  prev.addEventListener("click", function () { show(Number(slider.value) - 1); });
+  next.addEventListener("click", function () { show(Number(slider.value) + 1); });
+  minBtn.addEventListener("click", function () { setMin(!bar.classList.contains("is-min")); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !frame.hidden) show(dates.length - 1);
+  });
+  window.addEventListener("resize", pad);
+
+  fetch((base || "") + "/archive/index.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("no index"); return r.json(); })
+    .then(function (list) {
+      dates = Array.isArray(list) ? list.slice().sort() : [];
+      if (dates.length < 2) return;                  // nothing to travel back to yet
+      slider.max = String(dates.length - 1);
+      bar.hidden = false;
+      var min = false;
+      try { min = localStorage.getItem(KEY) === "1"; } catch (e) {}
+      setMin(min);
+      show(dates.length - 1);                        // newest = the live page
+    })
+    .catch(function () {});
+})();
+</script>

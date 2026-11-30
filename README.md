@@ -31,6 +31,10 @@ those folders, runs the same gate, and pushes.
   `archive/` into the output, and publishes to GitHub Pages.
 - Failure anywhere = nothing is pushed, so a broken redesign can never reach
   the live site.
+- The floating date slider on the home page is the one fixed element:
+  `plugins/timeline_bar/` injects it into the built home page, outside
+  `theme/`, so the nightly agent can't change it. Sliding back overlays that
+  day's archived site full-screen; the newest stop is the live site.
 - The agent's rules live in [CLAUDE.md](CLAUDE.md); briefs in
   [prompts/](prompts/README.md). The script, the gate, `.github/` and
   `pelicanconf.py` are changed by hand only.

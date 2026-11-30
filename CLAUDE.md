@@ -10,7 +10,7 @@ pushes. A push to `main` makes GitHub Pages publish.
 
 **Edit files under `theme/` only.**
 
-Never touch `content/`, `prompts/`, `archive/`, `scripts/`, `pelicanconf.py`,
+Never touch `content/`, `prompts/`, `archive/`, `scripts/`, `plugins/`, `pelicanconf.py`,
 `requirements.txt`, or `.github/`. `site.py publish --theme` reverts everything
 outside `theme/` before it validates, so edits elsewhere are silently thrown
 away — you will have wasted the run.
@@ -27,7 +27,7 @@ These templates must all continue to exist and render:
 | Template | Becomes |
 |---|---|
 | `base.html` | the shell every page extends |
-| `index.html` | `/` — intro (pulled from the `about` page) + post list + floating timeline bar |
+| `index.html` | `/` — intro (pulled from the `about` page) + post list |
 | `article.html` | `/posts/<slug>/` |
 | `page.html` | `/cv/`, `/about/` |
 | `archives.html` | `/posts/` |
@@ -43,11 +43,11 @@ Also:
 - The timeline page keeps its slider (`id="tl-slider"`), its iframe
   (`id="tl-frame"`), and its fetch of `archive/index.json`. Restyle it freely;
   do not remove its moving parts.
-- The home page keeps its floating timeline bar: `index.html` must keep
-  `{% include "_timeline_bar.html" %}`, and `_timeline_bar.html` keeps its
-  slider (`id="tlb-slider"`), overlay iframe (`id="tlb-frame"`) and fetch of
-  `archive/index.json`. It carries its own scoped styles so it works on any
-  theme; restyle it to match if you like, but don't remove or hide it.
+- The floating timeline bar at the bottom of the home page is **not part of
+  the theme**. `plugins/timeline_bar/` injects it after the theme renders,
+  inside a Shadow DOM, so it looks the same every night. Don't restyle,
+  replicate or work around it; leave clear space at the bottom of the home
+  page (it adds its own bottom padding to `<body>`).
 - Pelican template variables keep working: `article.content`, `page.content`,
   `article.locale_date`, `articles`, `dates`, `pages`.
 

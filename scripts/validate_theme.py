@@ -183,19 +183,20 @@ def check_timeline() -> None:
 
 
 def check_home_timeline_bar() -> None:
-    """The home page carries a floating theme-timeline bar; keep it."""
+    """plugins/timeline_bar injects the floating bar; make sure it landed."""
     page = BUILD / "index.html"
     if not page.is_file():
         return  # already reported by check_required_pages
     html = page.read_text(encoding="utf-8", errors="replace")
     for needle, what in (
+        ("<!-- timeline-bar -->", "injected timeline bar"),
         ('id="tlb-slider"', "floating timeline slider"),
         ('id="tlb-frame"', "floating timeline overlay"),
         ("archive/index.json", "archive index fetch"),
     ):
         if needle not in html:
-            fail(f"home page lost its {what} ({needle}) — keep "
-                 '{% include "_timeline_bar.html" %} in index.html')
+            fail(f"home page lost its {what} ({needle}) — the "
+                 "timeline_bar plugin in pelicanconf.py must stay enabled")
 
 
 def main() -> int:
