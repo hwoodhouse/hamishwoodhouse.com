@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 prompts/_override.md
 .DS_Store
+.tonight.json

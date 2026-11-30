@@ -57,7 +57,9 @@ those folders, runs the same gate, and pushes.
 
 | Where | What |
 |---|---|
+| `prompts/queue/*.md` | queued briefs, run in order ([how](prompts/README.md)) |
 | `prompts/YYYY-MM-DD.md` | brief for a specific night |
+| `prompts/_master.md` | defaults (model, budget, structure) + the open-night brief |
 | Hermes chat | ad-hoc brief, or "skip tonight" |
 | Hermes cron job `website-retheme` | schedule and model for the nightly run |
 | repo variable `SITE_URL` | build-time site URL override (github.io only) |

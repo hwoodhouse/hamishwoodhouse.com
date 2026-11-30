@@ -1,25 +1,43 @@
-# Standing brief
+---
+# Defaults for every night. A queued or dated brief overrides any of these.
+model: default            # default = whatever the runner uses; rotate = pick from models
+models: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2   # names must match what the runner accepts
+budget: medium            # small | medium | large
+max_tokens:               # optional hard cap, if the runner supports one
+structure: free           # free | keep | or a sentence of instructions
+open_days: Sun            # always an open night, even if the queue has items
 
-Used on any night without its own dated brief.
-
+# Settings for open nights only (no queued or dated brief):
+open_model: rotate
+open_budget: large
 ---
 
-Reinvent the visual theme. Something creative, topical, or simply new.
+# Open night
 
-Consider today's date before you start — the season, the weather it implies,
-notable days, anniversaries, whatever the date suggests. That's a prompt, not a
-requirement; an unrelated idea you find more interesting is fine.
+No brief from Hamish tonight. This one is yours: make the site look the way
+*you* think it should look today.
 
-Some directions worth stealing from, in no particular order: a printed
-newspaper, a terminal session, brutalist concrete, a museum label, blueprint
-drafting, a paperback cover, a train timetable, risograph print, an oscilloscope,
-marginalia in an old book, airport signage, a seed catalogue.
+Start from your own taste, not a checklist. Some ways in, if you want them:
+today's date (season, weather, notable days, anniversaries), a material or
+object you find beautiful, a print or screen tradition, a single word you build
+everything from. An idea nobody would expect is better than a safe one.
 
-Whatever you pick, commit to it fully. A half-hearted accent colour on the same
-old layout is not a redesign — change the structure, the type, the rhythm of the
-page, not just the palette.
+Sketch two or three directions in a sentence each, pick the one you'd be
+proudest of, then commit to it fully. Change the structure, the type and the
+rhythm of the page, not just the palette.
 
-Two things to hold on to: it must stay legible, and it must stay usable. Bold is
+Hold on to two things: it must stay legible, and it must stay usable. Bold is
 the point; illegible is a failure.
 
 Check `theme/CHANGELOG.md` and don't repeat anything from the last week.
+
+## Wildcards
+
+- Use one typeface only, in as many ways as you can.
+- No colour: black, white and one grey.
+- Everything aligns to a visible grid.
+- No rounded corners, shadows or gradients anywhere.
+- The home page must fit in one screen at desktop width.
+- Design it as if it were printed, then make it work on screen.
+- Use a colour palette taken from a single photograph you describe in the changelog.
+- No wildcard tonight; full freedom.

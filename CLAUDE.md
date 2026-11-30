@@ -16,7 +16,7 @@ outside `theme/` before it validates, so edits elsewhere are silently thrown
 away — you will have wasted the run.
 
 The exception is an edit Hamish asks for in chat (a new post, a CV change, a
-brief for a future night). Those may touch `content/`, `prompts/` and `theme/`,
+brief for a future night, something to queue). Those may touch `content/`, `prompts/` and `theme/`,
 and go out with `site.py publish --content -m "<what changed>"`. It refuses
 anything outside those three folders; the machinery is changed by hand.
 
@@ -56,6 +56,21 @@ Also:
 - Pelican template variables keep working: `article.content`, `page.content`,
   `article.locale_date`, `articles`, `dates`, `pages`.
 
+## Tonight's brief
+
+`site.py start` prints tonight's plan: the brief, its source, and the
+`model`, `budget`, `structure` and any wildcard constraint. Follow all of it.
+`budget: small` means stay light; `large` means sketch, build, review.
+How briefs are picked and queued: `prompts/README.md`.
+
+When Hamish sends an idea or a link in chat to queue:
+
+- Copy `prompts/queue/_template.md` to the next free `NNN-name.md`.
+- For a link, if you can reach it, describe its design in the brief (layout,
+  type, palette, spacing, mood) so the night doesn't depend on the site
+  staying up. Borrow its spirit; never copy text, logos or exact layouts.
+- Publish with `site.py publish --content -m "Queue: <idea>"`.
+
 ## What you are free to do
 
 Layout, typography, colour, texture, motion, and structure are all yours. Be
@@ -88,8 +103,8 @@ local asset references are broken, the nav survived, and the timeline still
 functions. **A failure means nothing ships and yesterday's theme stays live**,
 so iterate until it passes.
 
-Then append one line to `theme/CHANGELOG.md`: the date and a one-sentence
-description of the direction you took. Read the last several entries first and
+Then append one line to `theme/CHANGELOG.md`:
+`- DATE — [model you actually ran on · brief source] — one-sentence direction`. Read the last several entries first and
 don't repeat a recent direction.
 
 Last, publish: `.venv/bin/python scripts/site.py publish --theme`. Exit 0 means

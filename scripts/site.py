@@ -7,6 +7,7 @@ inside the allowed folders, running the hard gate, archiving, committing and
 pushing. A push to main triggers .github/workflows/deploy.yml, which publishes.
 
     python scripts/site.py start [--brief TEXT]   sync to origin/main, print tonight's brief
+    python scripts/site.py queue                  list queued briefs and open days
     python scripts/site.py check                  run the hard gate only
     python scripts/site.py publish --theme        nightly: theme/ only, gate, archive, push
     python scripts/site.py publish --content -m MESSAGE
@@ -17,6 +18,7 @@ Exit 2 = refused: edits outside the allowed folders.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -43,9 +45,9 @@ def git(*args: str, check: bool = True, capture: bool = False) -> subprocess.Com
     )
 
 
-def run_script(name: str, env: dict | None = None) -> int:
+def run_script(name: str, env: dict | None = None, args: tuple = ()) -> int:
     return subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / name)],
+        [sys.executable, str(ROOT / "scripts" / name), *args],
         cwd=ROOT, env=dict(os.environ, **(env or {})),
     ).returncode
 
@@ -86,6 +88,30 @@ def cmd_start(args: argparse.Namespace) -> int:
 
     env = {"PROMPT_OVERRIDE": args.brief} if args.brief else {}
     return run_script("select_prompt.py", env)
+
+
+def cmd_queue(_: argparse.Namespace) -> int:
+    return run_script("select_prompt.py", args=("--list",))
+
+
+def retire_queue_item(date: str) -> None:
+    """Move tonight's queue item to prompts/done/ so the next one moves up.
+
+    Only after the gate passed: a failed night leaves it at the head of the
+    queue to be tried again.
+    """
+    plan_file = ROOT / ".tonight.json"
+    try:
+        plan = json.loads(plan_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    item = plan.get("queue_file") or ""
+    if plan.get("date") != date or not item or not (ROOT / item).is_file():
+        return
+    done = ROOT / "prompts" / "done"
+    done.mkdir(parents=True, exist_ok=True)
+    git("mv", item, f"prompts/done/{date}-{Path(item).name}")
+    print(f"Retired {item} to prompts/done/.")
 
 
 def cmd_check(_: argparse.Namespace) -> int:
@@ -134,7 +160,8 @@ def publish_theme() -> int:
         print("ERROR: snapshot failed. Nothing committed.", file=sys.stderr)
         return 1
 
-    git("add", "theme/", "archive/")
+    retire_queue_item(date)
+    git("add", "theme/", "archive/", "prompts/")
     git("commit", "--quiet", "-m", f"Retheme {date}")
     if push() != 0:
         return 1
@@ -186,6 +213,9 @@ def main() -> int:
     p = sub.add_parser("start", help="sync to origin/main and print tonight's brief")
     p.add_argument("--brief", help="one-off design brief, used instead of prompts/")
     p.set_defaults(func=cmd_start)
+
+    p = sub.add_parser("queue", help="list queued briefs and open days")
+    p.set_defaults(func=cmd_queue)
 
     p = sub.add_parser("check", help="run the hard gate only")
     p.set_defaults(func=cmd_check)
