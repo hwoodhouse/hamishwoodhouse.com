@@ -28,4 +28,4 @@ Comma-separated, or grouped by kind — whatever reads best.
 ## Elsewhere
 
 - [GitHub](https://github.com/)
-- [LinkedIn](https://www.linkedin.com/)
+- [LinkedIn](https://www.linkedin.com/in/hamish-woodhouse-62601b53/)
