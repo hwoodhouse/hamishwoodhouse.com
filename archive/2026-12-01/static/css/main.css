@@ -1,0 +1,391 @@
+/* ---------------------------------------------------------------------------
+   Blueprint — white chalk on navy drafting paper. Engineering grid-lines,
+   tabular data fields, coordinate-style timestamps. Structural flip: dense
+   grid-layout for posts instead of centred prose rows.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --blue-deep:  #0a1628;       /* blueprint ground         */
+  --blue-mid:   #102240;       /* zone fill                */
+  --blue-light: #172d54;       /* card edge                */
+  --line-draw:  rgba(147, 192, 255, 0.08);   /* faint pencil   */
+  --line-strk:  rgba(147, 192, 255, 0.22);   /* ruled line     */
+  --line-bright: rgba(147, 192, 255, 0.55);  /* emphasis       */
+  --ink:        #eaf2ff;       /* white chalk            */
+  --ink-dim:    #8aaed8;       /* faded annotation       */
+  --accent:     #7eb8ff;       /* link cyan              */
+  --accent-hi:  #a8d4ff;       /* hover bright             */
+  --title-col:  #ffffff;
+
+  --measure:  42rem;
+  --gap:      1.5rem;
+  --grid-size: 0.5rem;         /* drafting grid square     */
+}
+
+/* --- Drafting-grid background -------------------------------------------- */
+
+html, body {
+  background-color: var(--blue-deep);
+  background-image:
+    linear-gradient(var(--line-draw) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-draw) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* --- Margin guide-lines (wide measure) ----------------------------------- */
+
+html::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--line-strk) 1px, transparent 1px),
+    linear-gradient(to right, var(--line-strk) 1px, transparent 1px);
+  background-size: calc((100vw - var(--measure)) / 2) 100%;
+  background-position: right center;
+}
+
+@media (max-width: calc(var(--measure) + 4rem)) {
+  html::after { display: none; }
+}
+
+/* --- Reset & base -------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Skip link ----------------------------------------------------------- */
+
+.skip-link {
+  position: absolute; left: -100vw; top: 0.5rem; z-index: 10;
+  padding: 0.5rem 0.75rem; background: var(--accent); color: var(--blue-deep);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.04em;
+}
+.skip-link:focus { left: var(--gap); }
+
+/* --- Layout regions ------------------------------------------------------ */
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+.site-main { padding-block: 2rem; }
+
+@media (max-width: 36rem) {
+  :root { --gap: 0.75rem; --measure: 100%; --grid-size: 0.35rem; }
+  body { font-size: 0.875rem; }
+  html::after { display: none; }
+}
+
+/* --- Header: title bar like a plan sheet --------------------------------- */
+
+.site-header {
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--line-strk);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 2rem;
+  align-items: baseline;
+  position: relative;
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 6rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.site-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--title-col);
+  text-decoration: none;
+}
+.site-title:hover { color: var(--accent); }
+
+.header-meta {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.6875rem;
+  color: var(--ink-dim);
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+/* --- Nav: data-bar ------------------------------------------------------- */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--line-strk);
+  background: var(--blue-mid);
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-right: 1px solid var(--line-draw);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.site-nav a:last-child { border-right: none; }
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: var(--blue-light);
+  color: var(--title-col);
+}
+
+/* --- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  border-top: 1px solid var(--line-strk);
+  color: var(--ink-dim);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  padding-bottom: 3rem;
+  padding-top: 0.75rem;
+  font-family: "Courier New", Courier, monospace;
+}
+.site-footer a { color: var(--accent); text-decoration: none; }
+.site-footer a:hover { color: var(--accent-hi); text-decoration: underline; }
+
+/* --- Typography ---------------------------------------------------------- */
+
+h1, h2, h3 {
+  color: var(--title-col);
+  font-weight: 700;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 1.375rem;
+  margin: 2rem 0 0.25rem;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-size: 0.875rem;
+  margin: 2rem 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line-strk);
+  padding-bottom: 0.4rem;
+}
+h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
+
+p, ul, ol { margin: 0 0 1rem; line-height: 1.65; }
+
+/* Links */
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hi); text-decoration: underline; }
+
+/* Focus-visible */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Code blocks */
+
+code, pre {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8125em;
+}
+pre {
+  padding: 0.6rem 0.75rem; overflow-x: auto;
+  background: var(--blue-mid);
+  border-left: 2px solid var(--accent);
+  margin: 0 0 1rem;
+}
+code {
+  background: var(--blue-mid);
+  padding: 0.1em 0.3em;
+}
+
+/* Blockquote */
+
+blockquote {
+  margin: 0 0 1rem;
+  padding: 0.4rem 0 0.4rem 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+/* Images */
+
+img { max-width: 100%; height: auto; display: block; margin: 1rem 0; }
+
+/* Scrollbar */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--blue-mid); }
+::-webkit-scrollbar-thumb { background: var(--line-strk); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Post list: blueprint schedule grid ---------------------------------- */
+
+.posts { margin-top: 1.5rem; }
+
+.post-grid {
+  list-style: none; padding: 0;
+  border: 1px solid var(--line-strk);
+  border-collapse: collapse;
+}
+
+.post-grid-item {
+  display: grid;
+  grid-template-columns: 2.5rem 9rem 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--line-draw);
+  font-size: 0.8125rem;
+}
+.post-grid-item:first-child { border-top: 1px solid var(--line-strk); }
+
+.post-grid-item > div {
+  padding: 0.65rem 0.75rem;
+  border-right: 1px solid var(--line-draw);
+}
+.post-grid-item > div:last-child { border-right: none; }
+
+.col-id {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.75rem;
+  display: flex; align-items: center;
+}
+
+.col-date {
+  font-family: "Courier New", Courier, monospace;
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  display: flex; align-items: center;
+  white-space: nowrap;
+}
+
+.col-title a {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.col-title a:hover { color: var(--accent); }
+.col-title .post-summary {
+  margin: 0.25rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Empty state */
+
+.no-signals {
+  text-align: center;
+  padding: 2.5rem 0;
+  color: var(--ink-dim);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --- Single post / page ------------------------------------------------ */
+
+.post-article,
+.page-article {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.post-article h1,
+.page-article h1 {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.post-body,
+.page-body {
+  margin-top: 1.25rem;
+}
+
+/* Page intro drop-cap via inline style in content */
+
+.intro p:first-of-type::first-letter {
+  font-size: 3em;
+  float: left;
+  line-height: 0.85;
+  margin: 0.05em 0.12em 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Post metadata header */
+
+.post-meta {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-strk);
+}
+.post-meta h1 { margin: 0 0 0.35rem; }
+.post-meta-time {
+  color: var(--ink-dim);
+  font-size: 0.6875rem;
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+}
+
+/* Navigation back */
+
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line-draw);
+}
+.post-nav a {
+  font-size: 0.75rem;
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.archives-section {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Timeline chrome — scoped override block (structure unchanged) ----------- */

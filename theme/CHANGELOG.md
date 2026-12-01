@@ -3,10 +3,12 @@
 One line per night, newest last. The retheme agent appends to this and reads it
 back to avoid repeating recent directions.
 
+- 2026-07-20 — Starter theme. Plain system-font layout, single measure column,
+  light/dark via `prefers-color-scheme`. Structure over style; raw material.
 - 2026-11-29 — Instrument panel: near-black field with phosphor-amber monospace,
   grid-line background, instrument-panel post cards with status-bracket headers.
   Sharp departure from starter.
 - 2026-11-30 — Broadside: warm paper stock with iron-gall serif type, centered
   masthead header, ornamental rules and drop-caps; editorial magazine feel.
-- 2026-07-20 — Starter theme. Plain system-font layout, single measure column,
-  light/dark via `prefers-color-scheme`. Structure over style; raw material.
+- 2026-12-01 — Blueprint: navy drafting-field with white chalk type, engineering
+  grid-lines, tabular post schedule with monospace columns.
