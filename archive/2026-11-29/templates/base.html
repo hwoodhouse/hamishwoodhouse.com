@@ -15,7 +15,10 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
-    <a class="site-title" href="{{ SITEURL }}/">{{ SITENAME }}</a>
+    <a class="site-title" href="{{ SITEURL }}/">
+      {%- if page_name == 'index' %}<img class="site-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
+      <span class="site-name">{{ SITENAME }}</span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <a href="{{ SITEURL }}/">Home</a>
       <a href="{{ SITEURL }}/cv/">CV</a>
