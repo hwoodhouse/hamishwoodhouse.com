@@ -67,13 +67,40 @@ Also:
 `budget: small` means stay light; `large` means sketch, build, review.
 How briefs are picked and queued: `prompts/README.md`.
 
-When Hamish sends an idea or a link in chat to queue:
+When Hamish sends an idea or a link in chat, save it as a `#site-brief` memo
+(format below); tonight's run imports it. If he wants it tonight, import it now.
 
-- Copy `prompts/queue/_template.md` to the next free `NNN-name.md`.
+## Memos: Hamish's window onto the queue
+
+Hamish reads and writes briefs in Memos, not in git. Keep both in step:
+
+**1. Import, right after `site.py start`.** For each memo tagged `#site-brief`
+but not `#site-queued`:
+
+- A `date: YYYY-MM-DD` line → `prompts/YYYY-MM-DD.md`; otherwise copy
+  `prompts/queue/_template.md` to the next free `NNN-slug.md`.
+- Other `key: value` lines at the top (`model`, `budget`, `structure`,
+  `not_before`, `max_tokens`) become front matter; the first other line is the
+  `title`; the rest, minus tags, is the body.
 - For a link, if you can reach it, describe its design in the brief (layout,
   type, palette, spacing, mood) so the night doesn't depend on the site
   staying up. Borrow its spirit; never copy text, logos or exact layouts.
-- Publish with `site.py publish --content -m "Queue: <idea>"`.
+- Then `site.py publish --content -m "Queue: from Memos"`, add `#site-queued`
+  to each imported memo with a comment naming its file, and run
+  `site.py start` again so tonight's plan sees the new briefs.
+
+**2. Report, after `site.py publish --theme`.** Post a memo tagged
+`#site-night`: the date; brief source and title, model, budget and wildcard
+(from `.tonight.json`); your changelog line; and
+`https://hamishwoodhouse.com/archive/<date>/`. If the gate failed, say so and
+why: yesterday's theme stays live and the brief is retried tomorrow.
+
+**3. Schedule, last.** Replace the content of the pinned memo tagged
+`#site-schedule` with the output of `site.py schedule 14` (create and pin it
+if missing).
+
+Memo edits after import aren't synced back; to change a queued brief, Hamish
+posts a new memo or asks in chat.
 
 ## What you are free to do
 

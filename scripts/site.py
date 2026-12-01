@@ -8,6 +8,7 @@ pushing. A push to main triggers .github/workflows/deploy.yml, which publishes.
 
     python scripts/site.py start [--brief TEXT]   sync to origin/main, print tonight's brief
     python scripts/site.py queue                  list queued briefs and open days
+    python scripts/site.py schedule [DAYS]        the next DAYS nights (default 14), as markdown
     python scripts/site.py check                  run the hard gate only
     python scripts/site.py publish --theme        nightly: theme/ only, gate, archive, push
     python scripts/site.py publish --content -m MESSAGE
@@ -92,6 +93,10 @@ def cmd_start(args: argparse.Namespace) -> int:
 
 def cmd_queue(_: argparse.Namespace) -> int:
     return run_script("select_prompt.py", args=("--list",))
+
+
+def cmd_schedule(args: argparse.Namespace) -> int:
+    return run_script("select_prompt.py", args=("--schedule", str(args.days)))
 
 
 def retire_queue_item(date: str) -> None:
@@ -216,6 +221,10 @@ def main() -> int:
 
     p = sub.add_parser("queue", help="list queued briefs and open days")
     p.set_defaults(func=cmd_queue)
+
+    p = sub.add_parser("schedule", help="the next nights' briefs, as markdown")
+    p.add_argument("days", nargs="?", type=int, default=14)
+    p.set_defaults(func=cmd_schedule)
 
     p = sub.add_parser("check", help="run the hard gate only")
     p.set_defaults(func=cmd_check)

@@ -8,7 +8,23 @@
    - Skipped on `open_days` (default Sunday).
 4. **Open night**: `_master.md`. The agent designs from its own taste, plus a random wildcard constraint.
 
-Check what's queued: `python scripts/site.py queue`.
+Check what's queued: `python scripts/site.py queue`. The next 14 nights: `python scripts/site.py schedule`.
+
+## In Memos (easiest)
+
+- **Add a brief:** write a memo tagged `#site-brief`. It's imported at the start of the next nightly run.
+  ```
+  #site-brief
+  Risograph zine
+  budget: small
+  model: rotate
+  Two inks, misregistered on purpose. https://example.com: love the texture.
+  ```
+  - First line: title. Optional `key: value` lines: `date`, `model`, `budget`, `structure`, `not_before`.
+  - `date: YYYY-MM-DD` pins it to that night; otherwise it joins the end of the queue.
+- **Look ahead:** the pinned `#site-schedule` memo lists the next 14 nights, rewritten every night.
+- **History:** one `#site-night` memo per night, with the brief, model, changelog line and a link to that day's design.
+- **After import:** a brief gets `#site-queued`. Later edits to that memo aren't picked up; post a new one instead.
 
 ## Adding to the queue
 

@@ -21,7 +21,7 @@ import json
 import os
 import re
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,11 +104,87 @@ def is_open_day(today: str, open_days: str) -> bool:
     return WEEKDAYS[date.fromisoformat(today).weekday()] in days
 
 
+def choose(day: str, queue: list, master_meta: dict, master_body: str,
+           defaults: dict, override: str = "") -> tuple[str, dict, str, Path | None]:
+    """The brief for `day`: (source, meta, body, queue path or None)."""
+    dated = PROMPTS / f"{day}.md"
+    ready = [q for q in queue if not q[1].get("not_before") or q[1]["not_before"] <= day]
+    open_day = is_open_day(day, defaults["open_days"])
+    if override:
+        return "one-off brief from chat", {}, override, None
+    if dated.exists():
+        meta, body = parse(dated)
+        return f"dated brief prompts/{dated.name}", meta, body, None
+    if ready and not open_day:
+        path, meta, body, _ = ready[0]
+        return f"queue item prompts/queue/{path.name}", meta, body, path
+    # Open night: open_* keys in _master.md override the defaults.
+    meta = {k[5:]: v for k, v in master_meta.items()
+            if k.startswith("open_") and k != "open_days" and v}
+    return ("open night (prompts/_master.md)" + (" — weekly open day" if open_day and ready else ""),
+            meta, master_body, None)
+
+
+def resolve(day: str, defaults: dict, meta: dict, body: str) -> tuple[dict, str, str]:
+    """Apply defaults, the model rotation and the wildcard: (plan, body, wildcard)."""
+    plan = {**defaults, **meta}
+    body, card = wildcard(body, day)
+    pool = [m.strip() for m in plan["models"].split(",") if m.strip()]
+    if plan["model"] == "rotate":
+        plan["model"] = pool[seeded(day, "model", len(pool))] if pool else "default"
+    if plan["budget"] not in BUDGETS:
+        plan["budget"] = "medium"
+    return plan, body, card
+
+
+def schedule(start: str, days: int, queue: list, master_meta: dict, master_body: str,
+             defaults: dict) -> str:
+    """Markdown list of the next `days` nights, as things stand now."""
+    remaining = list(queue)
+    lines = []
+    for i in range(days):
+        day = (date.fromisoformat(start) + timedelta(days=i)).isoformat()
+        source, meta, body, path = choose(day, remaining, master_meta, master_body, defaults)
+        if path is not None:
+            remaining = [q for q in remaining if q[0] != path]
+        plan, body, card = resolve(day, defaults, meta, body)
+        what = plan.get("title") or first_line(body) or "—"
+        kind = source.split(" (")[0].split(" prompts/")[0]
+        extra = f" · wildcard: {card}" if card else ""
+        weekday = date.fromisoformat(day).strftime("%a")
+        lines.append(f"- **{weekday} {day}** — {kind}: {what}  \n"
+                     f"  model `{plan['model']}` · budget {plan['budget']} · structure {plan['structure']}{extra}")
+    left = len(remaining)
+    lines.append(f"\n{left} queued brief(s) still waiting after these {days} nights."
+                 if left else "\nQueue runs out within this window; later nights are open nights.")
+    return "\n".join(lines)
+
+
+def first_line(body: str) -> str:
+    for line in body.splitlines():
+        line = line.strip().lstrip("#").strip()
+        if line:
+            return line[:80]
+    return ""
+
+
 def main() -> int:
     today = os.environ.get("SNAPSHOT_DATE") or datetime.now(timezone.utc).date().isoformat()
     master_meta, master_body = parse(MASTER) if MASTER.exists() else ({}, "")
     defaults = {**DEFAULTS, **master_meta}
     queue = queue_items(today)
+
+    if "--schedule" in sys.argv:
+        # The nightly run happens shortly after 02:00 UTC, so after that the
+        # next run is tomorrow's.
+        now = datetime.now(timezone.utc)
+        start = os.environ.get("SNAPSHOT_DATE") or (
+            now.date() if now.hour < 2 else now.date() + timedelta(days=1)).isoformat()
+        idx = sys.argv.index("--schedule")
+        days = int(sys.argv[idx + 1]) if len(sys.argv) > idx + 1 and sys.argv[idx + 1].isdigit() else 14
+        print(f"Upcoming nights from {start} (updated {now:%Y-%m-%d %H:%M} UTC)\n")
+        print(schedule(start, days, queue, master_meta, master_body, defaults))
+        return 0
 
     if "--list" in sys.argv:
         print(f"Queue ({len(queue)}), runs top to bottom:")
@@ -121,38 +197,15 @@ def main() -> int:
         return 0
 
     override = os.environ.get("PROMPT_OVERRIDE", "").strip()
-    dated = PROMPTS / f"{today}.md"
-    ready = [q for q in queue if q[3]]
-    open_day = is_open_day(today, defaults["open_days"])
-    queue_file = ""
-
-    if override:
-        source, meta, body = "one-off brief from chat", {}, override
-    elif dated.exists():
-        meta, body = parse(dated)
-        source = f"dated brief prompts/{dated.name}"
-    elif ready and not open_day:
-        path, meta, body, _ = ready[0]
-        source = f"queue item prompts/queue/{path.name}"
-        queue_file = path.relative_to(ROOT).as_posix()
-    elif MASTER.exists():
-        # Open night: open_* keys in _master.md override the defaults.
-        meta = {k[5:]: v for k, v in master_meta.items()
-                if k.startswith("open_") and k != "open_days" and v}
-        body = master_body
-        source = "open night (prompts/_master.md)" + (" — weekly open day" if open_day and ready else "")
-    else:
+    if not override and not MASTER.exists() and not (PROMPTS / f"{today}.md").exists() and not queue:
         print("ERROR: no brief found — expected prompts/_master.md", file=sys.stderr)
         return 1
+    ready = [q for q in queue if q[3]]
+    source, meta, body, path = choose(today, queue, master_meta, master_body, defaults, override)
+    queue_file = path.relative_to(ROOT).as_posix() if path else ""
 
-    plan = {**defaults, **meta}
-    body, card = wildcard(body, today)
-
-    model = plan["model"]
-    pool = [m.strip() for m in plan["models"].split(",") if m.strip()]
-    if model == "rotate":
-        model = pool[seeded(today, "model", len(pool))] if pool else "default"
-    budget = plan["budget"] if plan["budget"] in BUDGETS else "medium"
+    plan, body, card = resolve(today, defaults, meta, body)
+    model, budget = plan["model"], plan["budget"]
     structure = STRUCTURES.get(plan["structure"], f"Structure: {plan['structure']}")
 
     record = {
