@@ -27,7 +27,7 @@ These templates must all continue to exist and render:
 | Template | Becomes |
 |---|---|
 | `base.html` | the shell every page extends |
-| `index.html` | `/` — intro (pulled from the `about` page) + post list. The name appears once, in the site header; don't add a second name heading to the intro |
+| `index.html` | `/` — intro (pulled from the `about` page) + post list. The name appears once, in the site header; don't add a second name heading to the intro. The home page header shows the portrait (see below) |
 | `article.html` | `/posts/<slug>/` |
 | `page.html` | `/cv/`, `/about/` |
 | `archives.html` | `/posts/` |
@@ -53,6 +53,10 @@ Also:
   today's content through every archived theme, so past days show the
   current text in their old design. Templates must therefore render from
   content alone, and keep building with the variables below.
+- The home page shows Hamish's portrait, `{{ SITEURL }}/images/portrait.jpg`,
+  **circle-cropped, immediately left of the name** in the header. Size and
+  frame it to suit the theme, but keep it round and beside the name. The gate
+  checks it's there.
 - Pelican template variables keep working: `article.content`, `page.content`,
   `article.locale_date`, `articles`, `dates`, `pages`.
 

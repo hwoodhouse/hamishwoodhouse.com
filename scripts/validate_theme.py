@@ -182,6 +182,14 @@ def check_timeline() -> None:
             fail(f"timeline page lost its {what} ({needle})")
 
 
+def check_home_portrait() -> None:
+    """The home page header shows Hamish's portrait (see CLAUDE.md)."""
+    page = BUILD / "index.html"
+    if page.is_file() and "images/portrait.jpg" not in page.read_text(encoding="utf-8", errors="replace"):
+        fail("home page lost the portrait (images/portrait.jpg), "
+             "which goes circle-cropped left of the name in the header")
+
+
 def check_home_timeline_bar() -> None:
     """plugins/timeline_bar injects the floating bar; make sure it landed."""
     page = BUILD / "index.html"
@@ -234,6 +242,7 @@ def main() -> int:
     check_css()
     check_timeline()
     check_home_timeline_bar()
+    check_home_portrait()
 
     # Nav only has to survive on the main pages; article pages inherit it.
     for rel in ("index.html", "timeline/index.html"):
