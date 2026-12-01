@@ -1,20 +1,27 @@
 Title: A site that redesigns itself every night
 Date: 2026-07-20 09:00
 Slug: hello-world
-Summary: The words here stay put. Everything around them is rewritten by an agent while I sleep.
+Summary: When building a personal site, I was torn between two visions.
 
-The words on this page will stay where I put them. Everything around them —
-the layout, the type, the colour, the motion — is rewritten every night by an
-agent that has never seen tomorrow's version either.
+When building a personal site, I was torn between two visions.
 
-The mechanics are deliberately boring. Content is markdown, built by Pelican.
-The theme is a single directory of templates and CSS. A scheduled job wakes up
-after midnight, reads a design brief for that date, rewrites the theme, checks
-the site still builds and still makes sense, and commits. If any part of that
-fails, nothing is committed and yesterday's design simply stays up.
+One is that the site should be clean and to the point. I like the unflashy
+nature of a lot of personal websites that I see, where the purpose of the site
+is not hampered by the structure or various bolt-ons and toys. “It should have
+the text I write, and little else” is a clear philosophy.
 
-Every version is kept. The [timeline](/timeline/) lets you drag back through
-previous days and see the site as it looked then, assets and all.
+On the other hand, I do like the extra layer of detail. I love it when there is
+some differentiating factor, or a nice theme, or the chance to make the site
+delight in some way. I’ve seen lots of personal sites that are lovely
+playgrounds.
 
-I'm curious which constraints turn out to matter. Legibility and contrast are
-enforced. Beyond that the brief is mostly an invitation to try something.
+So I hit on the idea of doing both. A simple, clean pelican site, but with a
+theme layer that can add lots of frills and fun on top.
+
+So what’s the theme? Why not have a new one every day?
+
+This is the result. Every night an AI agent rebuilds the theme of the site.
+Sometimes I give it inspiration, sometimes I let it “decide”. I’m curious to
+see what results come from different models, token budgets and prompts.
+
+Move the slider at the bottom to see the site as it was in the past.
