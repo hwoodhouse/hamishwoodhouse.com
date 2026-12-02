@@ -12,3 +12,5 @@ back to avoid repeating recent directions.
   masthead header, ornamental rules and drop-caps; editorial magazine feel.
 - 2026-12-01 — Blueprint: navy drafting-field with white chalk type, engineering
   grid-lines, tabular post schedule with monospace columns.
+- 2026-12-02 — Oscilloscope: cathode-black canvas with phosphor-green trace,
+  scanline overlay and analyser-grid; left-aligned signal log bars with waveform accents.

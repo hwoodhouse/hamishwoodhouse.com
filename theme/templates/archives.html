@@ -4,27 +4,26 @@
 
 {% block content %}
   <section class="archives-section">
-    <h1>Signals</h1>
-    <ul class="post-grid">
+    <h1>Signal Log</h1>
+    <ul class="post-list">
       {% for article in dates %}
-        <li class="post-grid-item">
-          <div class="instrument-header">
-            <span class="instrument-badge">#{{ loop.index }}</span>
-            <time class="instrument-badge" datetime="{{ article.date.isoformat() }}">
+        <li class="post-list-item">
+          <div class="post-line">
+            <span class="post-index">#{{ loop.index }}</span>
+            <time class="post-time" datetime="{{ article.date.isoformat() }}">
               {{ article.locale_date }}
             </time>
+            <div class="post-title-bar">
+              <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+              {% if article.summary %}
+                <p class="post-summary">{{ article.summary|striptags }}</p>
+              {% endif %}
+            </div>
           </div>
-          <div class="instrument-body">
-            <a class="post-grid-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-            {% if article.summary %}
-              <p class="post-summary">{{ article.summary|striptags }}</p>
-            {% endif %}
-          </div>
+          <div class="post-waveform"></div>
         </li>
       {% else %}
-        <li class="post-grid-item">
-          <p class="no-signals">— no signals received —</p>
-        </li>
+        <li class="no-signal">— no signals received —</li>
       {% endfor %}
     </ul>
   </section>
