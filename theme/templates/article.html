@@ -7,7 +7,7 @@
   <article class="post-article">
     <header class="post-meta">
       <h1>{{ article.title }}</h1>
-      <time class="post-meta-time" datetime="{{ article.date.isoformat() }}">
+      <time class="post-date" datetime="{{ article.date.isoformat() }}">
         {{ article.locale_date }}
       </time>
     </header>
@@ -17,6 +17,6 @@
   </article>
 
   <nav class="post-nav" aria-label="Post navigation">
-    <a href="{{ SITEURL }}/posts/">← All signals</a>
+    <a href="{{ SITEURL }}/posts/">← All entries</a>
   </nav>
 {% endblock %}

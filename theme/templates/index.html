@@ -8,7 +8,7 @@
   </section>
 
   <section class="posts">
-    <h2>Signal Log</h2>
+    <h2>On This Page</h2>
     <ul class="post-list">
       {% for article in articles %}
         <li class="post-list-item">
@@ -24,10 +24,12 @@
               {% endif %}
             </div>
           </div>
-          <div class="post-waveform"></div>
         </li>
+        {% if not loop.last %}
+        <li class="post-flourish" aria-hidden="true">— · —</li>
+        {% endif %}
       {% else %}
-        <li class="no-signal">— no signals received —</li>
+        <li class="no-posts">No entries yet.</li>
       {% endfor %}
     </ul>
   </section>

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}Signals — {{ SITENAME }}{% endblock %}
+{% block title %}Entries — {{ SITENAME }}{% endblock %}
 
 {% block content %}
   <section class="archives-section">
-    <h1>Signal Log</h1>
+    <h1>Entries</h1>
     <ul class="post-list">
       {% for article in dates %}
         <li class="post-list-item">
@@ -20,10 +20,12 @@
               {% endif %}
             </div>
           </div>
-          <div class="post-waveform"></div>
         </li>
+        {% if not loop.last %}
+        <li class="post-flourish" aria-hidden="true">— · —</li>
+        {% endif %}
       {% else %}
-        <li class="no-signal">— no signals received —</li>
+        <li class="no-posts">No entries yet.</li>
       {% endfor %}
     </ul>
   </section>

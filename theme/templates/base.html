@@ -15,13 +15,14 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
+    <span class="ornament">&#10044; &#10044; &#10044;</span>
+    <hr class="ornament-thin">
     <a class="site-title" href="{{ SITEURL }}/">
       {%- if page_name == 'index' %}<img class="site-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
       <span class="site-name">{{ SITENAME }}</span>
     </a>
-    <div class="header-frequency">
-      <span id="clock"></span> — CH 1: HOME &nbsp;│&nbsp; CH 2: CV &nbsp;│&nbsp; CH 3: SIGNALS &nbsp;│&nbsp; CH 4: TIMEBASE
-    </div>
+    <hr class="ornament-thin">
+    <span class="ornament">✦  ✦  ✦</span>
     <nav class="site-nav" aria-label="Main">
       <a href="{{ SITEURL }}/">Home</a>
       <a href="{{ SITEURL }}/cv/">CV</a>
@@ -37,7 +38,5 @@
   <footer class="site-footer">
     <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">See previous days</a>.</p>
   </footer>
-
-  <script>(function(){function u(){var n=new Date(),t=[n.getHours(),n.getMinutes(),n.getSeconds()].map(function(v){return String(v).padStart(2,'0')}).join(':');var e=document.getElementById('clock');if(e)e.textContent=t}u();setInterval(u,1000)})();</script>
 </body>
 </html>

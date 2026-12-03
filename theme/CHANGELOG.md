@@ -14,3 +14,4 @@ back to avoid repeating recent directions.
   grid-lines, tabular post schedule with monospace columns.
 - 2026-12-02 — Oscilloscope: cathode-black canvas with phosphor-green trace,
   scanline overlay and analyser-grid; left-aligned signal log bars with waveform accents.
+- 2026-12-03 — Marginalia: warm vellum pages with Georgian serif type, burnished ornaments, hand-ruled post separators, drop caps; departure into annotated manuscript aesthetic.
