@@ -8,7 +8,7 @@
   </section>
 
   <section class="posts">
-    <h2>On This Page</h2>
+    <h2>Departures</h2>
     <ul class="post-list">
       {% for article in articles %}
         <li class="post-list-item">
@@ -26,7 +26,7 @@
           </div>
         </li>
         {% if not loop.last %}
-        <li class="post-flourish" aria-hidden="true">— · —</li>
+        <li class="post-flourish" aria-hidden="true">&mdash;&nbsp;&nbsp;.&nbsp;&nbsp;&mdash;</li>
         {% endif %}
       {% else %}
         <li class="no-posts">No entries yet.</li>

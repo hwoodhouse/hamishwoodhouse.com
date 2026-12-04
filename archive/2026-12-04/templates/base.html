@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITEDESCRIPTION }}{% endblock %}">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/main.css">
+  {% if FEED_ALL_ATOM %}
+  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }}" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">
+  {% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-band">
+      <a class="header-brand" href="{{ SITEURL }}/">
+        {%- if page_name == 'index' %}<img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
+        <span class="header-name">{{ SITENAME }}</span>
+      </a>
+      <span class="header-status"><span class="status-dot"></span> Online</span>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="{{ SITEURL }}/">Home</a>
+      <a href="{{ SITEURL }}/cv/">CV</a>
+      <a href="{{ SITEURL }}/posts/">Posts</a>
+      <a href="{{ SITEURL }}/timeline/">Timeline</a>
+    </nav>
+  </header>
+
+  <main id="content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">See previous days</a>.</p>
+  </footer>
+</body>
+</html>

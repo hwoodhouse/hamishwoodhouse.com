@@ -5,18 +5,18 @@
 {% block head %}
 <style>
   .tl { display: flex; flex-direction: column; gap: 1rem; }
-  .tl h1 { margin-top: 0; }
-  .tl-note { color: var(--ink-faint); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 0.5rem; font-style: italic; }
+  .tl h1 { margin-top: 0; font-size: 1.5rem; }
+  .tl-note { color: var(--ink-dim); font-size: 0.875rem; line-height: 1.6; margin-bottom: 0.5rem; font-style: italic; font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; }
   .tl-controls {
     display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
-    padding: 0.75rem 1rem; border: 1px solid var(--ink-rule);
-    background: var(--parchment-alt);
+    padding: 0.625rem 1rem; border: 1px solid var(--ink-rule);
+    background: var(--bg-panel);
   }
   .tl-slider { flex: 1 1 14rem; min-width: 10rem; accent-color: var(--accent); }
-  .tl-date { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); font-size: 0.875rem; letter-spacing: 0.04em; font-family: Georgia, serif; }
+  .tl-date { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.06em; font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; text-transform: uppercase; }
   .tl-btn { min-width: 2.5rem; min-height: 2.5rem; cursor: pointer;
-    background: transparent; border: 1px solid var(--ink-rule); color: var(--ink-faint);
-    font-family: Georgia, serif; font-size: 0.9375rem; padding: 0 0.75rem;
+    background: transparent; border: 1px solid var(--ink-rule); color: var(--ink-dim);
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 0.8125rem; padding: 0 0.75rem;
     transition: border-color 0.15s ease, color 0.15s ease;
   }
   .tl-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -42,7 +42,7 @@
            aria-label="Archived date">
     <button type="button" class="tl-btn" id="tl-next" aria-label="Next day">&rarr;</button>
     <span class="tl-date" id="tl-date" aria-live="polite"></span>
-    <a id="tl-open" href="#" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.8125rem;font-family:Georgia,serif;">Open full page</a>
+    <a id="tl-open" href="#" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.75rem;font-family:'SF Mono',Menlo,Monaco,Consolas,monospace;">Open full page</a>
   </div>
 
   <p class="tl-note" id="tl-empty" hidden>

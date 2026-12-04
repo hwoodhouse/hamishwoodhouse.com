@@ -1,0 +1,424 @@
+/* ---------------------------------------------------------------------------
+   Terminal — airport signage / wayfinding.
+   Dark control-room field, green-panel info zones, Helvetica-tinged type.
+   Structured grids, monospaced timestamps, status-coded accents.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --bg:          #0b1120;       /* deep slate field                 */
+  --bg-panel:    #141d30;       /* panel fill                       */
+  --bg-strip:    #1a2540;       /* alternate band                   */
+  --ink:         #d8dee8;       /* body text                        */
+  --ink-dim:     #6b7fa3;       /* muted labels                     */
+  --ink-rule:    #2a3550;       /* divider                          */
+  --accent:      #4ade80;       /* terminal green — status active   */
+  --accent-alt:  #fbbf24;       /* amber — secondary status         */
+  --title:       #ffffff;       /* headings, pure white             */
+  --measure:  56rem;
+  --gap:      1.5rem;
+}
+
+/* --- Page ground --------------------------------------------------------- */
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: calc(var(--measure) + 4rem)) {
+  body { background-color: var(--bg); }
+}
+
+/* --- Reset & baselines --------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+h1, h2, h3 {
+  color: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p, ul, ol {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+a:hover { opacity: 0.85; }
+
+strong { font-weight: 700; }
+
+img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+
+pre {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--ink-rule);
+  border-left: 3px solid var(--accent-alt);
+}
+
+code {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125em;
+  background: var(--bg-panel);
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--ink-rule);
+  border-radius: 2px;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 3px solid var(--accent-alt);
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+ul, ol { padding-left: 1.5rem; }
+
+/* --- Skip link ----------------------------------------------------------- */
+
+.skip-link {
+  position: absolute; left: -100vw; top: 0.5rem; z-index: 10;
+  padding: 0.5rem 0.75rem; background: var(--accent); color: var(--bg);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; font-size: 0.8125rem;
+}
+.skip-link:focus { left: var(--gap); }
+
+/* --- Focus-visible ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Layout regions ------------------------------------------------------ */
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+.site-header {
+  padding-top: 1.5rem;
+  padding-bottom: 0;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.site-main {
+  padding-block: 2rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--ink-rule);
+}
+
+@media (max-width: 36rem) {
+  :root { --gap: 1rem; --measure: 100%; }
+  body { font-size: 0.9375rem; }
+}
+
+/* --- Header: wayfinding bar ---------------------------------------------- */
+
+.site-header {
+  position: relative;
+}
+
+.header-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+
+.header-portrait {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ink-rule);
+}
+
+.header-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--title);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-status {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* --- Nav: segmented tabs ----------------------------------------------- */
+
+.header-nav {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--ink-rule);
+}
+
+.header-nav a {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-right: 1px solid var(--ink-rule);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.header-nav a:last-child { border-right: none; }
+.header-nav a:hover,
+.header-nav a:focus-visible {
+  color: var(--title);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+/* --- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.site-footer a { color: var(--accent-alt); }
+.site-footer a:hover { opacity: 0.8; }
+
+/* --- Headings ------------------------------------------------------------ */
+
+h1 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+h2 {
+  font-size: 0.8125rem;
+  margin: 2rem 0 1rem;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
+
+/* =========================================================================
+   POST LIST — departure-board style rows
+   ========================================================================= */
+
+.posts { margin-top: 1.5rem; }
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list-item {
+  background: var(--bg-panel);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.post-list-item:hover {
+  background: var(--bg-strip);
+  border-left-color: var(--accent);
+}
+
+.post-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.post-index {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--accent);
+  min-width: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+.post-time {
+  font-size: 0.6875rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+  min-width: 5.5rem;
+}
+
+.post-title-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title-bar a {
+  color: var(--title);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.post-title-bar a:hover {
+  color: var(--accent);
+}
+
+.post-summary {
+  margin: 0.25rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.no-posts {
+  padding: 3rem 0;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================================================
+   SINGLE POST / PAGE
+   ========================================================================= */
+
+.post-article,
+.page-article {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.post-meta {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.post-meta h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.post-date {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.post-body p {
+  margin-bottom: 1.25rem;
+}
+
+/* Post nav */
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-rule);
+  display: flex;
+  justify-content: space-between;
+}
+.post-nav a {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.archives-section {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Timeline chrome — keep variable compat for inline styled chrome -------- */
+
+.tl h1, .tl-note, .tl-controls, .tl-slider, .tl-btn,
+.tl-date, .tl-frame, #tl-empty, #tl-open {
+  /* Inline timeline styles reference these variables; keep them */
+}
+
+:root {
+  --edge:       var(--ink-rule);
+  --screen-glow: var(--bg-panel);
+  --trace:      var(--accent);
+  --trace-dim:  var(--accent-alt);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.6; }
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--ink-rule); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-dim); }

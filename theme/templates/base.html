@@ -15,15 +15,14 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
-    <span class="ornament">&#10044; &#10044; &#10044;</span>
-    <hr class="ornament-thin">
-    <a class="site-title" href="{{ SITEURL }}/">
-      {%- if page_name == 'index' %}<img class="site-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
-      <span class="site-name">{{ SITENAME }}</span>
-    </a>
-    <hr class="ornament-thin">
-    <span class="ornament">✦  ✦  ✦</span>
-    <nav class="site-nav" aria-label="Main">
+    <div class="header-band">
+      <a class="header-brand" href="{{ SITEURL }}/">
+        {%- if page_name == 'index' %}<img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
+        <span class="header-name">{{ SITENAME }}</span>
+      </a>
+      <span class="header-status"><span class="status-dot"></span> Online</span>
+    </div>
+    <nav class="header-nav" aria-label="Main">
       <a href="{{ SITEURL }}/">Home</a>
       <a href="{{ SITEURL }}/cv/">CV</a>
       <a href="{{ SITEURL }}/posts/">Posts</a>
