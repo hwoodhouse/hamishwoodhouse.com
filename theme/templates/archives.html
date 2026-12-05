@@ -5,6 +5,7 @@
 {% block content %}
   <section class="archives-section">
     <h1>Archives</h1>
+    <hr class="section-rule section-rule--navy" style="margin:1rem 0 1.5rem;">
     <ul class="post-list">
       {% for article in dates %}
         <li class="post-list-item">
@@ -21,9 +22,6 @@
             </div>
           </div>
         </li>
-        {% if not loop.last %}
-        <li class="post-flourish" aria-hidden="true">&mdash;&nbsp;&nbsp;.&nbsp;&nbsp;&mdash;</li>
-        {% endif %}
       {% else %}
         <li class="no-posts">No entries yet.</li>
       {% endfor %}

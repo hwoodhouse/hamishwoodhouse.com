@@ -1,21 +1,20 @@
 /* ---------------------------------------------------------------------------
-   Terminal — airport signage / wayfinding.
-   Dark control-room field, green-panel info zones, Helvetica-tinged type.
-   Structured grids, monospaced timestamps, status-coded accents.
+   Poster — London Underground / British Rail poster style.
+   Cream paper stock, bold colour blocking, geometric type, diagonal energy.
+   Three accent colours on a white-room field. No dark-mode pastiche.
    --------------------------------------------------------------------------- */
 
 /* --- Colours ------------------------------------------------------------- */
 
 :root {
-  --bg:          #0b1120;       /* deep slate field                 */
-  --bg-panel:    #141d30;       /* panel fill                       */
-  --bg-strip:    #1a2540;       /* alternate band                   */
-  --ink:         #d8dee8;       /* body text                        */
-  --ink-dim:     #6b7fa3;       /* muted labels                     */
-  --ink-rule:    #2a3550;       /* divider                          */
-  --accent:      #4ade80;       /* terminal green — status active   */
-  --accent-alt:  #fbbf24;       /* amber — secondary status         */
-  --title:       #ffffff;       /* headings, pure white             */
+  --bg:          #f6f1ea;       /* warm paper field               */
+  --bg-alt:      #ede6db;       /* secondary band                 */
+  --ink:         #1a1a2e;       /* near-black body text           */
+  --ink-dim:     #5c5c72;       /* muted labels                   */
+  --ink-rule:    #c9bfb0;       /* divider                        */
+  --crimson:     #d64045;       /* primary accent — crimson       */
+  --navy:        #1b2a4a;       /* structural accent — navy       */
+  --ochre:       #e09f3e;       /* secondary accent — ochre       */
   --measure:  56rem;
   --gap:      1.5rem;
 }
@@ -25,7 +24,7 @@
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: Georgia, "Times New Roman", Times, serif;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -43,10 +42,10 @@ body {
 html { scroll-behavior: smooth; }
 
 h1, h2, h3 {
-  color: var(--title);
+  color: var(--navy);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 p, ul, ol {
@@ -55,43 +54,44 @@ p, ul, ol {
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--crimson);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
   transition: opacity 0.15s ease;
 }
-a:hover { opacity: 0.85; }
+a:hover { opacity: 0.8; }
 
 strong { font-weight: 700; }
 
 img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
 
 pre {
-  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 0.8125rem;
   line-height: 1.6;
   margin: 1.5rem 0;
   padding: 0.75rem 1rem;
   overflow-x: auto;
-  background: var(--bg-panel);
-  border: 1px solid var(--ink-rule);
-  border-left: 3px solid var(--accent-alt);
+  background: var(--bg-alt);
+  border-left: 4px solid var(--ochre);
 }
 
 code {
-  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8125em;
-  background: var(--bg-panel);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.875em;
+  background: var(--bg-alt);
   padding: 0.1em 0.35em;
-  border: 1px solid var(--ink-rule);
   border-radius: 2px;
 }
 
 blockquote {
   margin: 1.5rem 0;
-  padding: 0.5rem 0 0.5rem 1.25rem;
-  border-left: 3px solid var(--accent-alt);
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  border-left: 4px solid var(--crimson);
   color: var(--ink-dim);
   font-style: italic;
+  background: linear-gradient(90deg, rgba(214,64,69,0.06), transparent);
 }
 
 ul, ol { padding-left: 1.5rem; }
@@ -100,16 +100,15 @@ ul, ol { padding-left: 1.5rem; }
 
 .skip-link {
   position: absolute; left: -100vw; top: 0.5rem; z-index: 10;
-  padding: 0.5rem 0.75rem; background: var(--accent); color: var(--bg);
-  text-decoration: none; font-weight: 700; letter-spacing: 0.04em;
-  text-transform: uppercase; font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem; background: var(--crimson); color: #fff;
+  text-decoration: none; font-weight: 700; font-size: 0.8125rem;
 }
 .skip-link:focus { left: var(--gap); }
 
 /* --- Focus-visible ------------------------------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--navy);
   outline-offset: 2px;
 }
 
@@ -123,114 +122,122 @@ ul, ol { padding-left: 1.5rem; }
   padding-inline: var(--gap);
 }
 
-.site-header {
-  padding-top: 1.5rem;
-  padding-bottom: 0;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--ink-rule);
-}
+.site-header { padding-top: 1.5rem; }
 
-.site-main {
-  padding-block: 2rem;
-}
+.site-main { padding-block: 2rem; }
 
-.site-footer {
-  padding-block: 1.5rem 2.5rem;
-  border-top: 1px solid var(--ink-rule);
-}
+.site-footer { padding-block: 1.5rem 2.5rem; }
 
 @media (max-width: 36rem) {
   :root { --gap: 1rem; --measure: 100%; }
   body { font-size: 0.9375rem; }
 }
 
-/* --- Header: wayfinding bar ---------------------------------------------- */
+/* --- Header: travel poster banner ---------------------------------------- */
 
-.site-header {
+.header-banner {
   position: relative;
+  margin-inline: calc(var(--gap) * -1);
+  padding: 1.75rem var(--gap);
+  background: var(--navy);
+  clip-path: polygon(0 0, 100% 0%, 100% 92%, 0 100%);
+  margin-bottom: -0.5rem;
 }
 
-.header-band {
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
 }
 
 .header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.75rem;
   text-decoration: none;
 }
 
 .header-portrait {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--ink-rule);
+  border: 2px solid var(--ochre);
 }
 
 .header-name {
-  font-size: 1.125rem;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 1.35rem;
   font-weight: 800;
-  color: var(--title);
-  letter-spacing: 0.08em;
+  color: #fff;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.header-status {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+.header-tagline {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 0.75rem;
+  color: var(--ochre);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  margin-top: 0.15rem;
+}
+
+/* Decorative roundel (Transport-style logo ring) */
+.roundel {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid var(--crimson);
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  user-select: none;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.roundel::after {
+  content: "";
+  position: absolute;
+  width: 1.75rem;
+  height: 3px;
+  background: var(--crimson);
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-/* --- Nav: segmented tabs ----------------------------------------------- */
+/* --- Nav: bar-style tabs ------------------------------------------------- */
 
 .header-nav {
   display: flex;
   gap: 0;
-  border-top: 1px solid var(--ink-rule);
+  padding: 0 var(--gap);
+  margin-top: 1rem;
 }
 
 .header-nav a {
   display: block;
-  padding: 0.6rem 1.25rem;
-  color: var(--ink-dim);
-  text-decoration: none;
-  font-size: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  color: var(--navy);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-right: 1px solid var(--ink-rule);
-  transition: color 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-.header-nav a:last-child { border-right: none; }
 .header-nav a:hover,
 .header-nav a:focus-visible {
-  color: var(--title);
-  background: rgba(74, 222, 128, 0.06);
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+  background: rgba(214,64,69,0.05);
+}
+.header-nav a.active,
+.header-nav a[aria-current="page"] {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
 }
 
 /* --- Footer ------------------------------------------------------------ */
@@ -239,10 +246,28 @@ ul, ol { padding-left: 1.5rem; }
   color: var(--ink-dim);
   font-size: 0.75rem;
   line-height: 1.5;
-  letter-spacing: 0.02em;
 }
-.site-footer a { color: var(--accent-alt); }
+.site-footer a { color: var(--crimson); }
 .site-footer a:hover { opacity: 0.8; }
+
+/* --- Colour-bar rule ----------------------------------------------------- */
+
+.section-rule {
+  height: 6px;
+  margin: 2rem 0 1.5rem;
+  border: none;
+}
+.section-rule--crimson { background: var(--crimson); }
+.section-rule--navy   { background: var(--navy); }
+.section-rule--ochre   { background: var(--ochre); }
+.section-rule--mixed {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--crimson) 0, var(--crimson) 1.25rem,
+    var(--navy) 1.25rem, var(--navy) 2.5rem,
+    var(--ochre) 2.5rem, var(--ochre) 3.75rem
+  );
+}
 
 /* --- Headings ------------------------------------------------------------ */
 
@@ -252,18 +277,19 @@ h1 {
 }
 
 h2 {
-  font-size: 0.8125rem;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.875rem;
   margin: 2rem 0 1rem;
-  color: var(--accent);
-  letter-spacing: 0.14em;
+  color: var(--crimson);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 
 /* =========================================================================
-   POST LIST — departure-board style rows
+   POST LIST — travel itinerary cards
    ========================================================================= */
 
 .posts { margin-top: 1.5rem; }
@@ -274,14 +300,18 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 }
 
 .post-list-item {
-  background: var(--bg-panel);
-  padding: 0.85rem 1rem;
-  border-left: 3px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  border: 2px solid var(--ink-rule);
+  border-left: 5px solid var(--ochre);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .post-list-item:hover {
-  background: var(--bg-strip);
-  border-left-color: var(--accent);
+  border-color: var(--crimson);
+  border-left-color: var(--crimson);
+  box-shadow: 3px 3px 0 var(--navy);
+  transform: translate(-1px, -1px);
 }
 
 .post-line {
@@ -292,20 +322,18 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 }
 
 .post-index {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
   font-size: 0.6875rem;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--navy);
   min-width: 1.25rem;
-  font-variant-numeric: tabular-nums;
-  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
 }
 
 .post-time {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
-  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
-  letter-spacing: 0.03em;
   min-width: 5.5rem;
 }
 
@@ -315,20 +343,22 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 }
 
 .post-title-bar a {
-  color: var(--title);
-  font-size: 0.9375rem;
+  color: var(--navy);
+  font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  letter-spacing: -0.01em;
 }
 .post-title-bar a:hover {
-  color: var(--accent);
+  color: var(--crimson);
 }
 
 .post-summary {
   margin: 0.25rem 0 0;
   color: var(--ink-dim);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .no-posts {
@@ -352,19 +382,21 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 .post-meta {
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ink-rule);
 }
 
 .post-meta h1 {
   margin: 0 0 0.5rem;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .post-date {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--ink-dim);
-  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
-  letter-spacing: 0.04em;
+  font-style: italic;
 }
 
 .post-body p {
@@ -375,14 +407,17 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 .post-nav {
   margin-top: 2.5rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--ink-rule);
+  border-top: 2px solid var(--ink-rule);
   display: flex;
   justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 .post-nav a {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  text-decoration: none;
 }
 
 .archives-section {
@@ -400,9 +435,9 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
 
 :root {
   --edge:       var(--ink-rule);
-  --screen-glow: var(--bg-panel);
-  --trace:      var(--accent);
-  --trace-dim:  var(--accent-alt);
+  --screen-glow: var(--bg-alt);
+  --trace:      var(--crimson);
+  --trace-dim:  var(--navy);
 }
 
 /* Reduced motion */
@@ -410,10 +445,6 @@ h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 0.6; }
   }
 }
 
