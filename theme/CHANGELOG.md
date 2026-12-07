@@ -17,4 +17,5 @@ back to avoid repeating recent directions.
 - 2026-12-03 — Marginalia: warm vellum pages with Georgian serif type, burnished ornaments, hand-ruled post separators, drop caps; departure into annotated manuscript aesthetic.
 - 2026-12-05 — Poster: cream paper stock with crimson / navy / ochre colour blocking, Transport-style roundel header, travel-itinerary post cards, diagonal clip-path banner.
 - 2026-12-04 — Terminal: deep slate field with green-panel info zones, Helvetica-tinged wayfinding type, departure-board post rows with monospace timestamps and status-coded accents.
+- 2026-12-07 — Seed Catalogue: cream stock with navy ink, classification-bar nav tabs, tabular ruled post rows with Latin-style italic numbering, dot-corner divider rules.
 - 2026-12-06 — Herbarium: warm ivory stock with forest-green accents, leaf-divider rules, specimen cards for posts, decorative corner fleurons on header banner.

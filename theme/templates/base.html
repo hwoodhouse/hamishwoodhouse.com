@@ -24,15 +24,18 @@
         </span>
       </a>
       <span class="header-species" aria-hidden="true">
-        A collection of writings<br>&amp; observations
+        Seed Catalogue<br>&amp; Collection
       </span>
     </div>
-    <nav class="header-nav" aria-label="Main">
-      <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
-      <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
-      <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
-      <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
-    </nav>
+    <div class="classification-bar">
+      <span class="classification-label">Annual &amp; Perennial Writings</span>
+      <nav class="header-nav" aria-label="Main">
+        <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
+        <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
+        <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+      </nav>
+    </div>
   </div>
 
   <main id="content" class="site-main">
@@ -40,7 +43,7 @@
   </main>
 
   <footer class="site-footer">
-    <hr class="section-rule section-rule--mixed">
+    <hr class="section-rule section-rule--dots">
     <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">See previous days</a>.</p>
   </footer>
 </body>
