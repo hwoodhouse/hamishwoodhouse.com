@@ -5,7 +5,8 @@
 
 For each archive/<date>/ (a night's theme), builds the site into
 OUTPUT_DIR/archive/<date>/ with SITEURL=/archive/<date>, then writes
-OUTPUT_DIR/archive/index.json listing the days that built. The words always
+OUTPUT_DIR/archive/index.json listing the days that built, and
+OUTPUT_DIR/archive/themes.json with each day's meta.json (for the theme card). The words always
 come from content/, so every day shows the same text in that night's design.
 
 A day whose theme no longer builds with current content is skipped with a
@@ -57,6 +58,16 @@ def main() -> int:
     built = [d for d in days() if build(d, out)]
     (out / "archive").mkdir(parents=True, exist_ok=True)
     (out / "archive" / "index.json").write_text(json.dumps(built, indent=0) + "\n", encoding="utf-8")
+
+    # Name, summary, model and tokens per day, for the theme card.
+    themes = {}
+    for day in built:
+        try:
+            themes[day] = json.loads((ARCHIVE / day / "meta.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    (out / "archive" / "themes.json").write_text(
+        json.dumps(themes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Archived days built: {len(built)} of {len(days())}")
     return 0
 

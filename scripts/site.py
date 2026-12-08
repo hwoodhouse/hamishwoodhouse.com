@@ -153,6 +153,18 @@ def publish_theme() -> int:
         print("No theme changes. Nothing to publish; the site stays as it is.")
         return 0
 
+    # The theme card must describe tonight's theme, not yesterday's.
+    try:
+        name = json.loads((ROOT / "theme" / "theme.json").read_text(encoding="utf-8")).get("name")
+        earlier = sorted(p for p in (ROOT / "archive").glob("*/meta.json") if p.parent.name < date)
+        last = json.loads(earlier[-1].read_text(encoding="utf-8")).get("name") if earlier else None
+    except (OSError, ValueError):
+        name = last = None
+    if name and last and name.strip().lower() == last.strip().lower():
+        print(f"GATE FAILED: theme/theme.json still names yesterday's theme ({name!r}). "
+              "Describe tonight's theme. Nothing committed.", file=sys.stderr)
+        return 1
+
     changelog = (ROOT / "theme" / "CHANGELOG.md").read_text(encoding="utf-8")
     if date not in changelog:
         print(f"WARNING: theme/CHANGELOG.md has no entry for {date}.")

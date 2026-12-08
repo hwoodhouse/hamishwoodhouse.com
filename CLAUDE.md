@@ -48,6 +48,8 @@ Also:
   inside a Shadow DOM, so it looks the same every night. Don't restyle,
   replicate or work around it; leave clear space at the bottom of the home
   page (it adds its own bottom padding to `<body>`).
+  The same goes for the theme card in the bottom-right corner above it; feed
+  it through `theme/theme.json` (see below), and keep that corner uncluttered.
 - The words live in `content/` only. `archive/<date>/` keeps each night's
   theme (templates + static), not the built site; every deploy renders
   today's content through every archived theme, so past days show the
@@ -123,6 +125,16 @@ Constraints on how, not what:
 
 ## Before you finish
 
+Write `theme/theme.json`. The home page's corner card (injected by the
+timeline-bar plugin, not the theme) shows it to visitors:
+
+```json
+{"name": "Two to five words", "summary": "One or two plain sentences, at most 45 words, on what tonight's design is and why.", "model": "the model you actually ran on", "tokens": 123456}
+```
+
+- `name`: a fresh name; publish refuses yesterday's.
+- `tokens`: total tokens this run used, if you can see it; otherwise `null`. Never guess.
+
 Run the gate and get it clean:
 
 ```bash
@@ -132,7 +144,7 @@ Run the gate and get it clean:
 It checks the site builds, every page still exists, no raw `{{ }}` leaked, no
 local asset references are broken, the nav survived, the timeline still
 functions, and the main pages fit a **360px phone without sideways scrolling**
-(it names the element that's too wide). **A failure means nothing ships and
+(it names the element that's too wide), and `theme/theme.json` is valid. **A failure means nothing ships and
 yesterday's theme stays live**, so iterate until it passes.
 
 If the gate says the phone-width check was SKIPPED, set it up once on this

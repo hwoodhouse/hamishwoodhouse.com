@@ -2,7 +2,8 @@
 """Archive tonight's *theme* (not the built site).
 
 archive/<date>/ holds a copy of theme/templates and theme/static as they were
-that night. The words live in content/ and are never archived: at deploy time
+that night, plus meta.json (name, summary, model, tokens, brief) for the theme
+card. The words live in content/ and are never archived: at deploy time
 scripts/build_archive.py renders today's content through every archived theme,
 so each past day shows the current text in that day's design.
 """
@@ -19,6 +20,34 @@ THEME = ROOT / "theme"
 ARCHIVE = ROOT / "archive"
 INDEX = ARCHIVE / "index.json"
 PARTS = ("templates", "static")
+PLAN = ROOT / ".tonight.json"
+
+
+def write_meta(date: str, dest: Path) -> None:
+    """Save theme/theme.json (name, summary, model, tokens) with the day,
+    plus which brief it was built from, for the theme card on the site."""
+    try:
+        meta = json.loads((THEME / "theme.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        meta = {}
+    try:
+        plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        plan = {}
+    if plan.get("date") != date:
+        plan = {}
+    source = plan.get("source", "")
+    kind = source.split(" (")[0].split(" prompts/")[0] if source else ""
+    brief = " · ".join(x for x in (kind.capitalize(), plan.get("title", "")) if x) or None
+    out = {
+        "date": date,
+        "name": meta.get("name"),
+        "summary": meta.get("summary"),
+        "model": meta.get("model") or (plan.get("model") if plan.get("model") not in (None, "", "default") else None),
+        "tokens": meta.get("tokens"),
+        "brief": brief,
+    }
+    (dest / "meta.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -35,6 +64,7 @@ def main() -> int:
             shutil.rmtree(dest)
             return 1
         shutil.copytree(src, dest / part)
+    write_meta(date, dest)
 
     # Rebuild the index from what's actually on disk rather than appending to
     # the old file — self-healing if a run half-failed or a day was deleted.

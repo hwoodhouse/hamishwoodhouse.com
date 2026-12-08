@@ -182,6 +182,28 @@ def check_timeline() -> None:
             fail(f"timeline page lost its {what} ({needle})")
 
 
+def check_theme_card() -> None:
+    """theme/theme.json feeds the theme card: it needs a name and a summary."""
+    import json
+    path = ROOT / "theme" / "theme.json"
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8"))
+    except OSError:
+        fail("theme/theme.json missing — write {name, summary, model, tokens} for tonight's theme")
+        return
+    except ValueError as exc:
+        fail(f"theme/theme.json is not valid JSON — {exc}")
+        return
+    for key in ("name", "summary"):
+        if not isinstance(meta.get(key), str) or not meta[key].strip():
+            fail(f"theme/theme.json needs a non-empty \"{key}\"")
+    if isinstance(meta.get("summary"), str) and len(meta["summary"].split()) > 45:
+        fail("theme/theme.json summary is over 45 words; keep it to a sentence or two")
+    tokens = meta.get("tokens")
+    if tokens is not None and not (isinstance(tokens, int) and tokens >= 0):
+        fail("theme/theme.json \"tokens\" must be a whole number, or null if unknown")
+
+
 def check_home_portrait() -> None:
     """The home page header shows Hamish's portrait (see CLAUDE.md)."""
     page = BUILD / "index.html"
@@ -316,6 +338,7 @@ def main() -> int:
     check_timeline()
     check_home_timeline_bar()
     check_home_portrait()
+    check_theme_card()
     check_phone_width()
 
     # Nav only has to survive on the main pages; article pages inherit it.

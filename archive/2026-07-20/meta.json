@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-20",
+  "name": "Starter theme",
+  "summary": "Plain system-font layout, single measure column, light/dark via `prefers-color-scheme`.",
+  "model": null,
+  "tokens": null,
+  "brief": null
+}
