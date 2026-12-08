@@ -14,25 +14,38 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-header">
-    <a class="site-title" href="{{ SITEURL }}/">
-      {%- if page_name == 'index' %}<img class="site-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
-      <span class="site-name">{{ SITENAME }}</span>
-    </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="{{ SITEURL }}/">Home</a>
-      <a href="{{ SITEURL }}/cv/">CV</a>
-      <a href="{{ SITEURL }}/posts/">Posts</a>
-      <a href="{{ SITEURL }}/timeline/">Timeline</a>
-    </nav>
-  </header>
+  <div class="header-banner">
+    <div class="header-inner">
+      <a class="header-brand" href="{{ SITEURL }}/">
+        {%- if page_name == 'index' %}<img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
+        <span>
+          <span class="header-name">{{ SITENAME }}</span>
+          <span class="header-tagline">hamishwoodhouse.com</span>
+        </span>
+      </a>
+      <span class="callsign" aria-hidden="true">
+        <span class="callsign-badge">HWW</span>
+        <span class="callsign-label">Callsign</span>
+      </span>
+    </div>
+    <div class="flight-strip">
+      <span class="strip-label">Arrivals &amp; Departures</span>
+      <nav class="header-nav" aria-label="Main">
+        <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
+        <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
+        <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+      </nav>
+    </div>
+  </div>
 
   <main id="content" class="site-main">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">See previous days</a>.</p>
+    <hr class="section-rule section-rule--dots">
+    <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
   </footer>
 </body>
 </html>

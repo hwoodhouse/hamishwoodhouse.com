@@ -12,3 +12,11 @@ back to avoid repeating recent directions.
   masthead header, ornamental rules and drop-caps; editorial magazine feel.
 - 2026-12-01 — Blueprint: navy drafting-field with white chalk type, engineering
   grid-lines, tabular post schedule with monospace columns.
+- 2026-12-02 — Oscilloscope: cathode-black canvas with phosphor-green trace,
+  scanline overlay and analyser-grid; left-aligned signal log bars with waveform accents.
+- 2026-12-03 — Marginalia: warm vellum pages with Georgian serif type, burnished ornaments, hand-ruled post separators, drop caps; departure into annotated manuscript aesthetic.
+- 2026-12-05 — Poster: cream paper stock with crimson / navy / ochre colour blocking, Transport-style roundel header, travel-itinerary post cards, diagonal clip-path banner.
+- 2026-12-04 — Terminal: deep slate field with green-panel info zones, Helvetica-tinged wayfinding type, departure-board post rows with monospace timestamps and status-coded accents.
+- 2026-12-08 — Flight Strip & Approach Plate: dark radar-screen field with precision dot-grid, monospace instrument readouts, steel-blue ACRO-style typography, ATC callsign header badge, flat-row route manifest for posts, articles styled like approach charts. Structural departure from all previous catalogue/botanical/lab themes.
+- 2026-12-07 — Seed Catalogue: cream stock with navy ink, classification-bar nav tabs, tabular ruled post rows with Latin-style italic numbering, dot-corner divider rules.
+- 2026-12-06 — Herbarium: warm ivory stock with forest-green accents, leaf-divider rules, specimen cards for posts, decorative corner fleurons on header banner.

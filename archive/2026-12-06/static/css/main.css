@@ -1,0 +1,513 @@
+/* ---------------------------------------------------------------------------
+   Herbarium — pressed-flower botanical specimen book.
+   Warm ivory stock, forest-green accents, serif elegance, leaf motifs.
+   Specimen cards replace standard lists; decorative rules divide sections.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --bg:          #faf6f0;       /* warm ivory stock                */
+  --bg-alt:      #f0ebe3;       /* secondary band                  */
+  --ink:         #3a3226;       /* bark-brown body text            */
+  --ink-dim:     #7a7164;       /* muted labels                    */
+  --ink-rule:    #d6cfc4;       /* divider                         */
+  --green:       #2e5a3c;       /* primary — forest green          */
+  --green-light: #5a8f6b;       /* lighter green for links/hovers  */
+  --sage:        #8fa88e;       /* accent — muted sage             */
+  --brown:       #8b6f4e;       /* warm brown for ornamental       */
+  --measure:  56rem;
+  --gap:      1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:          #1a1914;       /* dark parchment                  */
+    --bg-alt:      #24221c;       /* secondary band                  */
+    --ink:         #dccfb8;       /* warm ivory text                 */
+    --ink-dim:     #9a9080;       /* muted labels                    */
+    --ink-rule:    #3a362c;       /* divider                         */
+    --green:       #5ab87a;       /* luminous green on dark          */
+    --green-light: #7fd49a;       /* brighter hover                  */
+    --sage:        #6a8f75;       /* muted sage                      */
+    --brown:       #b8956e;       /* warm brown                      */
+  }
+}
+
+/* --- Page ground --------------------------------------------------------- */
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: calc(var(--measure) + 4rem)) {
+  body { background-color: var(--bg); }
+}
+
+/* --- Reset & baselines --------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+h1, h2, h3 {
+  color: var(--green);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+p, ul, ol {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+a:hover { color: var(--green-light); opacity: 0.85; }
+
+strong { font-weight: 700; }
+
+img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+
+pre {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: var(--bg-alt);
+  border-left: 3px solid var(--green);
+}
+
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.875em;
+  background: var(--bg-alt);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  border-left: 3px solid var(--sage);
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+ul, ol { padding-left: 1.5rem; }
+
+/* --- Skip link ----------------------------------------------------------- */
+
+.skip-link {
+  position: absolute; left: -100vw; top: 0.5rem; z-index: 10;
+  padding: 0.5rem 0.75rem; background: var(--green); color: #fff;
+  text-decoration: none; font-weight: 700; font-size: 0.8125rem;
+}
+.skip-link:focus { left: var(--gap); }
+
+/* --- Focus-visible ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* --- Layout regions ------------------------------------------------------ */
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+.site-header { padding-top: 1.5rem; }
+
+.site-main { padding-block: 2rem; }
+
+.site-footer { padding-block: 1.5rem 2.5rem; }
+
+@media (max-width: 36rem) {
+  :root { --gap: 1rem; --measure: 100%; }
+  body { font-size: 0.9375rem; }
+}
+
+/* =========================================================================
+   HEADER — botanical specimen frame
+   Deep green banner with decorative corner fleurons
+   ========================================================================= */
+
+.header-banner {
+  position: relative;
+  margin-inline: calc(var(--gap) * -1);
+  padding: 2rem var(--gap);
+  background: var(--green);
+}
+
+/* Corner fleurons via pseudo-elements */
+.header-banner::before,
+.header-banner::after {
+  content: "";
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-color: var(--sage);
+  border-style: solid;
+  pointer-events: none;
+}
+.header-banner::before {
+  top: 0.75rem; left: 0.75rem;
+  border-width: 2px 0 0 2px;
+  border-radius: 0 0 0 4px;
+}
+.header-banner::after {
+  top: 0.75rem; right: 0.75rem;
+  border-width: 2px 2px 0 0;
+  border-radius: 0 4px 0 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.header-portrait {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.header-name {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.header-tagline {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 0.75rem;
+  color: var(--sage);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  margin-top: 0.15rem;
+  display: block;
+}
+
+/* Ornamental species label beneath name */
+.header-species {
+  margin-left: auto;
+  color: var(--sage);
+  font-size: 0.6875rem;
+  font-style: italic;
+  text-align: right;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* --- Nav: understated inline links ---------------------------------------- */
+
+.header-nav {
+  display: flex;
+  gap: 0;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.header-nav a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--sage);
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 0.8125rem;
+  font-style: italic;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.header-nav a:hover {
+  color: #fff;
+}
+.header-nav a.active,
+.header-nav a[aria-current="page"] {
+  color: #fff;
+}
+
+/* --- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.site-footer a { color: var(--green); }
+.site-footer a:hover { opacity: 0.8; }
+
+/* --- Leaf-divider rule --------------------------------------------------- */
+
+.section-rule {
+  height: 12px;
+  margin: 2.25rem 0 1.75rem;
+  border: none;
+  position: relative;
+  overflow: visible;
+}
+
+/* Three stylised leaf motifs via repeating gradients */
+.section-rule--leaves {
+  background:
+    radial-gradient(ellipse 6px 8px at 8px 6px, transparent 6px, var(--sage) 6px),
+    radial-gradient(ellipse 4px 6px at 18px 6px, transparent 4px, var(--green) 4px),
+    radial-gradient(ellipse 6px 8px at 28px 6px, transparent 6px, var(--sage) 6px),
+    linear-gradient(90deg, transparent, rgba(143,168,142,0.12) 10%, rgba(46,90,60,0.12) 90%, transparent);
+  background-position: 0 0;
+  background-size: 36px 12px, 36px 12px, 36px 12px, 100% 12px;
+  background-repeat: repeat-x;
+}
+
+/* Plain ruled variant */
+.section-rule--plain {
+  height: 1px;
+  margin: 2rem 0 1.5rem;
+  background: var(--ink-rule);
+}
+
+/* --- Headings ------------------------------------------------------------ */
+
+h1 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+h2 {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 0.875rem;
+  margin: 2.5rem 0 1rem;
+  color: var(--green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
+
+/* =========================================================================
+   POST LIST — herbarium specimen cards
+   ======================================================================== */
+
+.posts { margin-top: 1.5rem; }
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list-item {
+  border: 1px solid var(--ink-rule);
+  padding: 1.125rem 1.25rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .post-list-item { background: var(--bg-alt); }
+}
+
+/* Thin green strip along top edge */
+.post-list-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--green);
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.post-list-item:hover {
+  border-color: var(--green-light);
+  box-shadow: 0 2px 8px rgba(46,90,60,0.1);
+}
+.post-list-item:hover::before { opacity: 1; }
+
+.post-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.post-index {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--green);
+  min-width: 1.5rem;
+  font-style: italic;
+}
+
+.post-time {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 5.5rem;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-style: italic;
+}
+
+.post-title-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title-bar a {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  transition: color 0.15s ease;
+}
+.post-title-bar a:hover {
+  color: var(--green);
+}
+
+.post-summary {
+  margin: 0.35rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.no-posts {
+  padding: 3rem 0;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================================================
+   SINGLE POST / PAGE
+   ========================================================================= */
+
+.post-article,
+.page-article {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.post-meta {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.post-meta h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: var(--green);
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.post-date {
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.post-body p {
+  margin-bottom: 1.25rem;
+}
+
+/* Post nav */
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.post-nav a {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.archives-section {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Timeline chrome — keep variable compat for inline styled chrome -------- */
+
+.tl h1, .tl-note, .tl-controls, .tl-slider, .tl-btn,
+.tl-date, .tl-frame, #tl-empty, #tl-open {
+  /* Inline timeline styles reference these variables; keep them */
+}
+
+:root {
+  --edge:       var(--ink-rule);
+  --screen-glow: var(--bg-alt);
+  --trace:      var(--green);
+  --trace-dim:  var(--sage);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--ink-rule); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-dim); }
+
+/* =========================================================================
+   Intro section padding fix
+   ========================================================================= */
+
+.intro {
+  padding-top: 2rem;
+}

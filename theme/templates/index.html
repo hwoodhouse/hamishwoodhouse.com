@@ -7,26 +7,28 @@
     {% endfor %}
   </section>
 
+  <hr class="section-rule section-rule--dots">
+
   <section class="posts">
-    <h2>Signals</h2>
-    <ul class="post-grid">
+    <h2>Route Manifest</h2>
+    <ul class="post-list">
       {% for article in articles %}
-        <li class="post-grid-item">
-          <div class="col-id">#{{ loop.index }}</div>
-          <div class="col-date">
-            <time datetime="{{ article.date.isoformat() }}">
+        <li class="post-list-item">
+          <div class="post-line">
+            <span class="post-index">{{ loop.index }}</span>
+            <time class="post-time" datetime="{{ article.date.isoformat() }}">
               {{ article.locale_date }}
             </time>
-          </div>
-          <div class="col-title">
-            <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-            {% if article.summary %}
-              <p class="post-summary">{{ article.summary|striptags }}</p>
-            {% endif %}
+            <div class="post-title-bar">
+              <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+              {% if article.summary %}
+                <p class="post-summary">{{ article.summary|striptags }}</p>
+              {% endif %}
+            </div>
           </div>
         </li>
       {% else %}
-        <li class="no-signals">— no signals received —</li>
+        <li class="no-posts">No flights scheduled.</li>
       {% endfor %}
     </ul>
   </section>

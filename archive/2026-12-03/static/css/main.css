@@ -1,0 +1,469 @@
+/* ---------------------------------------------------------------------------
+   Marginalia — warm manuscript page, annotated-texture, serif prose.
+   Cream vellum ground, charcoal ink, hand-ruled ornaments. A reading mood.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --parchment:     #fef9f0;       /* cream vellum                */
+  --parchment-alt: #faf3e6;       /* alternate strip               */
+  --ink:           #2c2418;       /* charcoal text                 */
+  --ink-faint:     #7a6e5f;       /* faded annotation              */
+  --ink-rule:      #cec4b1;       /* soft ruled-line               */
+  --ink-light:     #dcd2c0;       /* highlight                     */
+  --accent:        #a0522d;       /* burnt sienna                  */
+  --accent-dark:   #7a3b1c;
+  --title:         #3b2f1f;
+  --measure:  52rem;
+  --gap:      2rem;
+}
+
+/* --- Page ground --------------------------------------------------------- */
+
+body {
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 15% 30%, rgba(190, 175, 155, 0.08), transparent 50%),
+    radial-gradient(ellipse at 85% 60%, rgba(190, 175, 155, 0.06), transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(190, 175, 155, 0.05), transparent 40%);
+}
+
+@media (max-width: calc(var(--measure) + 4rem)) {
+  body::before { display: none; }
+}
+
+/* --- Reset & baselines --------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+h1, h2, h3 {
+  color: var(--title);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+p, ul, ol {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--accent-dark); }
+
+strong { font-weight: 700; }
+
+img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+
+pre {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: var(--parchment-alt);
+  border: 1px solid var(--ink-rule);
+  border-left: 3px solid var(--accent);
+}
+
+code {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background: var(--parchment-alt);
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--ink-rule);
+  border-radius: 2px;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 2px solid var(--ink-rule);
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+ul, ol { padding-left: 1.75rem; }
+
+/* --- Skip link ----------------------------------------------------------- */
+
+.skip-link {
+  position: absolute; left: -100vw; top: 0.5rem; z-index: 10;
+  padding: 0.5rem 0.75rem; background: var(--ink); color: var(--parchment);
+  text-decoration: none; font-weight: 700; letter-spacing: 0.03em;
+}
+.skip-link:focus { left: var(--gap); }
+
+/* --- Focus-visible ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Layout regions ------------------------------------------------------ */
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+.site-header {
+  padding-top: 1.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-main {
+  padding-block: 2rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2.5rem;
+}
+
+@media (max-width: 36rem) {
+  :root { --gap: 1rem; --measure: 100%; }
+  body { font-size: 0.9375rem; line-height: 1.65; }
+}
+
+/* --- Header: ornamental masthead ----------------------------------------- */
+
+.site-header {
+  text-align: center;
+  position: relative;
+}
+
+.ornament {
+  display: block;
+  width: 100%;
+  text-align: center;
+  color: var(--ink-rule);
+  font-size: 0.875rem;
+  letter-spacing: 0.3em;
+  user-select: none;
+  margin: 0.25rem 0;
+}
+
+.ornament-thin {
+  border: none;
+  border-top: 1px solid var(--ink-rule);
+  margin: 0.5rem auto;
+  width: 40%;
+  opacity: 0.5;
+}
+
+.site-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--title);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.site-title:hover { color: var(--accent); }
+
+.site-portrait {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ink-rule);
+  box-shadow: 0 1px 3px rgba(44, 36, 24, 0.12);
+}
+
+/* --- Nav: indented tabs -------------------------------------------------- */
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.4rem 1.25rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* --- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  border-top: 1px solid var(--ink-rule);
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.site-footer a { color: var(--accent); text-decoration-thickness: 1px; }
+.site-footer a:hover { color: var(--accent-dark); }
+
+/* --- Headings ------------------------------------------------------------ */
+
+h1 {
+  font-size: 1.625rem;
+  margin: 1.5rem 0 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin: 2.5rem 0 0.75rem;
+  color: var(--ink);
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 3rem;
+  height: 1px;
+  background: var(--ink-rule);
+}
+
+h3 { font-size: 1.125rem; margin: 1.25rem 0 0.35rem; }
+
+/* --- Annotations (margin-note style) ------------------------------------- */
+
+.annotation {
+  margin: 1rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 2px solid var(--ink-rule);
+  color: var(--ink-faint);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* --- Drop cap for article intros ------------------------------------------ */
+
+.intro p:first-of-type::first-letter,
+.post-body p:first-of-type::first-letter,
+.page-body p:first-of-type::first-letter {
+  font-size: 3.5em;
+  float: left;
+  line-height: 0.8;
+  margin: 0.05em 0.1em 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* =========================================================================
+   POST LIST — ruled rows with flourish separator
+   ========================================================================= */
+
+.posts { margin-top: 1.5rem; }
+
+.posts h2 {
+  text-align: center;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list-item {
+  padding: 0.85rem 0;
+  position: relative;
+}
+
+.post-list-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink-rule);
+  opacity: 0.5;
+}
+
+.post-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.post-index {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  min-width: 1.5rem;
+  font-style: italic;
+}
+
+.post-time {
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-title-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title-bar a {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-rule);
+  text-underline-offset: 3px;
+}
+.post-title-bar a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.post-summary {
+  margin: 0.2rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Flourish between items */
+.post-flourish {
+  text-align: center;
+  color: var(--ink-rule);
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+  user-select: none;
+  margin: -0.25rem 0 0.25rem;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 3rem 0;
+  color: var(--ink-faint);
+  font-style: italic;
+  font-size: 0.9375rem;
+}
+
+/* =========================================================================
+   SINGLE POST / PAGE
+   ========================================================================= */
+
+.post-article,
+.page-article {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.post-meta {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.post-meta h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.post-date {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.post-body p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Post nav */
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--ink-rule);
+}
+.post-nav a {
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.archives-section {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+
+/* Timeline chrome — keep variable compat for inline styled chrome -------- */
+
+.tl h1, .tl-note, .tl-controls, .tl-slider, .tl-btn,
+.tl-date, .tl-frame, #tl-empty, #tl-open {
+  /* Inline timeline styles reference these variables; keep them */
+}
+
+:root {
+  --edge:       var(--ink-rule);
+  --screen-glow: var(--parchment-alt);
+  --trace:      var(--accent);
+  --trace-dim:  var(--accent-dark);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb { background: var(--ink-rule); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
