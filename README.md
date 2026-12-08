@@ -83,3 +83,6 @@ python -m http.server -d output 8000
 ```
 
 `python scripts/validate_theme.py` runs the same gate the nightly job uses.
+Its phone-width check (main pages at 360px, no sideways scroll) needs
+Playwright: `pip install playwright && playwright install chromium`. Without
+it the check is skipped with a warning, not failed.

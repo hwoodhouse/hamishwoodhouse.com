@@ -617,3 +617,8 @@ h3 {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--ink-rule); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-dim); }
+
+/* Phones: no side bleed, so the banner fits the screen (fixed by hand). */
+@media (max-width: 36rem) {
+  .header-banner { margin-inline: 0; }
+}

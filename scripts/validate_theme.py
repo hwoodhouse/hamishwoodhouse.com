@@ -222,6 +222,79 @@ def check_archive() -> None:
     shutil.rmtree(out, ignore_errors=True)
 
 
+PHONE_WIDTH = 360
+PHONE_PAGES = ["index.html", "cv/index.html", "about/index.html",
+               "posts/index.html", "timeline/index.html"]
+PHONE_SETUP = ".venv/bin/pip install playwright && .venv/bin/playwright install chromium"
+
+OVERFLOW_JS = """() => {
+  const w = document.documentElement.clientWidth;
+  const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+  const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') +
+    (typeof e.className === 'string' && e.className.trim()
+      ? '.' + e.className.trim().split(/\\s+/).join('.') : '');
+  const wide = [...document.querySelectorAll('body *')]
+    .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > w + 1; })
+    .map(e => name(e) + ' (' + Math.round(e.getBoundingClientRect().right) + 'px)');
+  return { w, sw, wide: wide.slice(0, 3) };
+}"""
+
+
+def check_phone_width() -> None:
+    """Render the main pages at 360px in a real browser; fail on sideways scroll.
+
+    Needs Playwright. If it isn't installed or the browser won't start, the
+    check is skipped with a warning rather than blocking the night.
+    """
+    import functools
+    import http.server
+    import threading
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        notes.append("phone-width check SKIPPED (Playwright not installed)")
+        print(f"WARNING: phone-width check skipped. To enable: {PHONE_SETUP}", file=sys.stderr)
+        return
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):  # keep the gate's output readable
+            pass
+
+    handler = functools.partial(Quiet, directory=str(BUILD))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}/"
+    pages = [p for p in PHONE_PAGES if (BUILD / p).is_file()]
+    article = next(iter(sorted((BUILD / "posts").glob("*/index.html"))), None)
+    if article:
+        pages.append(article.relative_to(BUILD).as_posix())
+
+    try:
+        with sync_playwright() as pw:
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:  # browser binary or system libs missing
+                notes.append("phone-width check SKIPPED (browser would not start)")
+                print(f"WARNING: phone-width check skipped: {str(exc).splitlines()[0]}\n"
+                      f"To enable: {PHONE_SETUP}", file=sys.stderr)
+                return
+            page = browser.new_page(viewport={"width": PHONE_WIDTH, "height": 800})
+            for rel in pages:
+                url = base + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+                page.goto(url, wait_until="load")
+                r = page.evaluate(OVERFLOW_JS)
+                if r["sw"] > r["w"] + 1:
+                    culprits = ", ".join(r["wide"]) or "unknown element"
+                    fail(f"{rel}: scrolls sideways on a {PHONE_WIDTH}px phone "
+                         f"(page is {r['sw']}px wide). Too wide: {culprits}")
+            browser.close()
+        notes.append(f"{len(pages)} page(s) fit a {PHONE_WIDTH}px phone"
+                     if not any("phone" in f for f in failures) else "phone-width check ran")
+    finally:
+        server.shutdown()
+
+
 def main() -> int:
     if not build():
         report()
@@ -243,6 +316,7 @@ def main() -> int:
     check_timeline()
     check_home_timeline_bar()
     check_home_portrait()
+    check_phone_width()
 
     # Nav only has to survive on the main pages; article pages inherit it.
     for rel in ("index.html", "timeline/index.html"):

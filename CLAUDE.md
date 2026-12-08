@@ -130,9 +130,15 @@ Run the gate and get it clean:
 ```
 
 It checks the site builds, every page still exists, no raw `{{ }}` leaked, no
-local asset references are broken, the nav survived, and the timeline still
-functions. **A failure means nothing ships and yesterday's theme stays live**,
-so iterate until it passes.
+local asset references are broken, the nav survived, the timeline still
+functions, and the main pages fit a **360px phone without sideways scrolling**
+(it names the element that's too wide). **A failure means nothing ships and
+yesterday's theme stays live**, so iterate until it passes.
+
+If the gate says the phone-width check was SKIPPED, set it up once on this
+machine: `.venv/bin/pip install playwright && .venv/bin/playwright install chromium`
+(if the browser then won't start, `.venv/bin/playwright install-deps chromium`
+needs root; tell Hamish).
 
 Then append one line to `theme/CHANGELOG.md`:
 `- DATE — [model you actually ran on · brief source] — one-sentence direction`. Read the last several entries first and
