@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
+
+{% block content %}
+  <article class="post-article">
+    <header class="post-meta">
+      <h1>{{ article.title }}</h1>
+      <time class="post-date" datetime="{{ article.date.isoformat() }}">
+        {{ article.locale_date }}
+      </time>
+    </header>
+    <div class="post-body">
+      {{ article.content }}
+    </div>
+  </article>
+
+  <nav class="post-nav" aria-label="Post navigation">
+    <a href="{{ SITEURL }}/posts/">&larr; All routes</a>
+    <a href="{{ SITEURL }}/">Home &rarr;</a>
+  </nav>
+{% endblock %}

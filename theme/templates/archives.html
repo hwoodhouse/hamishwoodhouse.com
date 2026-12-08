@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Entries — {{ SITENAME }}{% endblock %}
+{% block title %}All Routes — {{ SITENAME }}{% endblock %}
 
 {% block content %}
   <section class="archives-section">
-    <h1>All Entries</h1>
+    <h1>All Routes</h1>
     <hr class="section-rule section-rule--plain" style="margin:1rem 0 1.5rem;">
     <ul class="post-list">
       {% for article in dates %}
         <li class="post-list-item">
           <div class="post-line">
-            <span class="post-index">#{{ loop.index }}</span>
+            <span class="post-index">{{ loop.index }}</span>
             <time class="post-time" datetime="{{ article.date.isoformat() }}">
               {{ article.locale_date }}
             </time>
@@ -23,7 +23,7 @@
           </div>
         </li>
       {% else %}
-        <li class="no-posts">No entries yet.</li>
+        <li class="no-posts">No routes recorded.</li>
       {% endfor %}
     </ul>
   </section>

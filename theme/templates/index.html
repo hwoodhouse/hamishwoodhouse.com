@@ -10,12 +10,12 @@
   <hr class="section-rule section-rule--dots">
 
   <section class="posts">
-    <h2>Catalogue Entries</h2>
+    <h2>Route Manifest</h2>
     <ul class="post-list">
       {% for article in articles %}
         <li class="post-list-item">
           <div class="post-line">
-            <span class="post-index">#{{ loop.index }}</span>
+            <span class="post-index">{{ loop.index }}</span>
             <time class="post-time" datetime="{{ article.date.isoformat() }}">
               {{ article.locale_date }}
             </time>
@@ -28,7 +28,7 @@
           </div>
         </li>
       {% else %}
-        <li class="no-posts">No entries yet.</li>
+        <li class="no-posts">No flights scheduled.</li>
       {% endfor %}
     </ul>
   </section>
