@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITEDESCRIPTION }}{% endblock %}">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/main.css">
+  {% if FEED_ALL_ATOM %}
+  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }}" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">
+  {% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="header-banner">
+    <div class="header-inner">
+      <a class="header-brand" href="{{ SITEURL }}/">
+        {%- if page_name == 'index' %}<img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">{% endif %}
+        <span>
+          <span class="header-name">{{ SITENAME }}</span>
+          <span class="header-tagline">hamishwoodhouse.com</span>
+        </span>
+      </a>
+      <span class="callsign" aria-hidden="true">
+        <span class="profile-id">Vol III</span>
+      </span>
+    </div>
+    <div class="navigation-bar">
+      <span class="nav-label">Navigation</span>
+      <nav class="header-nav" aria-label="Main">
+        <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
+        <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
+        <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <hr class="section-rule" style="margin:2rem 0;border:none;height:3px;background:repeating-linear-gradient(90deg,var(--faint) 0%,var(--faint) 49.5%,transparent 49.5%,transparent 50.5%,var(--faint) 50.5%,var(--faint) 100%);background-size:16px 3px;background-position:center;background-repeat:repeat-x;">
+    <p>This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
+  </footer>
+</body>
+</html>

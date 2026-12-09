@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="profile-card">
+    <div class="card-inner">
+      {% if page_name == 'index' %}
+        <img class="profile-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
+      {% endif %}
+      <div class="profile-text">
+        <span class="profile-name">{{ SITENAME }}</span>
+        <span class="profile-tagline">hamishwoodhouse.com</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    {% for p in pages if p.slug == 'about' %}
+      {{ p.content }}
+    {% endfor %}
+  </section>
+
+  <hr class="section-rule" style="margin:2rem 0;border:none;height:3px;background:repeating-linear-gradient(90deg,var(--faint) 0%,var(--faint) 49.5%,transparent 49.5%,transparent 50.5%,var(--faint) 50.5%,var(--faint) 100%);background-size:16px 3px;background-position:center;background-repeat:repeat-x;">
+
+  <section class="posts">
+    <h2>Recent Writings</h2>
+    <ul class="post-list">
+      {% for article in articles %}
+        <li class="post-list-item">
+          <div class="post-line">
+            <span class="post-index">{{ loop.index }}</span>
+            <time class="post-time" datetime="{{ article.date.isoformat() }}">
+              {{ article.locale_date }}
+            </time>
+            <div class="post-title-bar">
+              <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+              {% if article.summary %}
+                <p class="post-summary">{{ article.summary|striptags }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </li>
+      {% else %}
+        <li class="no-posts">No entries to show.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

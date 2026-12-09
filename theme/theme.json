@@ -1,6 +1,6 @@
 {
-  "name": "Flight Strip & Approach Plate",
-  "summary": "Dark radar-screen field with precision dot-grid, monospace instrument readouts, steel-blue ACRO-style typography, ATC callsign header badge, flat-row route manifest for posts, articles styled like approach charts.",
-  "model": null,
+  "name": "Grain & Bind",
+  "summary": "Warm cream paper stock with Georgia serif body type, restrained blue accent, a profile card identity element on the home page, and generous measuring for calm, editorial reading.",
+  "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
