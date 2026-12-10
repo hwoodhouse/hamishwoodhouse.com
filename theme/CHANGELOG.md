@@ -21,3 +21,4 @@ back to avoid repeating recent directions.
 - 2026-12-07 — Seed Catalogue: cream stock with navy ink, classification-bar nav tabs, tabular ruled post rows with Latin-style italic numbering, dot-corner divider rules.
 - 2026-12-06 — Herbarium: warm ivory stock with forest-green accents, leaf-divider rules, specimen cards for posts, decorative corner fleurons on header banner.
 - 2026-12-09 — Grain & Bind: warm cream paper stock with Georgia serif body type, restrained blue accent, profile card identity on home page, generous measuring and calm reading rhythm, inspired by contemporary writerly personal sites. Departure from all previous industrial/technical themes.
+- 2026-12-10 — Typeface: stark monochrome (black, white, one grey), zero decoration, extreme vertical rhythm, staggered post grid replacing row layout, massive header character initial, pure sans-serif body.

@@ -1,6 +1,6 @@
 {
-  "name": "Grain & Bind",
-  "summary": "Warm cream paper stock with Georgia serif body type, restrained blue accent, a profile card identity element on the home page, and generous measuring for calm, editorial reading.",
-  "model": "qwen/qwen3.7-flash",
+  "name": "Typeface",
+  "summary": "Stark monochrome design in black, white, and grey with zero decoration. Massive header character, staggered post grid, and extreme vertical rhythm make typography the sole ornament.",
+  "model": "claude-opus-5-5",
   "tokens": null
 }
