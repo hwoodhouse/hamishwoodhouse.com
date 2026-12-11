@@ -22,3 +22,4 @@ back to avoid repeating recent directions.
 - 2026-12-06 — Herbarium: warm ivory stock with forest-green accents, leaf-divider rules, specimen cards for posts, decorative corner fleurons on header banner.
 - 2026-12-09 — Grain & Bind: warm cream paper stock with Georgia serif body type, restrained blue accent, profile card identity on home page, generous measuring and calm reading rhythm, inspired by contemporary writerly personal sites. Departure from all previous industrial/technical themes.
 - 2026-12-10 — Typeface: stark monochrome (black, white, one grey), zero decoration, extreme vertical rhythm, staggered post grid replacing row layout, massive header character initial, pure sans-serif body.
+- 2026-12-11 — Cartesian: warm off-white ground with visible graphite-blue grid under every element, split-cartesian header with portrait-initials column separated by a vertical rule, ruled-row post listing, structural honesty over costume.

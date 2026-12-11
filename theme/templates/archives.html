@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}All Routes — {{ SITENAME }}{% endblock %}
+{% block title %}All Entries — {{ SITENAME }}{% endblock %}
 
 {% block content %}
   <section class="archives-section">
     <h1>All Entries</h1>
-    <div class="post-grid">
+    <ul class="post-grid">
       {% for article in dates %}
-        <article class="post-item">
+        <li class="post-item">
           <div class="post-index-line">
             <span class="post-index">{{ loop.index }}</span>
             <time class="post-date" datetime="{{ article.date.isoformat() }}">
@@ -20,10 +20,10 @@
               <p class="post-summary">{{ article.summary|striptags }}</p>
             {% endif %}
           </div>
-        </article>
+        </li>
       {% else %}
-        <p class="no-posts">No entries recorded.</p>
+        <li class="no-posts">No entries recorded.</li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
 {% endblock %}

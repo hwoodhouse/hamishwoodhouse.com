@@ -15,24 +15,28 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <div class="header-banner">
-    <div class="header-inner">
+    <div class="header-brand-col">
       <a class="header-brand" href="{{ SITEURL }}/">
         <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
         <span class="callsign-char">{{ "W"|upper }}</span>
-        <span>
-          <span class="header-name">{{ SITENAME }}</span>
-          <span class="header-tagline">hamishwoodhouse.com</span>
-        </span>
       </a>
     </div>
-    <div class="navigation-bar">
-      <span class="nav-label">Navigation</span>
-      <nav class="header-nav" aria-label="Main">
-        <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
-        <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
-        <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
-        <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
-      </nav>
+    <div class="header-col">
+      <div class="header-name-row">
+        <a class="header-brand" href="{{ SITEURL }}/" style="text-decoration:none;">
+          <span class="header-name">{{ SITENAME }}</span>
+          <span class="header-tagline">hamishwoodhouse.com</span>
+        </a>
+      </div>
+      <div class="navigation-bar">
+        <span class="nav-label">Navigation</span>
+        <nav class="header-nav" aria-label="Main">
+          <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+          <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
+          <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
+          <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+        </nav>
+      </div>
     </div>
   </div>
 
