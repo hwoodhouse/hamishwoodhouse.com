@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="home-hero home-intro">
+    {% for p in pages if p.slug == 'about' %}
+      {{ p.content }}
+    {% endfor %}
+  </section>
+
+  <div class="section-divider">
+    <hr>
+    <span>Recent Writings</span>
+    <hr>
+  </div>
+
+  <ul class="post-grid">
+    {% for article in articles %}
+      <li class="post-item">
+        <div class="post-index-line">
+          <span class="post-index">{{ loop.index }}</span>
+          <time class="post-date" datetime="{{ article.date.isoformat() }}">
+            {{ article.locale_date }}
+          </time>
+        </div>
+        <div class="post-title-bar">
+          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+          {% if article.summary %}
+            <p class="post-summary">{{ article.summary|striptags }}</p>
+          {% endif %}
+        </div>
+      </li>
+    {% else %}
+      <li class="no-posts">No entries to show.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
