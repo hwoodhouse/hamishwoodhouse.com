@@ -12,14 +12,35 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  <!-- SVG filter definitions (shared across CSS & HTML) -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <filter id="tape-fray" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.87  0 0 0 0 0.88  0 0 0 0.06 0"/>
+    </filter>
+  </svg>
+
   <a class="skip-link" href="#content">Skip to content</a>
 
   <!-- Landscape banner header -->
   <header class="site-header">
     <div class="header-banner">
+      <div class="banner-tape-top"></div>
+      <div class="banner-tape-accent"></div>
       <div class="header-brand-col">
         <a class="header-brand" href="{{ SITEURL }}/">
-          <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
+          <span class="portrait-wrapper">
+            <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
+            <span class="portrait-tape"></span>
+          </span>
         </a>
         <span class="callsign-char">{{ "W"|upper }}</span>
       </div>
@@ -31,7 +52,6 @@
           </a>
         </div>
         <div class="navigation-bar">
-          <span class="nav-label">Navigation</span>
           <nav class="header-nav" aria-label="Main">
             <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
             <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
@@ -48,7 +68,7 @@
   </main>
 
   <footer class="site-footer">
-    <p style="font-size:0.625rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
+    <p style="font-size:0.5625rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
   </footer>
 </body>
 </html>

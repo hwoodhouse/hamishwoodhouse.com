@@ -1,36 +1,44 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="home-hero home-intro">
-    {% for p in pages if p.slug == 'about' %}
-      {{ p.content }}
-    {% endfor %}
-  </section>
+  <!-- Home page: intro + posts, compact enough for one screen -->
+  <div class="home-page">
 
-  <div class="section-divider">
-    <hr>
-    <span>Recent Writings</span>
-    <hr>
+    <!-- Compact intro — flows below header, tight spacing -->
+    <p class="home-intro" style="max-width:60ch;margin:0 auto 1rem;">
+      {% for p in pages if p.slug == 'about' %}
+        {{ p.content }}
+      {% endfor %}
+    </p>
+
+    <!-- Section divider with overlapping tape strips -->
+    <div class="section-divider">
+      <hr>
+      <span>Recent Writings</span>
+      <hr>
+    </div>
+
+    <!-- Post list — single-column cards with tape index tabs -->
+    <ul class="post-grid">
+      {% for article in articles %}
+        <li class="post-item">
+          <div class="post-index-line">
+            <span class="post-index">{{ loop.index }}</span>
+            <time class="post-date" datetime="{{ article.date.isoformat() }}">
+              {{ article.locale_date }}
+            </time>
+          </div>
+          <div class="post-title-bar">
+            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+            {% if article.summary %}
+              <p class="post-summary">{{ article.summary|striptags }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="no-posts">No entries to show.</li>
+      {% endfor %}
+    </ul>
+
   </div>
-
-  <ul class="post-grid">
-    {% for article in articles %}
-      <li class="post-item">
-        <div class="post-index-line">
-          <span class="post-index">{{ loop.index }}</span>
-          <time class="post-date" datetime="{{ article.date.isoformat() }}">
-            {{ article.locale_date }}
-          </time>
-        </div>
-        <div class="post-title-bar">
-          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-          {% if article.summary %}
-            <p class="post-summary">{{ article.summary|striptags }}</p>
-          {% endif %}
-        </div>
-      </li>
-    {% else %}
-      <li class="no-posts">No entries to show.</li>
-    {% endfor %}
-  </ul>
 {% endblock %}
