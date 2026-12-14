@@ -1,0 +1,523 @@
+/* ---------------------------------------------------------------------------
+   LETTERPRESS — thick cotton rag stock, raised iron-gall ink, gold-foil
+   accent. Designed on press, then carried gently to screen.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --paper:         #F9F6F0;
+  --paper-alt:     #F3EDE4;
+  --ink:           #1E1A16;
+  --ink-light:     #4A4238;
+  --rule:          #BEB6AA;
+  --accent:        #C03B20;
+  --accent-hover:  #9E3018;
+  --muted:         #7A7168;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:       #1A1714;
+    --paper-alt:   #221F1B;
+    --ink:         #ECE5D9;
+    --ink-light:   #A99F92;
+    --rule:        #3D3833;
+    --accent:      #E06040;
+    --accent-hover:#CC5030;
+    --muted:       #80776E;
+  }
+}
+
+/* --- Compatibility aliases ----------------------------------------------- */
+
+:root {
+  --bg:          var(--paper);
+  --bg-alt:      var(--paper-alt);
+  --bordercl:    var(--rule);
+  --darkMaincolor: var(--accent);
+  --callouctcolor: var(--accent);
+  --faint:       var(--rule);
+  --dim:         var(--muted);
+}
+
+/* --- Paper texture ------------------------------------------------------- */
+
+body {
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  filter: url(#grain);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, transparent 50%, rgba(0,0,0,0.05) 100%),
+    radial-gradient(ellipse at 70% 80%, transparent 50%, rgba(0,0,0,0.04) 100%);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::after { mix-blend-mode: screen; }
+}
+
+/* --- Typography & globals ------------------------------------------------ */
+
+body {
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", Palatino, serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+a { color: var(--ink); transition: color .2s ease; }
+a:hover { color: var(--accent); }
+
+strong { font-weight: 700; }
+img { max-width: 100%; height: auto; display: block; }
+
+pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-left: 3px solid var(--accent);
+  background: var(--paper-alt);
+  border-radius: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+ul, ol { padding-left: 1.5rem; }
+li { margin-bottom: 0.25rem; line-height: 1.55; }
+
+/* --- Skip-link ---------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* --- Focus-visible ------------------------------------------------------ */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   HEADER — vintage letterhead
+   =========================================================================== */
+
+.site-header {
+  padding-top: 3rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Thin top rule, like letterhead */
+.site-header::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--ink);
+  width: 100%;
+  margin-bottom: 2.5rem;
+  opacity: 0.3;
+}
+
+.header-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.portrait-wrapper {
+  width: 5rem;
+  height: 5rem;
+}
+
+.header-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--rule);
+}
+
+.callsign-char {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.06;
+  margin-bottom: 0.25rem;
+}
+
+.header-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.header-name {
+  font-size: clamp(0.875rem, 2vw, 1.0625rem);
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.header-tagline {
+  font-size: 0.625rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  font-style: italic;
+}
+
+.navigation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.header-nav a {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--ink-light);
+  padding: 0.25rem 0;
+  position: relative;
+  transition: color .2s ease;
+}
+
+.header-nav a:hover,
+.header-nav a.active,
+.header-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.header-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* =========================================================================
+   SECTION DIVIDER — single rule with flush label
+   ========================================================================= */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0 2rem;
+  position: relative;
+}
+
+.section-divider hr {
+  flex: 1;
+  height: 1px;
+  border: none;
+  background: var(--rule);
+}
+
+.section-divider span {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--muted);
+  padding: 0 0.75rem;
+}
+
+/* =========================================================================
+   POST LISTING — ruled rows, generous leading
+   ========================================================================= */
+
+.post-grid {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.post-item:first-of-type {
+  border-top: 1px solid var(--rule);
+}
+
+.post-index-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.post-index {
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--ink-light);
+  line-height: 1;
+}
+
+.post-date {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.post-title-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ink);
+  display: inline;
+}
+.post-title:hover { color: var(--accent); }
+
+.post-summary {
+  font-size: 0.875rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+  margin-top: 0.35rem;
+  max-width: 55ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.no-posts {
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* =========================================================================
+   ARTICLE CONTENT — ruled header, wide margins
+   ========================================================================= */
+
+.post-article {
+  padding-bottom: 2.5rem;
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.post-meta {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.post-meta h1 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.post-date-single {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.post-body { max-width: 65ch; margin: 0 auto; }
+.post-body p { margin-bottom: 1.25rem; }
+
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.post-nav a {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.post-nav a:hover { color: var(--accent); }
+
+/* =========================================================================
+   PAGES (CV, ABOUT)
+   ========================================================================= */
+
+.page-article {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
+
+.page-body p { margin-bottom: 1.25rem; }
+
+.archives-section h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* =========================================================================
+   TIMELINE OVERRIDES
+   ========================================================================= */
+
+.tl-controls {
+  border-color: var(--rule) !important;
+  background: var(--paper-alt) !important;
+}
+
+.tl-btn {
+  border-color: var(--rule) !important;
+  color: var(--muted) !important;
+}
+
+.tl-btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.tl-slider {
+  accent-color: var(--accent) !important;
+}
+
+.tl-frame {
+  border-color: var(--rule) !important;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+.site-header,
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+  /* Widest content area: 65ch + 6rem margins = ~75ch total
+     At 360px with 65ch body → no sideways scroll */
+  max-width: calc(65ch + 6rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header { padding-top: 2rem; }
+.site-main     { padding-block: 1.5rem; }
+.site-footer   { padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 721px) {
+  .site-header, .site-main, .site-footer {
+    padding-inline: 2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 1.75rem !important; }
+  .header-nav a { font-size: 0.625rem; }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

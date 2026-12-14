@@ -1,68 +1,86 @@
 /* ---------------------------------------------------------------------------
-   WASHI TAPE — translucent masking tape defines the page structure. Matte
-   black ground, pastel tape strips as real UI furniture: banners, tabs,
-   dividers. Warm greys for text. Gentle, tactile, genuinely different.
-   SVG filter defs are in base.html for global availability.
+   LETTERPRESS — thick cotton rag stock, raised iron-gall ink, gold-foil
+   accent. Designed on press, then carried gently to screen.
    --------------------------------------------------------------------------- */
 
 /* --- Colours ------------------------------------------------------------- */
 
 :root {
-  --bg:       #0e0e10;
-  --ink:      #dcdde0;
-  --mid:      #94969e;
-  --ink-rule: #35363a;
-  --hover:    #f0f0f2;
-  --accent:   #ffb36e;
-  --blue:     #7ec8c8;
-  --green:    #c7a3dd;
-  --tint:     rgba(255,255,255,0.05);
-  /* Tape colours */
-  --tape-salmon:  rgba(255,155,140,0.28);
-  --tape-amber:   rgba(255,195,120,0.30);
-  --tape-teal:    rgba(140,210,200,0.26);
-  --tape-lav:     rgba(195,165,225,0.26);
-  --tape-gold:    rgba(255,220,120,0.32);
+  --paper:         #F9F6F0;
+  --paper-alt:     #F3EDE4;
+  --ink:           #1E1A16;
+  --ink-light:     #4A4238;
+  --rule:          #BEB6AA;
+  --accent:        #C03B20;
+  --accent-hover:  #9E3018;
+  --muted:         #7A7168;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg:       #0e0e10;
-    --ink:      #dcdde0;
-    --mid:      #94969e;
-    --ink-rule: #35363a;
-    --hover:    #f0f0f2;
-    --accent:   #ffb36e;
-    --blue:     #7ec8c8;
-    --green:    #c7a3dd;
-    --tint:     rgba(255,255,255,0.05);
-    --tape-salmon:  rgba(255,155,140,0.28);
-    --tape-amber:   rgba(255,195,120,0.30);
-    --tape-teal:    rgba(140,210,200,0.26);
-    --tape-lav:     rgba(195,165,225,0.26);
-    --tape-gold:    rgba(255,220,120,0.32);
+    --paper:       #1A1714;
+    --paper-alt:   #221F1B;
+    --ink:         #ECE5D9;
+    --ink-light:   #A99F92;
+    --rule:        #3D3833;
+    --accent:      #E06040;
+    --accent-hover:#CC5030;
+    --muted:       #80776E;
   }
 }
 
 /* --- Compatibility aliases ----------------------------------------------- */
 
 :root {
-  --bg-alt:          var(--tint);
-  --bordercl:        var(--ink-rule);
-  --darkMaincolor:   var(--accent);
-  --callouctcolor:   var(--accent);
-  --faint:           var(--ink-rule);
-  --dim:             var(--mid);
+  --bg:          var(--paper);
+  --bg-alt:      var(--paper-alt);
+  --bordercl:    var(--rule);
+  --darkMaincolor: var(--accent);
+  --callouctcolor: var(--accent);
+  --faint:       var(--rule);
+  --dim:         var(--muted);
+}
+
+/* --- Paper texture ------------------------------------------------------- */
+
+body {
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  filter: url(#grain);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, transparent 50%, rgba(0,0,0,0.05) 100%),
+    radial-gradient(ellipse at 70% 80%, transparent 50%, rgba(0,0,0,0.04) 100%);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::after { mix-blend-mode: screen; }
 }
 
 /* --- Typography & globals ------------------------------------------------ */
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background: var(--bg);
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", Palatino, serif;
+  background: var(--paper);
   color: var(--ink);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -70,21 +88,8 @@ body {
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-h1, h2, h3, h4 {
-  color: var(--ink);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); margin-top: 0; }
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: color .2s ease;
-}
-a:hover { color: var(--hover); }
+a { color: var(--ink); transition: color .2s ease; }
+a:hover { color: var(--accent); }
 
 strong { font-weight: 700; }
 img { max-width: 100%; height: auto; display: block; }
@@ -97,7 +102,7 @@ pre {
   padding: 0.75rem 1rem;
   overflow-x: auto;
   border-left: 3px solid var(--accent);
-  background: var(--tint);
+  background: var(--paper-alt);
   border-radius: 0;
 }
 
@@ -110,7 +115,7 @@ blockquote {
   margin: 1.5rem 0;
   padding: 0.5rem 0 0.5rem 1.25rem;
   border-left: 3px solid var(--accent);
-  color: var(--mid);
+  color: var(--ink-light);
   font-style: italic;
 }
 
@@ -126,7 +131,7 @@ li { margin-bottom: 0.25rem; line-height: 1.55; }
   z-index: 100;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: #0e0e10;
+  color: var(--paper);
   font-weight: 700;
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
@@ -141,215 +146,47 @@ li { margin-bottom: 0.25rem; line-height: 1.55; }
   border-radius: 0;
 }
 
-/* =========================================================================
-   BACKGROUND — subtle grain overlay
-   ========================================================================= */
+/* ==========================================================================
+   HEADER — vintage letterhead
+   =========================================================================== */
 
-body::before {
+.site-header {
+  padding-top: 3rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Thin top rule, like letterhead */
+.site-header::before {
   content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-  filter: url(#grain);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23dcdde0' opacity='0.008'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-}
-
-/* =========================================================================
-   LAYOUT REGIONS
-   ========================================================================= */
-
-.site-header,
-.site-main,
-.site-footer {
-  position: relative;
-  z-index: 1;
-  max-width: calc(65ch + 4rem);
-  margin-inline: auto;
-  padding-inline: 2rem;
-}
-
-.site-header { padding-top: 2rem; }
-.site-main     { padding-block: 1.5rem; }
-.site-footer   { padding-block: 1.5rem 2.5rem; }
-
-@media (max-width: 720px) {
-  .site-header, .site-main, .site-footer { padding-inline: 1rem; }
-}
-
-@media (max-width: 360px) { h1 { font-size: 1.75rem !important; } }
-
-/* =========================================================================
-   WASHI TAPE STRIP — reusable component
-   ========================================================================= */
-
-.washi {
   display: block;
-  height: 1.75rem;
-  background-image:
-    linear-gradient(90deg,
-      var(--stripe-a) 0%, var(--stripe-b) 20%, var(--stripe-c) 40%,
-      var(--stripe-d) 60%, var(--stripe-e) 80%, var(--stripe-f) 100%);
-  background-size: 100% 100%;
-  background-repeat: repeat-x;
-  opacity: 0.9;
-  filter: url(#tape-fray);
-  position: relative;
+  height: 1px;
+  background: var(--ink);
+  width: 100%;
+  margin-bottom: 2.5rem;
+  opacity: 0.3;
 }
-
-/* Subtle shadow under tape */
-.washi::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 2px;
-  right: -2px;
-  height: 3px;
-  background: inherit;
-  filter: url(#soft-glow);
-  opacity: 0.35;
-  z-index: -1;
-}
-
-/* --- Standard washi (salmon-ish) ----------------------------------------- */
-
-.washi-salmon {
-  --stripe-a: rgba(255,145,130,0.35);
-  --stripe-b: rgba(255,170,150,0.22);
-  --stripe-c: rgba(255,130,120,0.30);
-  --stripe-d: rgba(255,160,140,0.25);
-  --stripe-e: rgba(255,140,125,0.32);
-  --stripe-f: rgba(255,155,135,0.28);
-}
-
-/* --- Amber washi --------------------------------------------------------- */
-
-.washi-amber {
-  --stripe-a: rgba(255,195,120,0.35);
-  --stripe-b: rgba(255,210,145,0.22);
-  --stripe-c: rgba(255,185,110,0.30);
-  --stripe-d: rgba(255,205,135,0.25);
-  --stripe-e: rgba(255,190,125,0.32);
-  --stripe-f: rgba(255,200,130,0.28);
-}
-
-/* --- Teal washi ---------------------------------------------------------- */
-
-.washi-teal {
-  --stripe-a: rgba(140,210,200,0.30);
-  --stripe-b: rgba(160,220,210,0.22);
-  --stripe-c: rgba(130,200,190,0.28);
-  --stripe-d: rgba(155,215,205,0.25);
-  --stripe-e: rgba(135,205,195,0.30);
-  --stripe-f: rgba(150,210,200,0.26);
-}
-
-/* --- Lavender washi ------------------------------------------------------ */
-
-.washi-lav {
-  --stripe-a: rgba(195,165,225,0.28);
-  --stripe-b: rgba(205,180,230,0.22);
-  --stripe-c: rgba(185,155,220,0.26);
-  --stripe-d: rgba(200,175,225,0.24);
-  --stripe-e: rgba(190,160,225,0.28);
-  --stripe-f: rgba(195,170,228,0.26);
-}
-
-/* --- Gold washi ---------------------------------------------------------- */
-
-.washi-gold {
-  --stripe-a: rgba(255,220,120,0.35);
-  --stripe-b: rgba(255,230,140,0.22);
-  --stripe-c: rgba(250,210,110,0.30);
-  --stripe-d: rgba(255,225,130,0.25);
-  --stripe-e: rgba(252,215,120,0.32);
-  --stripe-f: rgba(255,222,125,0.28);
-}
-
-/* =========================================================================
-   HERO BANNER — tape-strips frame the header area
-   ========================================================================= */
 
 .header-banner {
-  position: relative;
-  padding: 2rem 0 1.75rem;
-  margin: -2rem -2rem 1.5rem;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
 }
-
-/* Tape strip across top of banner */
-.banner-tape-top {
-  position: absolute;
-  top: 0;
-  left: -2rem;
-  right: -2rem;
-  height: 1.5rem;
-  overflow: hidden;
-  filter: url(#tape-fray);
-}
-
-.banner-tape-top::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(88deg,
-      transparent 0px, transparent 8px,
-      rgba(255,200,140,0.18) 8px, rgba(255,200,140,0.18) 12px,
-      transparent 12px, transparent 22px,
-      rgba(255,160,130,0.15) 22px, rgba(255,160,130,0.15) 28px,
-      transparent 28px, transparent 40px
-    );
-  filter: url(#tape-fray);
-}
-
-/* Thin tape accent strip near bottom */
-.banner-tape-accent {
-  position: absolute;
-  bottom: 1.25rem;
-  left: -2rem;
-  width: 35%;
-  height: 0.5rem;
-  overflow: hidden;
-}
-
-.banner-tape-accent::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--tape-teal);
-  opacity: 0.6;
-  filter: url(#tape-fray);
-}
-
-/* --- Portrait + Initial (banner-left) ------------------------------------ */
 
 .header-brand-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
-  flex-shrink: 0;
+  margin-bottom: 1.25rem;
 }
 
 .portrait-wrapper {
-  position: relative;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 5rem;
+  height: 5rem;
 }
 
 .header-portrait {
@@ -357,100 +194,66 @@ body::after {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-}
-
-/* Tape holding the portrait */
-.portrait-tape {
-  position: absolute;
-  top: -0.35rem;
-  left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
-  width: 1.8rem;
-  height: 0.75rem;
-  background: var(--tape-gold);
-  opacity: 0.85;
-  filter: url(#tape-fray);
-  z-index: 2;
+  border: 2px solid var(--rule);
 }
 
 .callsign-char {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 100;
-  letter-spacing: -0.01em;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ink);
   opacity: 0.06;
+  margin-bottom: 0.25rem;
 }
-
-/* --- Name + Nav (banner-right) ----------------------------------------- */
 
 .header-col {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  flex: 1;
-  min-width: 0;
-  text-align: right;
-}
-
-.header-name-row {
-  text-align: right;
-}
-
-.header-brand[href] {
-  text-decoration: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
 }
 
 .header-name {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-size: clamp(0.875rem, 2vw, 1.0625rem);
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
 .header-tagline {
-  font-size: 0.5625rem;
-  color: var(--mid);
-  letter-spacing: 0.14em;
+  font-size: 0.625rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   display: block;
+  font-style: italic;
 }
 
 .navigation-bar {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-}
-
-.nav-label {
-  font-size: 0.5rem;
-  font-weight: 600;
-  color: var(--mid);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.55;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
 }
 
 .header-nav {
   display: flex;
-  gap: 1.5rem;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
 }
 
 .header-nav a {
   font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--mid);
-  padding: 0.15rem 0;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--ink-light);
+  padding: 0.25rem 0;
   position: relative;
   transition: color .2s ease;
 }
@@ -458,7 +261,7 @@ body::after {
 .header-nav a:hover,
 .header-nav a.active,
 .header-nav a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -468,39 +271,19 @@ body::after {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 1px;
   background: var(--accent);
 }
 
-/* Mobile: stack portrait + info vertically */
-@media (max-width: 560px) {
-  .header-banner {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 2rem 0 1.5rem;
-    margin: -2rem -1rem 1.25rem;
-  }
-  .header-col {
-    align-items: center;
-    text-align: center;
-  }
-  .navigation-bar { align-items: center; }
-  .header-nav { justify-content: center; }
-  .banner-tape-accent { display: none; }
-  .callsign-char { opacity: 0.04; }
-}
-
 /* =========================================================================
-   SECTION DIVIDER — overlapping washi strips
+   SECTION DIVIDER — single rule with flush label
    ========================================================================= */
 
 .section-divider {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 1rem;
-  margin: 1.75rem 0 1.25rem;
+  margin: 2.5rem 0 2rem;
   position: relative;
 }
 
@@ -508,120 +291,63 @@ body::after {
   flex: 1;
   height: 1px;
   border: none;
-  background: var(--ink-rule);
+  background: var(--rule);
 }
 
 .section-divider span {
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mid);
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
-  padding: 0 0.5rem;
-}
-
-/* Tape strip behind the label */
-.section-divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 8%;
-  right: 8%;
-  height: 1.25rem;
-  transform: translateY(-50%) rotate(-0.5deg);
-  background: var(--tape-lav);
-  opacity: 0.45;
-  filter: url(#tape-fray);
-  z-index: 0;
-}
-
-/* Second strip offset */
-.section-divider::after {
-  content: '';
-  position: absolute;
-  top: calc(50% - 0.4rem);
-  left: 12%;
-  right: 12%;
-  height: 0.75rem;
-  transform: rotate(0.8deg);
-  background: var(--tape-salmon);
-  opacity: 0.25;
-  filter: url(#tape-fray);
-  z-index: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  color: var(--muted);
+  padding: 0 0.75rem;
 }
 
 /* =========================================================================
-   POST LISTING — cards with tape index tabs
+   POST LISTING — ruled rows, generous leading
    ========================================================================= */
 
 .post-grid {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
 }
 
 .post-item {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  background: var(--tint);
-  border-left: 3px solid var(--accent);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
   cursor: pointer;
-  transition: background .15s ease, border-left-color .15s ease;
 }
 
 .post-item:first-of-type {
-  padding-top: 0.75rem;
-  padding-bottom: 0.85rem;
+  border-top: 1px solid var(--rule);
 }
 
-.post-item:hover {
-  background: rgba(255,255,255,0.07);
-  border-left-color: var(--hover);
-}
-
-/* Index tab — small washi strip */
 .post-index-line {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   flex-shrink: 0;
-  position: relative;
 }
 
 .post-index {
-  font-size: 0.875rem;
-  font-weight: 200;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--ink-light);
   line-height: 1;
 }
 
-/* Tape accent behind the number */
-.post-index::before {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: -2px;
-  width: 1.5rem;
-  height: 0.55rem;
-  background: var(--tape-gold);
-  opacity: 0.4;
-  filter: url(#tape-fray);
-  z-index: -1;
-}
-
 .post-date {
-  font-size: 0.625rem;
-  color: var(--mid);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
 }
 
 .post-title-bar {
@@ -630,19 +356,20 @@ body::after {
 }
 
 .post-title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--ink);
+  display: inline;
 }
 .post-title:hover { color: var(--accent); }
 
 .post-summary {
-  font-size: 0.8125rem;
-  color: var(--mid);
-  line-height: 1.45;
-  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+  margin-top: 0.35rem;
   max-width: 55ch;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -652,13 +379,13 @@ body::after {
 
 .no-posts {
   padding: 2rem 1rem;
-  color: var(--mid);
+  color: var(--muted);
   font-size: 0.875rem;
   font-style: italic;
 }
 
 /* =========================================================================
-   ARTICLE CONTENT — framed view
+   ARTICLE CONTENT — ruled header, wide margins
    ========================================================================= */
 
 .post-article {
@@ -668,34 +395,24 @@ body::after {
 }
 
 .post-meta {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ink-rule);
-  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid var(--rule);
 }
 
 .post-meta h1 {
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-  margin-bottom: 0.35rem;
-}
-
-.post-meta::after {
-  content: '';
-  position: absolute;
-  bottom: -1.25rem;
-  left: 0;
-  width: 40%;
-  height: 0.65rem;
-  background: var(--tape-lav);
-  opacity: 0.35;
-  filter: url(#tape-fray);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
 }
 
 .post-date-single {
-  font-size: 0.625rem;
-  color: var(--mid);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
 }
 
 .post-body { max-width: 65ch; margin: 0 auto; }
@@ -703,8 +420,8 @@ body::after {
 
 .post-nav {
   margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ink-rule);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -712,9 +429,9 @@ body::after {
 }
 
 .post-nav a {
-  font-size: 0.75rem;
-  color: var(--mid);
-  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-style: italic;
 }
 .post-nav a:hover { color: var(--accent); }
 
@@ -731,9 +448,11 @@ body::after {
 .page-body p { margin-bottom: 1.25rem; }
 
 .archives-section h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
   margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--ink-rule);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 /* =========================================================================
@@ -741,18 +460,58 @@ body::after {
    ========================================================================= */
 
 .tl-controls {
-  border-color: var(--ink-rule) !important;
+  border-color: var(--rule) !important;
+  background: var(--paper-alt) !important;
 }
+
 .tl-btn {
-  border-color: var(--ink-rule) !important;
-  color: var(--mid);
+  border-color: var(--rule) !important;
+  color: var(--muted) !important;
 }
+
 .tl-btn:hover:not(:disabled) {
   border-color: var(--accent) !important;
-  color: var(--ink);
+  color: var(--accent) !important;
 }
-.tl-slider { accent-color: var(--accent) !important; }
-.tl-frame  { border-color: var(--ink-rule) !important; }
+
+.tl-slider {
+  accent-color: var(--accent) !important;
+}
+
+.tl-frame {
+  border-color: var(--rule) !important;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+.site-header,
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+  /* Widest content area: 65ch + 6rem margins = ~75ch total
+     At 360px with 65ch body → no sideways scroll */
+  max-width: calc(65ch + 6rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header { padding-top: 2rem; }
+.site-main     { padding-block: 1.5rem; }
+.site-footer   { padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 721px) {
+  .site-header, .site-main, .site-footer {
+    padding-inline: 2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 1.75rem !important; }
+  .header-nav a { font-size: 0.625rem; }
+}
 
 /* Reduced motion */
 

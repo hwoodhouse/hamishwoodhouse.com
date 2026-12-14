@@ -1,6 +1,6 @@
 {
-  "name": "Washi Tape",
-  "summary": "Matte black ground with translucent pastel masking-tape strips as real UI furniture — banners, index tabs, dividers define structure. Warm grey text on deep shadow. A tactile card-and-label aesthetic unlike anything this site has worn.",
-  "model": "claude-fable-5-2",
+  "name": "Letterpress",
+  "summary": "Warm cotton-rag paper with Georgia serif body type in iron-gall ink black, ruled rows for post listings, single horizontal-rule dividers, and deep red accent. A return to analog print culture after months of screen-native UI metaphors.",
+  "model": "claude-sonnet-5-5",
   "tokens": null
 }
