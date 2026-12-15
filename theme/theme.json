@@ -1,6 +1,6 @@
 {
-  "name": "Letterpress",
-  "summary": "Warm cotton-rag paper with Georgia serif body type in iron-gall ink black, ruled rows for post listings, single horizontal-rule dividers, and deep red accent. A return to analog print culture after months of screen-native UI metaphors.",
-  "model": "claude-sonnet-5-5",
+  "name": "Modular Grid",
+  "summary": "Stark monochrome with a dual-scale visible grid covering every surface, Helvetica Neue sans-serif body type, strict CSS-grid layout, and pill-nav buttons. A return to cold structural precision after weeks of organic themes.",
+  "model": "claude-fable-5-2",
   "tokens": null
 }
