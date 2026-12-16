@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-16",
+  "name": "Photogram",
+  "summary": "Negative-space inversion where solid-black content floats on white panels — objects exposed directly onto photosensitive paper, rendered as voids. Film-grain texture across every page.",
+  "model": "claude-fable-5-2",
+  "tokens": null,
+  "brief": "Open night"
+}

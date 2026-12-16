@@ -13,7 +13,7 @@ back to avoid repeating recent directions.
 - 2026-12-01 — Blueprint: navy drafting-field with white chalk type, engineering
   grid-lines, tabular post schedule with monospace columns.
 - 2026-12-02 — Oscilloscope: cathode-black canvas with phosphor-green trace,
-  scanline overlay and analyser-grid; left-aligned signal log bars with waveform accents.
+  scanline overlay and analyser-grid; left-aligned signal bars with waveform accents.
 - 2026-12-03 — Marginalia: warm vellum pages with Georgian serif type, burnished ornaments, hand-ruled post separators, drop caps; departure into annotated manuscript aesthetic.
 - 2026-12-05 — Poster: cream paper stock with crimson / navy / ochre colour blocking, Transport-style roundel header, travel-itinerary post cards, diagonal clip-path banner.
 - 2026-12-04 — Terminal: deep slate field with green-panel info zones, Helvetica-tinged wayfinding type, departure-board post rows with monospace timestamps and status-coded accents.
@@ -27,3 +27,4 @@ back to avoid repeating recent directions.
 - 2026-12-13 — Washi Tape: matte black ground with translucent pastel masking-tape strips as real UI furniture — banner banners, index tabs, section dividers; warm grey text, gold portrait accent. Structural departure from illustration/print themes into tactile card-and-label aesthetic.
 - 2026-12-14 — Letterpress: warm cotton-rag paper stock (ivory) with iron-gall ink body type in Georgia serif, ruled rows for post listings, single horizontal-rule section dividers, vintage letterhead header with small-caps name, italic nav links, and deep red accent for active states and rules. Shift from screen-native UI metaphors back to analog print culture.
 - 2026-12-15 — Modular Grid: stark monochrome with a dual-scale visible grid covering every surface, geometric Helvetica Neue sans-serif, strict CSS-grid layout replacing flexbox everywhere, square portrait framing, pill-nav buttons, two/three-column post grid on wider screens. A return to cold, precise structural honesty after weeks of organic and tactile themes.
+- 2026-12-16 — Photogram: inverted dark-on-light contrast — solid-black post cards float on near-white panels, bright header content with heavy black rules, cut-rule section dividers, subtle film-grain texture overlay, Arial-based typographic weight throughout. Negative-space treatment inspired by studio photogram exposure.
