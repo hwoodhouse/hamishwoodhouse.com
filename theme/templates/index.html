@@ -1,26 +1,25 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <!-- Home page: intro + posts -->
   <div class="home-page">
 
-    <!-- Intro — bright panel with dark text -->
-    <div class="bright-panel" style="margin-bottom: 0; padding: 1.5rem 2rem;">
-      <p class="home-intro" style="max-width:60ch;margin:0 auto;color:var(--dark);font-size:1rem;line-height:1.7;">
+    <!-- Intro -->
+    <div style="margin-bottom: 0;">
+      <p class="home-intro" style="max-width:60ch;margin:0 auto;color:var(--dark);font-size:1rem;line-height:1.7;text-align:center;">
         {% for p in pages if p.slug == 'about' %}
           {{ p.content }}
         {% endfor %}
       </p>
     </div>
 
-    <!-- Section divider — cut-rule -->
+    <!-- Section divider -->
     <div class="section-divider">
       <hr>
       <span>Recent Writings</span>
       <hr>
     </div>
 
-    <!-- Post list — photogram cards (dark on light) -->
+    <!-- Post list — poster-style index -->
     <ul class="post-grid">
       {% for article in articles %}
         <li class="post-item">

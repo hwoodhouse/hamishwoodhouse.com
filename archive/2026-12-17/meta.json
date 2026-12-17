@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-17",
+  "name": "Risograph",
+  "summary": "True duotone print on screen — deep forest-green and burnt-orange ink on warm cream stock, with visible dot-screen texture and registration jitter between colour layers.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}

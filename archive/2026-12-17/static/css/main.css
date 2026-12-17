@@ -1,0 +1,565 @@
+/* ---------------------------------------------------------------------------
+   RISOGRAPH — true duotone print on screen. Two inks on cream stock:
+   deep forest-green primary, burnt-orange secondary. Visible dot-screen
+   texture. Registration jitter between colour layers. Poster rhythm.
+   --------------------------------------------------------------------------- */
+
+/* --- Colours ------------------------------------------------------------- */
+
+:root {
+  --paper:       #F5F0E8;     /* warm cream stock */
+  --ink-prime:   #1A4A3A;     /* deep forest green */
+  --ink-secon:   #C45D2E;     /* burnt orange */
+  --dark:        #1A4A3A;     /* body text = primary ink */
+  --mid:         #7A8A7E;     /* muted secondary-muted grey */
+  --accent:      #C45D2E;     /* accent = secondary ink */
+  --accent-hover:#A64B22;
+  --ink-rule:    var(--ink-prime);
+  --tint:        var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:       #1C2420;     /* dark green-tinted ground */
+    --ink-prime:   #D4E8D8;     /* pale green ink */
+    --ink-secon:   #E89460;     /* warm orange ink */
+    --dark:        #D4E8D8;     /* body text = pale green */
+    --mid:         #6A7A6E;     /* muted mid */
+    --accent:      #E89460;     /* accent = warm orange */
+    --accent-hover:#F0A878;
+    --ink-rule:    var(--ink-prime);
+  }
+}
+
+/* --- Compatibility aliases ----------------------------------------------- */
+
+:root {
+  --bright:      var(--paper);
+  --grid-major:  transparent;
+  --grid-minor:  transparent;
+  --faint:       var(--mid);
+  --dim:         var(--mid);
+  --darkMaincolor: var(--ink-prime);
+  --callouctcolor: var(--ink-secon);
+}
+
+/* --- Typography & globals ------------------------------------------------ */
+
+body {
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--dark);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+a { color: inherit; transition: color .15s ease; }
+a:hover { color: var(--accent); }
+strong { font-weight: 700; }
+img { max-width: 100%; height: auto; display: block; }
+
+pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-left: 4px solid var(--ink-secon);
+  background: var(--paper);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 4px solid var(--ink-secon);
+  color: var(--dark);
+  font-style: italic;
+}
+
+ul, ol { padding-left: 1.5rem; }
+li { margin-bottom: 0.25rem; line-height: 1.55; }
+
+/* --- Skip-link ---------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--ink-prime);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* --- Focus-visible ------------------------------------------------------ */
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   DOT-SCREEN TEXTURE OVERLAY
+   Replaces the previous film-grain noise with a riso dot pattern.
+   =========================================================================== */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(circle, var(--ink-prime) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    mix-blend-mode: screen;
+    opacity: 0.04;
+    background-image: radial-gradient(circle, var(--ink-prime) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+/* ==========================================================================
+   HEADER — centred masthead, no sidebar
+   Poster-style name treatment with registration-shift shadow
+   =========================================================================== */
+
+.site-header {
+  padding-top: 2.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Registration-jitter band separates header from body */
+.site-header::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--ink-prime);
+  width: 4rem;
+  margin-top: 2.5rem;
+}
+
+.header-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
+/* Tagline above name row */
+.header-tagline {
+  font-size: 0.6875rem;
+  color: var(--mid);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Name row: portrait immediately left of name block */
+.name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  text-align: left;
+}
+
+/* Portrait — circle */
+.portrait-wrapper {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.header-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink-prime);
+}
+
+/* Name + nav column */
+.name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Registration-shadow behind the name — offset secondary colour */
+.header-name-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.header-name-shadow {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: -2px;
+  bottom: -2px;
+  color: var(--ink-secon);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  opacity: 0.25;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.header-name-text {
+  position: relative;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink-prime);
+  text-decoration: none;
+}
+
+/* Navigation — simple bar, no pills */
+.header-nav {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.header-nav a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-prime);
+  padding: 0.5rem 1.25rem;
+  text-decoration: none;
+  position: relative;
+  transition: color .15s ease, background .15s ease;
+}
+
+.header-nav a:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 1rem;
+  background: var(--ink-rule);
+  opacity: 0.2;
+}
+
+.header-nav a:hover {
+  color: var(--accent);
+}
+
+.header-nav a.active,
+.header-nav a[aria-current="page"] {
+  color: var(--ink-secon);
+}
+
+/* ==========================================================================
+   SECTION DIVIDER — thin ruled band
+   ========================================================================= */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0 2rem;
+}
+
+.section-divider hr {
+  flex: 1;
+  height: 2px;
+  border: none;
+  background: var(--ink-rule);
+  opacity: 0.3;
+}
+
+.section-divider span {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   POST LISTING — poster-style index
+   Date dominates; title bold and punchy
+   ========================================================================= */
+
+.post-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ink-rule);
+  opacity: 0.95;
+  transition: opacity .15s ease;
+}
+
+.post-item:first-child {
+  border-top: 1px solid var(--ink-rule);
+}
+
+.post-item:hover {
+  opacity: 1;
+}
+
+.post-index-line {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.post-index {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink-secon);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-date {
+  font-size: 0.75rem;
+  color: var(--mid);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.post-title-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.post-title {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink-prime);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.post-title:hover {
+  color: var(--accent);
+}
+
+.post-summary {
+  font-size: 0.875rem;
+  color: var(--dark);
+  line-height: 1.55;
+  max-width: 55ch;
+}
+
+.no-posts {
+  padding: 2rem 1rem;
+  color: var(--mid);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+/* ==========================================================================
+   ARTICLE CONTENT — wide margins, ruled header
+   ========================================================================= */
+
+.post-article {
+  padding-bottom: 2.5rem;
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.post-meta {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 3px solid var(--ink-secon);
+}
+
+.post-meta h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  color: var(--ink-prime);
+}
+
+.post-date-single {
+  font-size: 0.8125rem;
+  color: var(--ink-secon);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.post-body { max-width: 65ch; margin: 0 auto; }
+.post-body p { margin-bottom: 1.25rem; }
+
+.post-nav {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink-rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.post-nav a {
+  font-size: 0.75rem;
+  color: var(--mid);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.post-nav a:hover { color: var(--accent); }
+
+/* ==========================================================================
+   PAGES (CV, ABOUT)
+   ========================================================================= */
+
+.page-article {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
+
+.page-body p { margin-bottom: 1.25rem; }
+
+.archives-section h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--ink-secon);
+  color: var(--ink-prime);
+}
+
+/* ==========================================================================
+   TIMELINE OVERRIDES
+   ========================================================================= */
+
+.tl-controls {
+  border-color: var(--ink-rule) !important;
+  background: var(--paper) !important;
+}
+
+.tl-btn {
+  border-color: var(--ink-rule) !important;
+  color: var(--dark) !important;
+  border-radius: 0 !important;
+}
+
+.tl-btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.tl-slider {
+  accent-color: var(--ink-secon) !important;
+}
+
+.tl-frame {
+  border-color: var(--ink-rule) !important;
+}
+
+.tl-note { color: var(--mid); }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+.site-header,
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+  max-width: calc(65ch + 4rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header { padding-top: 2rem; }
+.site-main     { padding-block: 1.5rem; }
+.site-footer   { padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 721px) {
+  .site-header, .site-main, .site-footer {
+    padding-inline: 2rem;
+  }
+}
+
+/* Wider post grid on larger screens — still single-col but spaced */
+@media (min-width: 600px) {
+  .post-item {
+    padding: 1.5rem 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+  .post-index-line { margin-bottom: 0; }
+  .header-banner { padding-bottom: 2.5rem; }
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 1.5rem !important; }
+  .header-portrait { width: 2.75rem; height: 2.75rem; }
+  .header-nav a { font-size: 0.6875rem; padding: 0.5rem 0.75rem; }
+  .post-title { font-size: 1.125rem !important; }
+  .portrait-wrapper { width: 2.75rem; height: 2.75rem; }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

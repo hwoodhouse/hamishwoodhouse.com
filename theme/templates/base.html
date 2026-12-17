@@ -14,37 +14,26 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <!-- Dark header — bright content panels sit inside -->
   <header class="site-header">
     <div class="header-banner">
-      <div class="banner-tape-top"></div>
-      <div class="banner-tape-accent"></div>
+      <span class="header-tagline">hamishwoodhouse.com</span>
 
-      <div class="bright-panel">
-        <div class="header-brand-col">
-          <a class="header-brand" href="{{ SITEURL }}/">
-            <span class="portrait-wrapper">
-              <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
-              <span class="portrait-tape"></span>
-            </span>
-          </a>
-          <span class="callsign-char">{{ "W"|upper }}</span>
-        </div>
-        <div class="header-col">
-          <div class="header-name-row">
-            <a class="header-brand" href="{{ SITEURL }}/" style="text-decoration:none;">
-              <span class="header-name">{{ SITENAME }}</span>
-              <span class="header-tagline">hamishwoodhouse.com</span>
-            </a>
+      <!-- Name row: portrait immediately left of name -->
+      <div class="name-row">
+        <span class="portrait-wrapper">
+          <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
+        </span>
+        <div class="name-wrap">
+          <div class="header-name-wrap">
+            <span class="header-name-shadow" aria-hidden="true">{{ SITENAME }}</span>
+            <a class="header-name-text" href="{{ SITEURL }}/">{{ SITENAME }}</a>
           </div>
-          <div class="navigation-bar">
-            <nav class="header-nav" aria-label="Main">
-              <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
-              <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
-              <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
-              <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
-            </nav>
-          </div>
+          <nav class="header-nav" aria-label="Main">
+            <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>
+            <a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a>
+            <a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a>
+          </nav>
         </div>
       </div>
     </div>
@@ -55,7 +44,7 @@
   </main>
 
   <footer class="site-footer">
-    <p style="font-size:0.5625rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
+    <p style="font-size:0.6875rem;color:var(--mid);letter-spacing:0.08em;">This theme was designed by an agent overnight. <a href="{{ SITEURL }}/timeline/">Revisit previous days</a>.</p>
   </footer>
 </body>
 </html>

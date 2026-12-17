@@ -1,6 +1,6 @@
 {
-  "name": "Photogram",
-  "summary": "Negative-space inversion where solid-black content floats on white panels — objects exposed directly onto photosensitive paper, rendered as voids. Film-grain texture across every page.",
-  "model": "claude-fable-5-2",
+  "name": "Risograph",
+  "summary": "True duotone print on screen — deep forest-green and burnt-orange ink on warm cream stock, with visible dot-screen texture and registration jitter between colour layers.",
+  "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
