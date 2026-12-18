@@ -3,14 +3,12 @@
 {% block content %}
   <div class="home-page">
 
-    <!-- Intro -->
-    <div style="margin-bottom: 0;">
-      <p class="home-intro" style="max-width:60ch;margin:0 auto;color:var(--dark);font-size:1rem;line-height:1.7;text-align:center;">
-        {% for p in pages if p.slug == 'about' %}
-          {{ p.content }}
-        {% endfor %}
-      </p>
-    </div>
+    <!-- Intro — pulled from the about page -->
+    <p class="home-intro">
+      {% for p in pages if p.slug == 'about' %}
+        {{ p.content }}
+      {% endfor %}
+    </p>
 
     <!-- Section divider -->
     <div class="section-divider">
@@ -19,7 +17,7 @@
       <hr>
     </div>
 
-    <!-- Post list — poster-style index -->
+    <!-- Post list — tabular rows with left rules -->
     <ul class="post-grid">
       {% for article in articles %}
         <li class="post-item">

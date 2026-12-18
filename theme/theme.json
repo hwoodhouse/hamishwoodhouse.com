@@ -1,6 +1,6 @@
 {
-  "name": "Risograph",
-  "summary": "True duotone print on screen — deep forest-green and burnt-orange ink on warm cream stock, with visible dot-screen texture and registration jitter between colour layers.",
-  "model": "qwen/qwen3.7-flash",
+  "name": "Neo-Construct",
+  "summary": "Exposed hard geometry with thick black strokes, zero ornament. Pure high-contrast monochrome with a single red accent — tabular post rows with ruled left borders, oversized typographic indices, and bold uppercase headings throughout.",
+  "model": "claude-opus-5-5",
   "tokens": null
 }
