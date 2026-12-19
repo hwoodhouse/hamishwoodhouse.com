@@ -1,76 +1,109 @@
 /* ---------------------------------------------------------------------------
-   NEO-CONSTRUCT — exposed hard geometry, thick strokes, zero ornament.
-   No rounded corners, shadows or gradients anywhere.
-   Pure black-and-white with a single red accent for structure only.
+   SCHOLAR'S FOLIO — designed as printed matter, refined for screen.
+   Ivory stock, Georgia serif body, Times for headings, wide outer margins,
+   narrow justified text column, double-rules dividing sections,
+   Roman-numeral post listings, and typographic authority throughout.
    --------------------------------------------------------------------------- */
 
 /* === RESET & BASE === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #FFFFFF;
-  --fg: #0A0A0A;
-  --mid: #555555;
-  --rule: #CCCCCC;
-  --accent: #CC1100;
-  --thick: 3px;
+  --bg: #FAF8F2;       /* warm ivory / fine paper stock */
+  --fg: #1A1A1A;        /* near-black / iron-gall ink */
+  --mid: #6B6B6B;       /* warm grey / faded ink */
+  --faint: #C4BFB0;     /* faint ruling / pencil */
+  --rule: #3A3A3A;      /* ruling rules */
+  --accent: #7A4433;    /* muted sepia / dried blood ink */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0E0E0E;
-    --fg: #E8E8E8;
-    --mid: #777777;
-    --rule: #333333;
-    --accent: #FF2200;
-  }
-}
-
-html { font-size: clamp(14px, 1.4vw + 0.4rem, 19px); }
+html { font-size: clamp(14px, 1.4vw + 0.4rem, 18px); }
 
 body {
-  font-family: "IBM Plex Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-family: Georgia, "Times New Roman", Times, Palatino, serif;
   background: var(--bg);
   color: var(--fg);
-  line-height: 1.65;
-  max-width: 100vw;
-  overflow-x: hidden;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 img { max-width: 100%; height: auto; display: block; }
 
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
-a:focus-visible { outline: var(--thick) solid var(--accent); outline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 strong { font-weight: 700; }
 
-pre {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  margin: 1.5rem 0;
-  padding: 0.75rem 1rem;
-  overflow-x: auto;
-  border-left: var(--thick) solid var(--accent);
-  background: var(--fg);
-  color: var(--bg);
+/* === TYPOGRAPHY === */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--fg);
 }
 
-code {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.875em;
-}
+p { margin-bottom: 1.25rem; }
 
 blockquote {
-  margin: 1.5rem 0;
-  padding: 0.75rem 1rem;
-  border-left: var(--thick) solid var(--accent);
+  margin: 1.75rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 2px solid var(--faint);
   color: var(--mid);
   font-style: italic;
 }
 
-ul, ol { padding-left: 1.5rem; }
-li { margin-bottom: 0.35rem; line-height: 1.55; }
+pre {
+  font-family: "Courier New", Courier, "Nimbus Mono L", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--faint);
+  background: rgba(0,0,0,0.02);
+}
+
+code {
+  font-family: "Courier New", Courier, "Nimbus Mono L", monospace;
+  font-size: 0.875em;
+  background: rgba(0,0,0,0.03);
+  padding: 0.1em 0.25em;
+  border-radius: 2px;
+}
+
+ul, ol { padding-left: 1.75rem; margin-bottom: 1.25rem; }
+li { margin-bottom: 0.35rem; line-height: 1.65; }
+
+/* Double-rule divider */
+.double-rule {
+  border: none;
+  height: 2px;
+  background: var(--rule);
+  margin: 2.5rem 0;
+  position: relative;
+}
+.double-rule::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--faint);
+}
+
+/* Ornamental section divider */
+.section-ornament {
+  text-align: center;
+  margin: 2.5rem auto;
+  font-size: 0.875rem;
+  color: var(--faint);
+  letter-spacing: 1em;
+  user-select: none;
+}
 
 /* === SKIP LINK === */
 .skip-link {
@@ -78,48 +111,40 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
   left: -100vw;
   top: 0.5rem;
   z-index: 100;
-  padding: 0.625rem 1rem;
-  background: var(--fg);
-  color: var(--bg);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.03em;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-size: 0.875rem;
+  border: 1px solid var(--rule);
 }
 .skip-link:focus { left: 0.5rem; }
 
-/* === FOCUS === */
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
 /* ==========================================================================
-   HEADER
-   Tagline bar → name row (portrait + name shadow/clip) → nav strip
+   HEADER — bibliographic record, not a banner
    ========================================================================= */
 
 .site-header {
   padding-top: 2rem;
-  border-bottom: var(--thick) solid var(--fg);
+  padding-bottom: 1.5rem;
+  border-bottom: 3px double var(--rule);
 }
 
 .header-banner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
 .header-tagline {
-  font-size: 0.625rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 0.6875rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
   color: var(--mid);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 600;
   margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: var(--thick) solid var(--fg);
-  width: 100%;
 }
 
 .name-row {
@@ -130,13 +155,12 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
 }
 
 .portrait-wrapper {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
-  clip-path: circle(50%);
-  border: var(--thick) solid var(--fg);
   overflow: hidden;
-  background: var(--mid);
+  border-radius: 50%;
+  border: 1px solid var(--faint);
 }
 
 .header-portrait {
@@ -158,159 +182,158 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
   line-height: 1;
 }
 
-.header-name-shadow {
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  font-size: clamp(1.375rem, 2.2vw + 0.5rem, 2.125rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--fg);
-  opacity: 0.1;
-  white-space: nowrap;
-}
-
 .header-name-text {
-  position: relative;
   display: inline-block;
-  font-size: clamp(1.375rem, 2.2vw + 0.5rem, 2.125rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--fg);
 }
 
 .header-nav {
   display: flex;
   gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .header-nav a {
-  padding: 0.3rem 0.75rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fg);
-  transition: color 0.12s;
+  padding: 0.125rem 0;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 0.8125rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--mid);
+  border-bottom: 1px solid transparent;
+  transition: color 0.12s, border-color 0.12s;
 }
 
 .header-nav a:hover {
-  color: var(--accent);
+  color: var(--fg);
+  border-bottom-color: var(--faint);
   text-decoration: none;
 }
 
 .header-nav a[aria-current="page"] {
-  color: var(--accent);
-  border-top: var(--thick) solid var(--accent);
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+  font-style: normal;
+  font-variant-numeric: oldstyle-nums;
 }
 
 /* ==========================================================================
-   HOME PAGE INTRO
+   HOME PAGE
    ========================================================================= */
 
 .home-intro {
-  max-width: 65ch;
-  margin: 2.5rem auto 0;
+  max-width: 48ch;
+  margin: 2.75rem auto 0;
   padding: 0 1.25rem;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--fg);
-  text-align: center;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
 }
 
-/* ==========================================================================
-   SECTION DIVIDER
-   ========================================================================= */
-
-.section-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* Section label with side rules */
+.section-label {
+  text-align: center;
   margin: 2.75rem 1.25rem 2rem;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-style: italic;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mid);
+  position: relative;
 }
-
-.section-divider hr {
-  flex: 1;
-  height: var(--thick);
-  background: var(--fg);
-  border: none;
+.section-label::before,
+.section-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12%;
+  height: 1px;
+  background: var(--faint);
 }
+.section-label::before { left: 0; }
+.section-label::after { right: 0; }
 
-/* ==========================================================================
-   POST LISTING — tabular rows with left rules
-   ========================================================================= */
-
+/* Post list — Roman-numeral ledger style */
 .post-grid {
   list-style: none;
   padding: 0;
+  max-width: 56ch;
+  margin: 0 auto;
 }
 
 .post-item {
-  border-left: var(--thick) solid var(--fg);
-  padding: 0 0 0 1rem;
-  margin-bottom: 0;
-}
-
-.post-item:nth-child(even) {
-  border-left-color: var(--accent);
-}
-
-.post-index-line {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  padding-bottom: 0.25rem;
+  padding: 0.625rem 1.25rem;
+  border-bottom: 1px solid var(--faint);
+  transition: background 0.1s;
 }
+.post-item:last-child { border-bottom: none; }
+.post-item:hover { background: rgba(0,0,0,0.015); }
 
 .post-index {
-  font-size: clamp(1.625rem, 3vw + 0.5rem, 2.625rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--fg);
-  min-width: 2.2em;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--mid);
+  min-width: 2.5em;
+  flex-shrink: 0;
+}
+
+.post-meta-line {
+  flex: 1;
+  min-width: 0;
 }
 
 .post-date {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--mid);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 0.75rem;
+  color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
 
-.post-title-bar { padding-top: 0.125rem; }
-
-.post-title {
-  display: inline;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--fg);
+.post-title-bar {
+  padding-top: 0.125rem;
 }
 
+.post-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--fg);
+  line-height: 1.45;
+  transition: color 0.12s;
+}
 .post-title:hover { color: var(--accent); }
 
 .post-summary {
   font-size: 0.8125rem;
   color: var(--mid);
   line-height: 1.55;
-  margin-top: 0.125rem;
+  margin-top: 0.1875rem;
+  margin-bottom: 0;
+  font-style: italic;
 }
 
 .no-posts {
-  padding: 2rem 0;
+  padding: 2rem 1.25rem;
   font-size: 0.875rem;
   color: var(--mid);
   font-style: italic;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -318,81 +341,97 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
    ========================================================================= */
 
 .post-article {
-  max-width: 65ch;
-  margin: 2.5rem auto 0;
+  max-width: 50ch;
+  margin: 2.75rem auto 0;
   padding: 0 1.25rem;
 }
 
 .post-article h1 {
-  font-size: clamp(1.75rem, 3.5vw + 0.5rem, 2.75rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
   color: var(--fg);
 }
 
 .post-date-single {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 0.8125rem;
+  font-style: italic;
   color: var(--mid);
-  padding-bottom: 0.875rem;
-  border-bottom: var(--thick) solid var(--fg);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--rule);
   display: block;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .post-body {
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
-.post-body p { margin-bottom: 1.25rem; }
+.post-body p { margin-bottom: 1.5rem; }
 .post-body img { margin: 1.5rem 0; }
 .post-body h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  margin: 2rem 0 0.75rem;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 400;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--faint);
 }
 .post-body h3 {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin: 1.5rem 0 0.5rem;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  margin: 2rem 0 0.5rem;
 }
-.post-body ul, .post-body ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.post-body ul, .post-body ol { margin-bottom: 1.5rem; padding-left: 1.75rem; }
 .post-body li { margin-bottom: 0.35rem; }
 .post-body pre { margin: 1.5rem 0; }
 .post-body code { font-size: 0.875rem; }
 .post-body strong { font-weight: 700; }
 .post-body em { font-style: italic; }
 
+/* Drop cap for first paragraph */
+.post-body > p:first-of-type:first-letter {
+  float: left;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 3.5em;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  padding-top: 0.05em;
+  color: var(--fg);
+  font-weight: 400;
+}
+
 .post-nav {
-  max-width: 65ch;
-  margin: 2rem auto 2.5rem;
+  max-width: 50ch;
+  margin: 2.5rem auto 2.75rem;
   padding: 0 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  border-top: 1px solid var(--faint);
+  padding-top: 1.25rem;
 }
 
 .post-nav a {
-  padding: 0.5rem 1rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border: var(--thick) solid var(--fg);
-  transition: background 0.12s, color 0.12s;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--mid);
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--faint);
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
 }
 
 .post-nav a:hover {
-  background: var(--fg);
-  color: var(--bg);
+  color: var(--fg);
+  border-color: var(--fg);
+  background: rgba(0,0,0,0.02);
   text-decoration: none;
 }
 
@@ -401,44 +440,44 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
    ========================================================================= */
 
 .page-article {
-  max-width: 65ch;
-  margin: 2.5rem auto 0;
+  max-width: 50ch;
+  margin: 2.75rem auto 0;
   padding: 0 1.25rem;
 }
 
 .page-article h1 {
-  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 2rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   margin-bottom: 1.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: calc(var(--thick) * 2) solid var(--fg);
+  border-bottom: 3px double var(--rule);
 }
 
 .page-body {
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
-.page-body p { margin-bottom: 1.25rem; }
+.page-body p { margin-bottom: 1.5rem; }
 .page-body img { margin: 1.5rem 0; }
 .page-body h2 {
+  font-family: "Times New Roman", Times, Georgia, serif;
   font-size: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin: 2rem 0 0.75rem;
+  font-weight: 400;
+  margin: 2.5rem 0 0.75rem;
 }
 .page-body h3 {
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 400;
   margin: 1.5rem 0 0.5rem;
 }
-.page-body ul, .page-body ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.page-body ul, .page-body ol { margin-bottom: 1.5rem; padding-left: 1.75rem; }
 .page-body blockquote {
-  border-left: var(--thick) solid var(--accent);
-  padding: 0.75rem 1rem;
-  margin: 1.5rem 0;
+  margin: 1.75rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 2px solid var(--faint);
   color: var(--mid);
   font-style: italic;
 }
@@ -448,41 +487,70 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
    ========================================================================= */
 
 .archives-section {
-  max-width: 72ch;
-  margin: 2.5rem auto 0;
+  max-width: 56ch;
+  margin: 2.75rem auto 0;
   padding: 0 1.25rem;
 }
 
 .archives-section h1 {
-  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 2rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   margin-bottom: 2rem;
   padding-bottom: 0.75rem;
-  border-bottom: calc(var(--thick) * 2) solid var(--fg);
+  border-bottom: 3px double var(--rule);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================= */
+
+.site-footer {
+  max-width: 60ch;
+  margin: 3rem auto 2rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  border-top: 1px solid var(--faint);
+  font-size: 0.6875rem;
+  font-style: italic;
+  color: var(--mid);
+  letter-spacing: 0.03em;
+}
+
+.site-footer a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--faint);
+}
+.site-footer a:hover {
+  border-bottom-color: var(--fg);
 }
 
 /* ==========================================================================
    TIMELINE
    ========================================================================= */
 
-.tl { max-width: 80ch; margin: 2.5rem auto 0; padding: 0 1.25rem; }
+.tl {
+  max-width: 60ch;
+  margin: 2.75rem auto 0;
+  padding: 0 1.25rem;
+}
 
 .tl h1 {
-  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 2rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(1.375rem, 2.5vw + 0.5rem, 1.75rem);
+  font-weight: 400;
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px double var(--rule);
 }
 
 .tl-note {
   color: var(--mid);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.55;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   font-style: italic;
 }
 
@@ -492,20 +560,16 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
   gap: 0.625rem;
   flex-wrap: wrap;
   padding: 0.625rem 0.875rem;
-  border: var(--thick) solid var(--fg);
+  border: 1px solid var(--faint);
   background: var(--bg);
   margin-top: 1rem;
 }
 
-.tl-slider { flex: 1 1 14rem; min-width: 10rem; accent-color: var(--accent); }
-
-.tl-date {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--mid);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.tl-slider {
+  flex: 1 1 14rem;
+  min-width: 10rem;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .tl-btn {
@@ -513,101 +577,57 @@ li { margin-bottom: 0.35rem; line-height: 1.55; }
   min-height: 2rem;
   cursor: pointer;
   background: transparent;
-  border: var(--thick) solid var(--fg);
-  color: var(--fg);
-  font-family: inherit;
+  border: 1px solid var(--faint);
+  color: var(--mid);
+  font-family: "Times New Roman", Times, Georgia, serif;
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0 0.625rem;
+  font-style: italic;
+  padding: 0.25rem 0.5rem;
 }
-
 .tl-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--fg);
+  color: var(--fg);
 }
-
-.tl-btn:disabled { opacity: 0.3; cursor: default; }
+.tl-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
 
 .tl-frame {
   width: 100%;
-  height: 70vh;
+  height: 65vh;
   min-height: 22rem;
-  border: var(--thick) solid var(--fg);
+  border: 1px solid var(--faint);
   background: var(--bg);
   margin-top: 1rem;
 }
-
 @media (max-width: 30rem) {
   .tl-frame { height: 55vh; }
 }
 
 /* ==========================================================================
-   FOOTER
+   RESPONSIVE — 360px phone check
    ========================================================================= */
 
-.site-footer {
-  border-top: var(--thick) solid var(--fg);
-  padding: 2rem 1.25rem;
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--mid);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.site-footer a {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   RESPONSIVE
-   ========================================================================= */
-
-@media (max-width: 30rem) {
-  .site-header { padding-top: 1.25rem; }
-  .header-banner { padding-bottom: 0.5rem; }
-  .header-tagline { font-size: 0.5625rem; }
-
-  .name-row { flex-direction: row; gap: 0.625rem; }
-  .portrait-wrapper { width: 44px; height: 44px; }
-  .header-name-text { font-size: 1.125rem; }
-  .header-name-shadow { font-size: 1.125rem; }
-
-  .header-nav { flex-wrap: wrap; gap: 0; }
-  .header-nav a { padding: 0.25rem 0.5rem; font-size: 0.625rem; }
-
-  .home-intro { font-size: 0.9375rem; margin-top: 2rem; }
-  .section-divider { margin: 2rem 1rem 1.5rem; }
-  .post-index { font-size: 1.5rem; min-width: 2em; }
-  .post-article, .page-article, .archives-section { margin-top: 2rem; }
-  .post-nav { margin-bottom: 2rem; }
-}
-
-@media (min-width: 48rem) {
-  .site-header, .site-main, .site-footer {
-    max-width: 80ch;
-    margin-inline: auto;
+@media (max-width: 36rem) {
+  .header-nav { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+  .section-label::before,
+  .section-label::after { width: 8%; }
+  .post-item {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
   }
-  .portrait-wrapper { width: 72px; height: 72px; }
-  .header-name-text { font-size: 1.75rem; }
-  .header-name-shadow { font-size: 1.75rem; }
-  .home-page { padding: 0; }
+  .post-index { min-width: auto; }
+  .home-intro { text-align: left; hyphens: none; }
+  .post-body > p:first-of-type:first-letter {
+    font-size: 3em;
+  }
 }
-
-@media (min-width: 72rem) {
-  html { font-size: 17px; }
-}
-
-/* ==========================================================================
-   REDUCED MOTION
-   ========================================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
   }
 }

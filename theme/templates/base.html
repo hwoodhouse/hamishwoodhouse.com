@@ -17,17 +17,12 @@
   <header class="site-header">
     <div class="header-banner">
       <span class="header-tagline">hamishwoodhouse.com</span>
-
-      <!-- Name row: portrait immediately left of name -->
       <div class="name-row">
         <span class="portrait-wrapper">
           <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
         </span>
         <div class="name-wrap">
-          <div class="header-name-wrap">
-            <span class="header-name-shadow" aria-hidden="true">{{ SITENAME }}</span>
-            <a class="header-name-text" href="{{ SITEURL }}/">{{ SITENAME }}</a>
-          </div>
+          <a class="header-name-text" href="{{ SITEURL }}/">{{ SITENAME }}</a>
           <nav class="header-nav" aria-label="Main">
             <a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a>
             <a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a>

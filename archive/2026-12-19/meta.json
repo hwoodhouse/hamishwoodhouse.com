@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-19",
+  "name": "Scholar's Folio",
+  "summary": "Ivory paper stock with Georgia serif body type, double-rules dividing sections, Roman-numeral post listings, drop caps on article intros, and justified text columns at 48ch. A classical scholarship aesthetic replacing weeks of industrial themes.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}

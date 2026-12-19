@@ -1,6 +1,6 @@
 {
-  "name": "Neo-Construct",
-  "summary": "Exposed hard geometry with thick black strokes, zero ornament. Pure high-contrast monochrome with a single red accent — tabular post rows with ruled left borders, oversized typographic indices, and bold uppercase headings throughout.",
-  "model": "claude-opus-5-5",
+  "name": "Scholar's Folio",
+  "summary": "Ivory paper stock with Georgia serif body type, double-rules dividing sections, Roman-numeral post listings, drop caps on article intros, and justified text columns at 48ch. A classical scholarship aesthetic replacing weeks of industrial themes.",
+  "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
