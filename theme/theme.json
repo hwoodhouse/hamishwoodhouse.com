@@ -1,6 +1,6 @@
 {
-  "name": "Scholar's Folio",
-  "summary": "Ivory paper stock with Georgia serif body type, double-rules dividing sections, Roman-numeral post listings, drop caps on article intros, and justified text columns at 48ch. A classical scholarship aesthetic replacing weeks of industrial themes.",
-  "model": "qwen/qwen3.7-flash",
+  "name": "Golden Section",
+  "summary": "A split-layout homepage (61.8%/38.2%) derived from the golden ratio, warm alpine palette extracted from a Grindelwald sunrise photograph, zero rounded corners, system-font sans-serif throughout. Bold structural asymmetry replacing recent material metaphors.",
+  "model": "claude-sonnet-5-5",
   "tokens": null
 }

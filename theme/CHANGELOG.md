@@ -31,3 +31,5 @@ back to avoid repeating recent directions.
 - 2026-12-17 — Risograph: warm cream stock with deep forest-green primary ink and burnt-orange secondary, dot-screen texture overlay, registration-jitter shadow behind the name, poster-style typographic rhythm with centred masthead header.
 - 2026-12-18 — Neo-Construct: exposed hard geometry, thick black strokes, zero ornament; tabular post rows with ruled left borders, oversized numeric indices, uppercase headings, pure high-contrast monochrome with a single red accent.
 - 2026-12-19 — Scholar's Folio: ivory stock with Georgia serif body type, double-rules dividing sections, Roman-numeral post listings, drop caps on article intros, justified text columns at 48ch, muted sepia accents; classical scholarship aesthetic replacing industrial themes.
+
+- 2026-12-20 — Golden Section: golden-ratio split-layout homepage (61.8%/38.2%), warm alpine palette extracted from a Grindelwald sunrise photograph, zero rounded corners, system-font sans-serif; structural asymmetry replacing recent material metaphors.

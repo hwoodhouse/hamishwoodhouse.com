@@ -1,48 +1,62 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="home-page">
+  <div class="home-split">
 
-    <!-- Intro — pulled from the about page -->
-    <p class="home-intro">
-      {% for p in pages if p.slug == 'about' %}
-        {{ p.content }}
-      {% endfor %}
-    </p>
+    <!-- LEFT COLUMN: Intro + recent posts -->
+    <div class="home-main">
 
-    <!-- Section label -->
-    <div class="section-label">Recent Writings</div>
+      <!-- Intro pulled from the about page -->
+      <p class="home-intro">
+        {% for p in pages if p.slug == 'about' %}
+          {{ p.content }}
+        {% endfor %}
+      </p>
 
-    <!-- Post list — Roman-numeral ledger -->
-    <ul class="post-grid">
-      {% for article in articles %}
-        <li class="post-item">
-          <span class="post-index">
-            {# Convert index to Roman numerals #}
-            {% set idx = loop.index %}
-            {% if idx <= 10 %}
-              {% set nums = ['I','II','III','IV','V','VI','VII','VIII','IX','X'] %}
-              {{ nums[idx-1] }}
-            {% else %}
-              {{ idx }}
-            {% endif %}
-          </span>
-          <div class="post-meta-line">
-            <time class="post-date" datetime="{{ article.date.isoformat() }}">
-              {{ article.locale_date }}
-            </time>
-            <div class="post-title-bar">
+      <!-- Section label -->
+      <div class="section-label">Recent Writings</div>
+
+      <!-- Post list -->
+      <ul class="post-grid">
+        {% for article in articles %}
+          <li class="post-item">
+            <span class="post-number">{{ loop.index }}</span>
+            <div class="post-meta-line">
+              <time class="post-date" datetime="{{ article.date.isoformat() }}">
+                {{ article.locale_date }}
+              </time>
               <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
               {% if article.summary %}
                 <p class="post-summary">{{ article.summary|striptags }}</p>
               {% endif %}
             </div>
-          </div>
-        </li>
-      {% else %}
-        <li class="no-posts">No entries to show.</li>
-      {% endfor %}
-    </ul>
+          </li>
+        {% else %}
+          <li class="no-posts">No entries to show.</li>
+        {% endfor %}
+      </ul>
 
-  </div>
+    </div><!-- /home-main -->
+
+    <!-- RIGHT COLUMN: Sidebar -->
+    <aside class="home-sidebar">
+
+      <div class="section-label">Archive Highlights</div>
+      <ul class="post-grid">
+        {% for article in dates[:10] if article not in articles %}
+          <li class="post-item">
+            <span class="post-number">—</span>
+            <div class="post-meta-line">
+              <time class="post-date" datetime="{{ article.date.isoformat() }}">
+                {{ article.locale_date }}
+              </time>
+              <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+    </aside><!-- /home-sidebar -->
+
+  </div><!-- /home-split -->
 {% endblock %}

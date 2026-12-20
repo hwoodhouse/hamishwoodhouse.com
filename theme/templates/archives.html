@@ -8,26 +8,15 @@
     <ul class="post-grid">
       {% for article in dates %}
         <li class="post-item">
-          <span class="post-index">
-            {# Convert index to Roman numerals #}
-            {% set idx = loop.index %}
-            {% if idx <= 10 %}
-              {% set nums = ['I','II','III','IV','V','VI','VII','VIII','IX','X'] %}
-              {{ nums[idx-1] }}
-            {% else %}
-              {{ idx }}
-            {% endif %}
-          </span>
+          <span class="post-number">{{ loop.index }}</span>
           <div class="post-meta-line">
             <time class="post-date" datetime="{{ article.date.isoformat() }}">
               {{ article.locale_date }}
             </time>
-            <div class="post-title-bar">
-              <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-              {% if article.summary %}
-                <p class="post-summary">{{ article.summary|striptags }}</p>
-              {% endif %}
-            </div>
+            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+            {% if article.summary %}
+              <p class="post-summary">{{ article.summary|striptags }}</p>
+            {% endif %}
           </div>
         </li>
       {% else %}
