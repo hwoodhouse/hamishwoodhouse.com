@@ -1,0 +1,839 @@
+/* ============================================================================
+   WIREFRAME — structural honesty as the skin
+   Everything rendered as construction: lines, frames, corner-brackets,
+   dimension-callouts. Monochrome field, system monospace-first type.
+   Wireframe IS the final aesthetic, not an underlay.
+   ============================================================================ */
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --field:     #FAFAFA;       /* near-white ground                    */
+  --wire:      #2C2C2C;       /* wire-line                          */
+  --dim:       #999999;       /* dimension / secondary              */
+  --panel:     #EEEEEE;       /* panel fill                         */
+  --heading:   #1A1A1A;       /* headings                           */
+  --body:      #333333;       /* body text                          */
+  --accent:    #CC3333;       /* accent — interactive               */
+}
+
+html { font-size: clamp(13px, 1.1vw + 0.5rem, 17px); scroll-behavior: smooth; }
+
+body {
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  background: var(--field);
+  color: var(--body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+strong { font-weight: 600; }
+
+/* === TYPOGRAPHY SYSTEM === */
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+p { margin-bottom: 1.25rem; }
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 2px solid var(--wire);
+  color: var(--dim);
+  font-style: italic;
+}
+
+pre {
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--wire);
+  background: var(--panel);
+}
+
+code {
+  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--panel);
+  padding: 0.1em 0.3em;
+}
+
+ul, ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+li { margin-bottom: 0.35rem; line-height: 1.65; }
+
+/* === SKIP LINK === */
+.skip-link {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.625rem 1.25rem;
+  background: var(--wire);
+  color: var(--field);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid var(--wire);
+}
+.skip-link:focus { left: 0; }
+
+/* ==========================================================================
+   HEADER — framed identity panel
+   Full-width panel spanning the page, with coordinate-style labels.
+   ========================================================================= */
+
+.site-header {
+  border-top: 2px solid var(--wire);
+  border-bottom: 1px solid var(--wire);
+  background: var(--field);
+}
+
+.header-inner {
+  max-width: 110ch;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.header-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.5rem;
+}
+
+.header-portrait-wrap {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--wire);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.header-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-name-text {
+  display: block;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--heading);
+  border-bottom: 2px solid var(--wire);
+  padding-bottom: 0.15rem;
+  text-decoration: none;
+}
+.header-name-text:hover { text-decoration: none; }
+
+.nav-row {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header-nav a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s, border-color 0.12s;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  color: var(--wire);
+  border-bottom-color: var(--wire);
+}
+
+.header-nav a[aria-current="page"] {
+  color: var(--wire);
+  border-bottom-color: var(--accent);
+}
+
+/* ==========================================================================
+   MAIN CONTENT — framing panel
+   ========================================================================= */
+
+.site-main {
+  max-width: 110ch;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.home-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56.25rem) {
+  .home-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.home-sidebar {
+  padding-left: 1rem;
+  border-left: 1px solid var(--wire);
+}
+
+@media (max-width: 56.25rem) {
+  .home-split {
+    grid-template-columns: 1fr !important;
+  }
+  .home-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--wire);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+  .header-portrait-wrap {
+    width: 56px;
+    height: 56px;
+  }
+  .home-intro {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+    max-width: 48ch;
+  }
+}
+
+.home-intro {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 48ch;
+  margin-bottom: 2.5rem;
+  color: var(--body);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* === SECTION LABEL === */
+.section-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--wire);
+}
+
+/* ==========================================================================
+   POST LIST — table-style, two columns
+   ========================================================================= */
+
+.post-grid {
+  list-style: none;
+  padding: 0;
+}
+
+.post-grid .post-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.625rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--panel);
+  align-items: start;
+  transition: background 0.08s;
+}
+
+.post-grid .post-item:first-child {
+  border-top: 1px solid var(--panel);
+}
+
+.post-grid .post-item:last-child {
+  border-bottom: none;
+}
+
+.post-grid .post-item:hover {
+  background: var(--panel);
+}
+
+.post-grid .post-number {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  padding-top: 0.1rem;
+  user-select: none;
+}
+
+.post-grid .post-meta-line { min-width: 0; }
+
+.post-grid .post-date {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.625rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-bottom: 0.125rem;
+}
+
+.post-grid .post-title {
+  display: block;
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.4;
+  transition: color 0.12s;
+  text-decoration: none;
+}
+
+.post-grid .post-title:hover {
+  color: var(--accent);
+}
+
+.post-grid .post-summary {
+  font-size: 0.75rem;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 0.1875rem;
+  margin-bottom: 0;
+}
+
+.post-grid .no-posts {
+  padding: 2rem 0;
+  font-size: 0.8125rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ==========================================================================
+   CARD STYLE — post items inside a framed container
+   ========================================================================= */
+
+.card-container {
+  border: 2px solid var(--wire);
+  background: var(--field);
+  position: relative;
+  padding: 1.25rem 1.5rem;
+}
+
+.card-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.card-corner::before,
+.card-corner::after {
+  content: "";
+  position: absolute;
+  background: var(--wire);
+}
+
+.card-corner-tl { top: -2px; left: -2px; }
+.card-corner-tl::before { top: 0; left: 0; width: 12px; height: 2px; }
+.card-corner-tl::after  { top: 0; left: 0; width: 2px; height: 12px; }
+
+.card-corner-tr { top: -2px; right: -2px; }
+.card-corner-tr::before { top: 0; right: 0; width: 12px; height: 2px; }
+.card-corner-tr::after  { top: 0; right: 0; width: 2px; height: 12px; }
+
+.card-corner-bl { bottom: -2px; left: -2px; }
+.card-corner-bl::before { bottom: 0; left: 0; width: 12px; height: 2px; }
+.card-corner-bl::after  { bottom: 0; left: 0; width: 2px; height: 12px; }
+
+.card-corner-br { bottom: -2px; right: -2px; }
+.card-corner-br::before { bottom: 0; right: 0; width: 12px; height: 2px; }
+.card-corner-br::after  { bottom: 0; right: 0; width: 2px; height: 12px; }
+
+.card-container .post-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.625rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--panel);
+  align-items: start;
+  transition: background 0.08s;
+}
+
+.card-container .post-item:first-child {
+  border-top: 1px solid var(--panel);
+}
+
+.card-container .post-item:last-child {
+  border-bottom: none;
+}
+
+.card-container .post-item:hover {
+  background: var(--panel);
+}
+
+.card-container .post-number {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  padding-top: 0.1rem;
+  user-select: none;
+  transition: color 0.12s;
+}
+
+.card-container .post-item:hover .post-number {
+  color: var(--accent);
+}
+
+.card-container .post-meta-line { min-width: 0; }
+
+.card-container .post-date {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.625rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-bottom: 0.125rem;
+}
+
+.card-container .post-title {
+  display: block;
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.4;
+  transition: color 0.12s;
+  text-decoration: none;
+}
+
+.card-container .post-title:hover {
+  color: var(--accent);
+}
+
+.card-container .post-summary {
+  font-size: 0.75rem;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 0.1875rem;
+  margin-bottom: 0;
+}
+
+.card-container .no-posts {
+  padding: 2rem 0;
+  font-size: 0.8125rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ==========================================================================
+   ARTICLE CONTENT — framed panel
+   ========================================================================= */
+
+.article-wrapper {
+  border: 2px solid var(--wire);
+  background: var(--field);
+  position: relative;
+  padding: 1.5rem;
+}
+
+.article-wrapper .post-meta {
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--wire);
+}
+
+.article-wrapper .post-meta h1 {
+  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  text-transform: uppercase;
+}
+
+.article-wrapper .post-date-single {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+}
+
+.article-wrapper .post-body {
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.article-wrapper .post-body p { margin-bottom: 1.5rem; }
+.article-wrapper .post-body img { margin: 1.5rem 0; }
+.article-wrapper .post-body h2 {
+  font-size: 1.125rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--panel);
+}
+.article-wrapper .post-body h3 {
+  font-size: 1rem;
+  margin: 2rem 0 0.5rem;
+}
+.article-wrapper .post-body ul,
+.article-wrapper .post-body ol { margin-bottom: 1.5rem; }
+.article-wrapper .post-body pre { margin: 1.5rem 0; }
+.article-wrapper .post-body code { font-size: 0.875rem; }
+.article-wrapper .post-body strong { font-weight: 600; }
+.article-wrapper .post-body em { font-style: italic; }
+
+/* Post-footer */
+.article-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--wire);
+  font-size: 0.6875rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Post navigation */
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--panel);
+  margin-top: 1.5rem;
+}
+
+.post-nav a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dim);
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--wire);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.12s, background 0.12s;
+  text-decoration: none;
+}
+
+.post-nav a:hover {
+  color: var(--wire);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   PAGES — About / CV
+   ========================================================================= */
+
+.page-wrapper {
+  border: 2px solid var(--wire);
+  background: var(--field);
+  position: relative;
+  padding: 1.5rem;
+}
+
+.page-wrapper .post-meta {
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--wire);
+}
+
+.page-wrapper .post-meta h1 {
+  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 0;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  text-transform: uppercase;
+}
+
+.page-wrapper .page-body {
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.page-wrapper .page-body p { margin-bottom: 1.5rem; }
+.page-wrapper .page-body img { margin: 1.5rem 0; }
+.page-wrapper .page-body h2 {
+  font-size: 1.125rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--panel);
+}
+.page-wrapper .page-body h3 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.page-wrapper .page-body ul,
+.page-wrapper .page-body ol { margin-bottom: 1.5rem; }
+.page-wrapper .page-body blockquote {
+  margin: 1.75rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 2px solid var(--wire);
+  color: var(--dim);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   ARCHIVES — full-width card
+   ========================================================================= */
+
+.archives-card {
+  border: 2px solid var(--wire);
+  background: var(--field);
+  position: relative;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.archives-card h1 {
+  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--wire);
+}
+
+.archives-card .post-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.625rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--panel);
+  align-items: start;
+}
+
+.archives-card .post-item:first-child {
+  border-top: 1px solid var(--panel);
+}
+
+.archives-card .post-item:last-child {
+  border-bottom: none;
+}
+
+.archives-card .post-number {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  padding-top: 0.1rem;
+  user-select: none;
+}
+
+.archives-card .post-meta-line { min-width: 0; }
+
+.archives-card .post-date {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.625rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-bottom: 0.125rem;
+}
+
+.archives-card .post-title {
+  display: block;
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.archives-card .post-title:hover {
+  color: var(--accent);
+}
+
+.archives-card .post-summary {
+  font-size: 0.75rem;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 0.1875rem;
+  margin-bottom: 0;
+}
+
+.archives-card .no-posts {
+  padding: 2rem 0;
+  font-size: 0.8125rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ==========================================================================
+   TIMELINE — framed panel
+   ========================================================================= */
+
+.timeline-card {
+  border: 2px solid var(--wire);
+  background: var(--field);
+  position: relative;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-card h1 {
+  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--wire);
+}
+
+.tl-note {
+  color: var(--dim);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.tl-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--wire);
+  background: var(--field);
+  margin-top: 1rem;
+}
+
+.tl-slider {
+  flex: 1 1 14rem;
+  min-width: 10rem;
+  accent-color: var(--accent);
+}
+
+.tl-date {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tl-btn {
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid var(--wire);
+  color: var(--wire);
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0 0.625rem;
+  transition: background 0.12s, color 0.12s;
+}
+
+.tl-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tl-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tl-frame {
+  width: 100%;
+  height: 70vh;
+  min-height: 22rem;
+  border: 2px solid var(--wire);
+  background: var(--field);
+  margin-top: 1rem;
+}
+
+@media (max-width: 30rem) {
+  .tl-frame { height: 55vh; }
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================= */
+
+.site-footer {
+  max-width: 110ch;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--wire);
+  font-size: 0.6875rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.site-footer a {
+  color: var(--wire);
+  border-bottom: 1px solid var(--panel);
+}
+
+.site-footer a:hover {
+  border-bottom-color: var(--wire);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+@media (max-width: 36rem) {
+  .header-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .header-inner { padding: 1.25rem 1rem 0.75rem; }
+  .site-main { padding: 1.5rem 1rem 2.5rem; }
+  .card-container,
+  .article-wrapper,
+  .page-wrapper,
+  .archives-card,
+  .timeline-card {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

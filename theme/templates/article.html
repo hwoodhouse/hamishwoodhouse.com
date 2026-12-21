@@ -4,7 +4,7 @@
 {% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
 
 {% block content %}
-  <article class="post-article">
+  <div class="article-wrapper">
     <header class="post-meta">
       <h1>{{ article.title }}</h1>
       <time class="post-date-single" datetime="{{ article.date.isoformat() }}">
@@ -14,7 +14,9 @@
     <div class="post-body">
       {{ article.content }}
     </div>
-  </article>
+  </div>
+
+  <div class="article-footer">Article filed for reference.</div>
 
   <nav class="post-nav" aria-label="Post navigation">
     <a href="{{ SITEURL }}/posts/">← Back to listings</a>

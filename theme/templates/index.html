@@ -16,25 +16,27 @@
       <!-- Section label -->
       <div class="section-label">Recent Writings</div>
 
-      <!-- Post list -->
-      <ul class="post-grid">
-        {% for article in articles %}
-          <li class="post-item">
-            <span class="post-number">{{ loop.index }}</span>
-            <div class="post-meta-line">
-              <time class="post-date" datetime="{{ article.date.isoformat() }}">
-                {{ article.locale_date }}
-              </time>
-              <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-              {% if article.summary %}
-                <p class="post-summary">{{ article.summary|striptags }}</p>
-              {% endif %}
-            </div>
-          </li>
-        {% else %}
-          <li class="no-posts">No entries to show.</li>
-        {% endfor %}
-      </ul>
+      <!-- Post list — framed card -->
+      <div class="card-container">
+        <ul class="post-grid">
+          {% for article in articles %}
+            <li class="post-item">
+              <span class="post-number">{{ loop.index }}</span>
+              <div class="post-meta-line">
+                <time class="post-date" datetime="{{ article.date.isoformat() }}">
+                  {{ article.locale_date }}
+                </time>
+                <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+                {% if article.summary %}
+                  <p class="post-summary">{{ article.summary|striptags }}</p>
+                {% endif %}
+              </div>
+            </li>
+          {% else %}
+            <li class="no-posts">No entries to show.</li>
+          {% endfor %}
+        </ul>
+      </div>
 
     </div><!-- /home-main -->
 
@@ -42,19 +44,22 @@
     <aside class="home-sidebar">
 
       <div class="section-label">Archive Highlights</div>
-      <ul class="post-grid">
-        {% for article in dates[:10] if article not in articles %}
-          <li class="post-item">
-            <span class="post-number">—</span>
-            <div class="post-meta-line">
-              <time class="post-date" datetime="{{ article.date.isoformat() }}">
-                {{ article.locale_date }}
-              </time>
-              <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
+
+      <div class="card-container">
+        <ul class="post-grid">
+          {% for article in dates[:10] if article not in articles %}
+            <li class="post-item">
+              <span class="post-number">—</span>
+              <div class="post-meta-line">
+                <time class="post-date" datetime="{{ article.date.isoformat() }}">
+                  {{ article.locale_date }}
+                </time>
+                <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
 
     </aside><!-- /home-sidebar -->
 

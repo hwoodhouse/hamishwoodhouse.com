@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}All Entries — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+  <section class="archives-card">
+    <h1>All Entries</h1>
+    <ul class="post-grid">
+      {% for article in dates %}
+        <li class="post-item">
+          <span class="post-number">{{ loop.index }}</span>
+          <div class="post-meta-line">
+            <time class="post-date" datetime="{{ article.date.isoformat() }}">
+              {{ article.locale_date }}
+            </time>
+            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+            {% if article.summary %}
+              <p class="post-summary">{{ article.summary|striptags }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="no-posts">No entries recorded.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

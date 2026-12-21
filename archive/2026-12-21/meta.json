@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-21",
+  "name": "Wireframe",
+  "summary": "Raw construction aesthetic with monospace-first type, wire-light borders on near-white ground, corner-bracket markers framing every card panel, deep red accent for interactive states — structural honesty as the skin, not an underlay.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}

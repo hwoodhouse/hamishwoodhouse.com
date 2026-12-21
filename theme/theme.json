@@ -1,6 +1,6 @@
 {
-  "name": "Golden Section",
-  "summary": "A split-layout homepage (61.8%/38.2%) derived from the golden ratio, warm alpine palette extracted from a Grindelwald sunrise photograph, zero rounded corners, system-font sans-serif throughout. Bold structural asymmetry replacing recent material metaphors.",
-  "model": "claude-sonnet-5-5",
+  "name": "Wireframe",
+  "summary": "Raw construction aesthetic with monospace-first type, wire-light borders on near-white ground, corner-bracket markers framing every card panel, deep red accent for interactive states — structural honesty as the skin, not an underlay.",
+  "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
