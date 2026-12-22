@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
+
+{% block content %}
+  <div class="article-wrapper">
+    <header class="post-meta">
+      <h1>{{ article.title }}</h1>
+      <time class="post-date-single" datetime="{{ article.date.isoformat() }}">
+        {{ article.locale_date }}
+      </time>
+    </header>
+    <div class="post-body">
+      {{ article.content }}
+    </div>
+  </div>
+
+  <div class="article-footer">Article filed for reference.</div>
+
+  <nav class="post-nav" aria-label="Post navigation">
+    <a href="{{ SITEURL }}/posts/">← Back to listings</a>
+    <a href="{{ SITEURL }}/">Home →</a>
+  </nav>
+{% endblock %}

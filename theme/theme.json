@@ -1,6 +1,6 @@
 {
-  "name": "Wireframe",
-  "summary": "Raw construction aesthetic with monospace-first type, wire-light borders on near-white ground, corner-bracket markers framing every card panel, deep red accent for interactive states — structural honesty as the skin, not an underlay.",
-  "model": "qwen/qwen3.7-flash",
+  "name": "Mokuhàn",
+  "summary": "Japanese woodblock print aesthetic with layered paper impressions, carved double-rules, and an indigo-and-sepia ink palette on rice-paper ground. Bold departure into organic craft after recent structural themes.",
+  "model": "claude-sonnet-5-5",
   "tokens": null
 }

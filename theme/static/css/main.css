@@ -1,30 +1,32 @@
 /* ============================================================================
-   WIREFRAME — structural honesty as the skin
-   Everything rendered as construction: lines, frames, corner-brackets,
-   dimension-callouts. Monochrome field, system monospace-first type.
-   Wireframe IS the final aesthetic, not an underlay.
+   MOKUHAN — Japanese woodblock print aesthetic
+   Layered paper impressions, carved-line textures, warm ink palette.
+   Structural honesty rendered through the lens of print craft.
    ============================================================================ */
 
 /* === RESET & BASE === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --field:     #FAFAFA;       /* near-white ground                    */
-  --wire:      #2C2C2C;       /* wire-line                          */
-  --dim:       #999999;       /* dimension / secondary              */
-  --panel:     #EEEEEE;       /* panel fill                         */
-  --heading:   #1A1A1A;       /* headings                           */
-  --body:      #333333;       /* body text                          */
-  --accent:    #CC3333;       /* accent — interactive               */
+  --ground:       #F2F0EA;      /* rice-paper ground                */
+  --ink:          #1A2744;      /* indigo ink                       */
+  --sepia:        #6B5040;      /* warm brown (accent / secondary)  */
+  --body-text:    #2D2D2D;     /* charcoal body                    */
+  --heading:      #111111;      /* nearly-black headings            */
+  --panel-base:   #E5E2DB;      /* shadow / second layer            */
+  --panel-top:    #FDFBF7;      /* bright paper (card face)         */
+  --shadow:       rgba(0,0,0,0.06); /* subtle cast                  */
+  --rule:         #C8C3BA;      /* carved-rule                      */
+  --line:         #9A948B;      /* dimension / tertiary             */
 }
 
-html { font-size: clamp(13px, 1.1vw + 0.5rem, 17px); scroll-behavior: smooth; }
+html { font-size: clamp(14px, 1.2vw + 0.4rem, 17px); scroll-behavior: smooth; }
 
 body {
-  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
-  background: var(--field);
-  color: var(--body);
-  line-height: 1.65;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  background: var(--ground);
+  color: var(--body-text);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -32,48 +34,48 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 strong { font-weight: 600; }
 
 /* === TYPOGRAPHY SYSTEM === */
 h1, h2, h3 {
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--heading);
 }
 
-p { margin-bottom: 1.25rem; }
+p { margin-bottom: 1.15rem; }
 
 blockquote {
-  margin: 1.75rem 0;
+  margin: 1.5rem 0;
   padding: 0.5rem 0 0.5rem 1.25rem;
-  border-left: 2px solid var(--wire);
-  color: var(--dim);
+  border-left: 2px solid var(--ink);
+  color: var(--sepia);
   font-style: italic;
 }
 
 pre {
-  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
   font-size: 0.8125rem;
   line-height: 1.55;
   margin: 1.5rem 0;
   padding: 0.75rem 1rem;
   overflow-x: auto;
-  border: 1px solid var(--wire);
-  background: var(--panel);
+  border: 1px solid var(--rule);
+  background: var(--panel-top);
 }
 
 code {
-  font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
   font-size: 0.85em;
-  background: var(--panel);
+  background: var(--panel-base);
   padding: 0.1em 0.3em;
 }
 
-ul, ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
-li { margin-bottom: 0.35rem; line-height: 1.65; }
+ul, ol { padding-left: 1.5rem; margin-bottom: 1.15rem; }
+li { margin-bottom: 0.3rem; line-height: 1.7; }
 
 /* === SKIP LINK === */
 .skip-link {
@@ -82,48 +84,47 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   top: 0.5rem;
   z-index: 100;
   padding: 0.625rem 1.25rem;
-  background: var(--wire);
-  color: var(--field);
+  background: var(--ink);
+  color: var(--ground);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border: 2px solid var(--wire);
+  border: 2px solid var(--ink);
 }
 .skip-link:focus { left: 0; }
 
 /* ==========================================================================
-   HEADER — framed identity panel
-   Full-width panel spanning the page, with coordinate-style labels.
+   HEADER — identity panel with carved rule
+   Fits above the fold on standard desktop heights.
    ========================================================================= */
 
 .site-header {
-  border-top: 2px solid var(--wire);
-  border-bottom: 1px solid var(--wire);
-  background: var(--field);
+  border-bottom: 3px solid var(--ink);
+  background: var(--ground);
 }
 
 .header-inner {
-  max-width: 110ch;
+  max-width: 72ch;
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 1rem;
+  padding: 1.75rem 2rem 1.25rem;
 }
 
-.header-label {
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 0.5rem;
+/* Name row: portrait beside stacked name */
+.header-name-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .header-portrait-wrap {
-  width: 72px;
-  height: 72px;
-  border: 2px solid var(--wire);
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   overflow: hidden;
-  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 var(--panel-base), 3px 3px 6px var(--shadow);
 }
 
 .header-portrait {
@@ -134,61 +135,68 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 
 .header-name-text {
   display: block;
-  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
-  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: clamp(1.35rem, 2.5vw + 0.5rem, 1.85rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
   color: var(--heading);
-  border-bottom: 2px solid var(--wire);
-  padding-bottom: 0.15rem;
   text-decoration: none;
+  line-height: 1.2;
 }
 .header-name-text:hover { text-decoration: none; }
 
+/* Decorative carved rule under name */
+.header-rule {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border: none;
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--rule);
+}
+
 .nav-row {
   margin-top: 0.75rem;
-  padding-top: 0.5rem;
 }
 
 .header-nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.75rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .header-nav a {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dim);
-  padding: 0.25rem 0;
+  color: var(--sepia);
+  padding: 0.2rem 0;
   border-bottom: 2px solid transparent;
   transition: color 0.12s, border-color 0.12s;
   text-decoration: none;
 }
 
 .header-nav a:hover {
-  color: var(--wire);
-  border-bottom-color: var(--wire);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .header-nav a[aria-current="page"] {
-  color: var(--wire);
-  border-bottom-color: var(--accent);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 /* ==========================================================================
-   MAIN CONTENT — framing panel
+   MAIN CONTENT
    ========================================================================= */
 
 .site-main {
-  max-width: 110ch;
+  max-width: 72ch;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 2rem 3rem;
 }
 
 .home-split {
@@ -197,7 +205,7 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   gap: 2.5rem;
 }
 
-@media (min-width: 56.25rem) {
+@media (min-width: 48rem) {
   .home-split {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
@@ -205,59 +213,151 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 }
 
 .home-sidebar {
-  padding-left: 1rem;
-  border-left: 1px solid var(--wire);
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--rule);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 48rem) {
   .home-split {
     grid-template-columns: 1fr !important;
   }
   .home-sidebar {
     border-left: none;
-    border-top: 1px solid var(--wire);
+    border-top: 1px solid var(--rule);
     padding-left: 0;
     padding-top: 2rem;
   }
   .header-portrait-wrap {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
-  .home-intro {
-    text-align: left;
-    hyphens: none;
-    -webkit-hyphens: none;
-    max-width: 48ch;
+  .header-name-row {
+    gap: 0.75rem;
   }
 }
 
 .home-intro {
-  font-size: 0.875rem;
-  line-height: 1.7;
-  max-width: 48ch;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  max-width: 42ch;
   margin-bottom: 2.5rem;
-  color: var(--body);
-  text-align: justify;
+  color: var(--body-text);
   hyphens: auto;
   -webkit-hyphens: auto;
 }
 
-/* === SECTION LABEL === */
+/* === SECTION LABEL — carved groove style === */
 .section-label {
   font-size: 0.625rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 1.25rem;
+  color: var(--sepia);
+  margin-bottom: 1rem;
   padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--wire);
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
 }
 
 /* ==========================================================================
-   POST LIST — table-style, two columns
+   CARD — layered paper impression (two-tone)
+   Shadow panel sits behind the bright top panel.
    ========================================================================= */
 
+.card-container {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--panel-base);
+  background: var(--panel-base);
+}
+
+.card-container::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 0 3px;
+  background: var(--panel-top);
+  border: 1px solid var(--rule);
+}
+
+/* Corner registration marks */
+.card-container::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+}
+
+.card-container .post-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.card-container .post-item:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.card-container .post-item:last-child {
+  border-bottom: none;
+}
+
+.card-container .post-number {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.75rem;
+  color: var(--line);
+  padding-top: 0.1rem;
+  user-select: none;
+}
+
+.card-container .post-meta-line { min-width: 0; }
+
+.card-container .post-date {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.6875rem;
+  color: var(--sepia);
+  letter-spacing: 0.02em;
+  display: block;
+  margin-bottom: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-container .post-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.card-container .post-title:hover {
+  color: var(--ink);
+}
+
+.card-container .post-summary {
+  font-size: 0.8125rem;
+  color: var(--sepia);
+  line-height: 1.55;
+  margin-top: 0.125rem;
+  margin-bottom: 0;
+}
+
+.card-container .no-posts {
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  color: var(--line);
+  text-align: center;
+}
+
+/* Post-grid standalone version */
 .post-grid {
   list-style: none;
   padding: 0;
@@ -265,30 +365,25 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 
 .post-grid .post-item {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.625rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--panel);
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
   align-items: start;
-  transition: background 0.08s;
 }
 
 .post-grid .post-item:first-child {
-  border-top: 1px solid var(--panel);
+  border-top: 1px solid var(--rule);
 }
 
 .post-grid .post-item:last-child {
   border-bottom: none;
 }
 
-.post-grid .post-item:hover {
-  background: var(--panel);
-}
-
 .post-grid .post-number {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.6875rem;
-  color: var(--dim);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.75rem;
+  color: var(--line);
   padding-top: 0.1rem;
   user-select: none;
 }
@@ -296,229 +391,108 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 .post-grid .post-meta-line { min-width: 0; }
 
 .post-grid .post-date {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.625rem;
-  color: var(--dim);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.6875rem;
+  color: var(--sepia);
   letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
   display: block;
-  margin-bottom: 0.125rem;
+  margin-bottom: 0.1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .post-grid .post-title {
   display: block;
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--heading);
-  line-height: 1.4;
-  transition: color 0.12s;
+  line-height: 1.35;
   text-decoration: none;
 }
 
 .post-grid .post-title:hover {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .post-grid .post-summary {
-  font-size: 0.75rem;
-  color: var(--dim);
-  line-height: 1.5;
-  margin-top: 0.1875rem;
+  font-size: 0.8125rem;
+  color: var(--sepia);
+  line-height: 1.55;
+  margin-top: 0.125rem;
   margin-bottom: 0;
 }
 
 .post-grid .no-posts {
   padding: 2rem 0;
-  font-size: 0.8125rem;
-  color: var(--dim);
+  font-size: 0.875rem;
+  color: var(--line);
   text-align: center;
 }
 
 /* ==========================================================================
-   CARD STYLE — post items inside a framed container
-   ========================================================================= */
-
-.card-container {
-  border: 2px solid var(--wire);
-  background: var(--field);
-  position: relative;
-  padding: 1.25rem 1.5rem;
-}
-
-.card-corner {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  pointer-events: none;
-}
-
-.card-corner::before,
-.card-corner::after {
-  content: "";
-  position: absolute;
-  background: var(--wire);
-}
-
-.card-corner-tl { top: -2px; left: -2px; }
-.card-corner-tl::before { top: 0; left: 0; width: 12px; height: 2px; }
-.card-corner-tl::after  { top: 0; left: 0; width: 2px; height: 12px; }
-
-.card-corner-tr { top: -2px; right: -2px; }
-.card-corner-tr::before { top: 0; right: 0; width: 12px; height: 2px; }
-.card-corner-tr::after  { top: 0; right: 0; width: 2px; height: 12px; }
-
-.card-corner-bl { bottom: -2px; left: -2px; }
-.card-corner-bl::before { bottom: 0; left: 0; width: 12px; height: 2px; }
-.card-corner-bl::after  { bottom: 0; left: 0; width: 2px; height: 12px; }
-
-.card-corner-br { bottom: -2px; right: -2px; }
-.card-corner-br::before { bottom: 0; right: 0; width: 12px; height: 2px; }
-.card-corner-br::after  { bottom: 0; right: 0; width: 2px; height: 12px; }
-
-.card-container .post-item {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.625rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--panel);
-  align-items: start;
-  transition: background 0.08s;
-}
-
-.card-container .post-item:first-child {
-  border-top: 1px solid var(--panel);
-}
-
-.card-container .post-item:last-child {
-  border-bottom: none;
-}
-
-.card-container .post-item:hover {
-  background: var(--panel);
-}
-
-.card-container .post-number {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.6875rem;
-  color: var(--dim);
-  padding-top: 0.1rem;
-  user-select: none;
-  transition: color 0.12s;
-}
-
-.card-container .post-item:hover .post-number {
-  color: var(--accent);
-}
-
-.card-container .post-meta-line { min-width: 0; }
-
-.card-container .post-date {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.625rem;
-  color: var(--dim);
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  display: block;
-  margin-bottom: 0.125rem;
-}
-
-.card-container .post-title {
-  display: block;
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--heading);
-  line-height: 1.4;
-  transition: color 0.12s;
-  text-decoration: none;
-}
-
-.card-container .post-title:hover {
-  color: var(--accent);
-}
-
-.card-container .post-summary {
-  font-size: 0.75rem;
-  color: var(--dim);
-  line-height: 1.5;
-  margin-top: 0.1875rem;
-  margin-bottom: 0;
-}
-
-.card-container .no-posts {
-  padding: 2rem 0;
-  font-size: 0.8125rem;
-  color: var(--dim);
-  text-align: center;
-}
-
-/* ==========================================================================
-   ARTICLE CONTENT — framed panel
+   ARTICLE CONTENT
    ========================================================================= */
 
 .article-wrapper {
-  border: 2px solid var(--wire);
-  background: var(--field);
-  position: relative;
-  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel-top);
+  padding: 1.75rem 2rem;
 }
 
 .article-wrapper .post-meta {
   padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--wire);
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid var(--ink);
 }
 
 .article-wrapper .post-meta h1 {
-  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
   font-weight: 700;
   margin-bottom: 0.375rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  text-transform: uppercase;
 }
 
 .article-wrapper .post-date-single {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.6875rem;
-  color: var(--dim);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.8125rem;
+  color: var(--sepia);
   letter-spacing: 0.02em;
 }
 
 .article-wrapper .post-body {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
 .article-wrapper .post-body p { margin-bottom: 1.5rem; }
 .article-wrapper .post-body img { margin: 1.5rem 0; }
 .article-wrapper .post-body h2 {
-  font-size: 1.125rem;
-  margin: 2.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  margin: 2.75rem 0 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--panel);
+  border-top: 1px solid var(--rule);
 }
 .article-wrapper .post-body h3 {
-  font-size: 1rem;
+  font-size: 1.1rem;
   margin: 2rem 0 0.5rem;
 }
 .article-wrapper .post-body ul,
 .article-wrapper .post-body ol { margin-bottom: 1.5rem; }
 .article-wrapper .post-body pre { margin: 1.5rem 0; }
-.article-wrapper .post-body code { font-size: 0.875rem; }
+.article-wrapper .post-body code { font-size: 0.9em; }
 .article-wrapper .post-body strong { font-weight: 600; }
 .article-wrapper .post-body em { font-style: italic; }
 
 /* Post-footer */
 .article-footer {
   margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--wire);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
   font-size: 0.6875rem;
-  color: var(--dim);
+  color: var(--line);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-variant: small-caps;
 }
 
 /* Post navigation */
@@ -527,26 +501,27 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--panel);
+  border-top: 1px solid var(--rule);
   margin-top: 1.5rem;
 }
 
 .post-nav a {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--dim);
+  color: var(--sepia);
   padding: 0.375rem 1rem;
-  border: 1px solid var(--wire);
+  border: 1px solid var(--rule);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: color 0.12s, background 0.12s;
+  font-variant: small-caps;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
   text-decoration: none;
 }
 
 .post-nav a:hover {
-  color: var(--wire);
-  background: var(--panel);
-  text-decoration: none;
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--ground);
 }
 
 /* ==========================================================================
@@ -554,88 +529,84 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
    ========================================================================= */
 
 .page-wrapper {
-  border: 2px solid var(--wire);
-  background: var(--field);
-  position: relative;
-  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel-top);
+  padding: 1.75rem 2rem;
 }
 
 .page-wrapper .post-meta {
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--wire);
+  border-bottom: 2px solid var(--ink);
 }
 
 .page-wrapper .post-meta h1 {
-  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
   font-weight: 700;
   margin-bottom: 0;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  text-transform: uppercase;
 }
 
 .page-wrapper .page-body {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
 .page-wrapper .page-body p { margin-bottom: 1.5rem; }
 .page-wrapper .page-body img { margin: 1.5rem 0; }
 .page-wrapper .page-body h2 {
-  font-size: 1.125rem;
-  margin: 2.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  margin: 2.75rem 0 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--panel);
+  border-top: 1px solid var(--rule);
 }
 .page-wrapper .page-body h3 {
-  font-size: 1rem;
-  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
 }
 .page-wrapper .page-body ul,
 .page-wrapper .page-body ol { margin-bottom: 1.5rem; }
 .page-wrapper .page-body blockquote {
   margin: 1.75rem 0;
   padding: 0.5rem 0 0.5rem 1.25rem;
-  border-left: 2px solid var(--wire);
-  color: var(--dim);
+  border-left: 2px solid var(--ink);
+  color: var(--sepia);
   font-style: italic;
 }
 
 /* ==========================================================================
-   ARCHIVES — full-width card
+   ARCHIVES
    ========================================================================= */
 
 .archives-card {
-  border: 2px solid var(--wire);
-  background: var(--field);
-  position: relative;
-  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel-top);
+  padding: 1.75rem 2rem;
   margin-bottom: 2rem;
 }
 
 .archives-card h1 {
-  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
   font-weight: 700;
-  margin-bottom: 1.25rem;
-  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  text-transform: uppercase;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--wire);
+  border-bottom: 2px solid var(--ink);
 }
 
 .archives-card .post-item {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.625rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--panel);
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
   align-items: start;
 }
 
 .archives-card .post-item:first-child {
-  border-top: 1px solid var(--panel);
+  border-top: 1px solid var(--rule);
 }
 
 .archives-card .post-item:last-child {
@@ -643,9 +614,9 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 }
 
 .archives-card .post-number {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.6875rem;
-  color: var(--dim);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.75rem;
+  color: var(--line);
   padding-top: 0.1rem;
   user-select: none;
 }
@@ -653,71 +624,68 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
 .archives-card .post-meta-line { min-width: 0; }
 
 .archives-card .post-date {
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.625rem;
-  color: var(--dim);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.6875rem;
+  color: var(--sepia);
   letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
   display: block;
-  margin-bottom: 0.125rem;
+  margin-bottom: 0.1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .archives-card .post-title {
   display: block;
-  font-family: "SF Mono", "Fira Code", Menlo, monospace;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--heading);
-  line-height: 1.4;
+  line-height: 1.35;
   text-decoration: none;
 }
 
 .archives-card .post-title:hover {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .archives-card .post-summary {
-  font-size: 0.75rem;
-  color: var(--dim);
-  line-height: 1.5;
-  margin-top: 0.1875rem;
+  font-size: 0.8125rem;
+  color: var(--sepia);
+  line-height: 1.55;
+  margin-top: 0.125rem;
   margin-bottom: 0;
 }
 
 .archives-card .no-posts {
   padding: 2rem 0;
-  font-size: 0.8125rem;
-  color: var(--dim);
+  font-size: 0.875rem;
+  color: var(--line);
   text-align: center;
 }
 
 /* ==========================================================================
-   TIMELINE — framed panel
+   TIMELINE
    ========================================================================= */
 
 .timeline-card {
-  border: 2px solid var(--wire);
-  background: var(--field);
-  position: relative;
-  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel-top);
+  padding: 1.75rem 2rem;
   margin-bottom: 2rem;
 }
 
 .timeline-card h1 {
-  font-size: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
   font-weight: 700;
   margin-top: 0;
   margin-bottom: 0.5rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  text-transform: uppercase;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--wire);
+  border-bottom: 2px solid var(--ink);
 }
 
 .tl-note {
-  color: var(--dim);
-  font-size: 0.75rem;
+  color: var(--sepia);
+  font-size: 0.875rem;
   line-height: 1.55;
   margin-bottom: 1rem;
   font-style: italic;
@@ -728,25 +696,26 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   align-items: center;
   gap: 0.625rem;
   flex-wrap: wrap;
-  padding: 0.625rem 0.875rem;
-  border: 2px solid var(--wire);
-  background: var(--field);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--ground);
   margin-top: 1rem;
 }
 
 .tl-slider {
   flex: 1 1 14rem;
   min-width: 10rem;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
 }
 
 .tl-date {
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--dim);
-  font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  color: var(--sepia);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  font-variant: small-caps;
 }
 
 .tl-btn {
@@ -754,18 +723,19 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   min-height: 2rem;
   cursor: pointer;
   background: transparent;
-  border: 2px solid var(--wire);
-  color: var(--wire);
-  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
-  font-size: 0.75rem;
+  border: 1px solid var(--rule);
+  color: var(--sepia);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 0.875rem;
   font-weight: 700;
-  padding: 0 0.625rem;
-  transition: background 0.12s, color 0.12s;
+  padding: 0 0.5rem;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 
 .tl-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--ground);
 }
 
 .tl-btn:disabled {
@@ -777,8 +747,8 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
   width: 100%;
   height: 70vh;
   min-height: 22rem;
-  border: 2px solid var(--wire);
-  background: var(--field);
+  border: 1px solid var(--rule);
+  background: var(--ground);
   margin-top: 1rem;
 }
 
@@ -791,28 +761,27 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
    ========================================================================= */
 
 .site-footer {
-  max-width: 110ch;
+  max-width: 72ch;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 2rem 3rem;
   text-align: center;
-  border-top: 1px solid var(--wire);
-  font-size: 0.6875rem;
-  color: var(--dim);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--line);
+  letter-spacing: 0.03em;
+  font-variant: small-caps;
 }
 
 .site-footer a {
-  color: var(--wire);
-  border-bottom: 1px solid var(--panel);
+  color: var(--sepia);
 }
 
 .site-footer a:hover {
-  border-bottom-color: var(--wire);
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — 360px mobile
    ========================================================================= */
 
 @media (max-width: 36rem) {
@@ -820,14 +789,17 @@ li { margin-bottom: 0.35rem; line-height: 1.65; }
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
   }
-  .header-inner { padding: 1.25rem 1rem 0.75rem; }
+  .header-inner { padding: 1.25rem 1rem 1rem; }
   .site-main { padding: 1.5rem 1rem 2.5rem; }
   .card-container,
   .article-wrapper,
   .page-wrapper,
   .archives-card,
   .timeline-card {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  .card-container::before {
+    inset: 2px 0 0 2px;
   }
 }
 
