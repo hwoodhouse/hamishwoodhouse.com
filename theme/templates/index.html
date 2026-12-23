@@ -3,20 +3,20 @@
 {% block content %}
   <div class="home-split">
 
-    <!-- LEFT COLUMN: Intro + recent posts -->
+    <!-- LEFT: Intro + posts -->
     <div class="home-main">
 
       <!-- Intro pulled from the about page -->
-      <p class="home-intro">
+      <div class="home-intro">
         {% for p in pages if p.slug == 'about' %}
           {{ p.content }}
         {% endfor %}
-      </p>
+      </div>
 
       <!-- Section label -->
       <div class="section-label">Recent Writings</div>
 
-      <!-- Post list — framed card with layered paper impression -->
+      <!-- Post list — bare rows on dark ground, no card frame -->
       <div class="card-container">
         <ul class="post-grid">
           {% for article in articles %}
@@ -40,7 +40,7 @@
 
     </div><!-- /home-main -->
 
-    <!-- RIGHT COLUMN: Sidebar -->
+    <!-- RIGHT: Archive highlights sidebar -->
     <aside class="home-sidebar">
 
       <div class="section-label">Archive Highlights</div>

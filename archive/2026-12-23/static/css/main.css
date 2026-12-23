@@ -1,0 +1,664 @@
+/* ============================================================================
+   NEON NOIR — Cinematic late-night streetscape
+   Rain-slicked Tokyo alley at 2am seen through condensation-fogged glass.
+   Palette extracted from that single photograph; described in CHANGELOG.
+   ========================================================================= */
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0A0A10;       /* electrical black               */
+  --text:       #ECECEC;       /* near-white body                */
+  --heading:    #FFFFFF;       /* bright white headings          */
+  --amber:      #FF9B3C;       /* warm amber (neon food sign)    */
+  --cyan:       #5ED8E8;       /* cold cyan (neon pharmacy)      */
+  --card-bg:    #181820;       /* dim lit card surface           */
+  --dim:        #787880;       /* shadow-grey secondary          */
+  --rule:       #2A2A34;       /* dark divider                   */
+}
+
+html {
+  font-size: clamp(14px, 1.2vw + 0.4rem, 17px);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--amber);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+a:hover { text-decoration-color: var(--cyan); }
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+strong { font-weight: 600; }
+
+h1, h2, h3 {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", "Nimbus Sans Condensed", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--heading);
+}
+
+p { margin-bottom: 1.15rem; }
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 3px solid var(--amber);
+  color: var(--dim);
+  font-style: italic;
+}
+
+pre {
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--card-bg);
+}
+
+code {
+  font-family: "SF Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--card-bg);
+  padding: 0.1em 0.3em;
+}
+
+ul, ol { padding-left: 1.5rem; margin-bottom: 1.15rem; }
+li { margin-bottom: 0.3rem; line-height: 1.7; }
+
+/* === SCANLINE OVERLAY — rain-streaked glass === */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* === SKIP LINK === */
+.skip-link {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.625rem 1.25rem;
+  background: var(--amber);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid var(--amber);
+}
+.skip-link:focus { left: 0; }
+
+/* === HEADER — top-line brand === */
+.site-header {
+  border-top: 3px solid var(--amber);
+  background: var(--bg);
+  padding-top: 2.5rem;
+}
+
+.header-inner {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.header-name-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Portrait with amber glow-shadow */
+.header-portrait-wrap {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--amber);
+  border-radius: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(255, 155, 60, 0.25), 0 0 16px 2px rgba(255, 155, 60, 0.15);
+}
+
+.header-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name — condensed sans-serif display */
+.header-name-text {
+  display: block;
+  font-family: "Arial Narrow", "Franklin Gothic Medium", "Nimbus Sans Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(1.5rem, 2.8vw + 0.5rem, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--heading);
+  text-decoration: none;
+  line-height: 1;
+}
+.header-name-text:hover { text-decoration: none; }
+
+/* Decorative divider under name */
+.header-rule {
+  margin-top: 0.75rem;
+  margin-left: calc(56px + 1rem + 0);
+  height: 1px;
+  background: var(--rule);
+  border: none;
+}
+
+/* Nav — thin amber line underlinks */
+.nav-row {
+  margin-top: 1rem;
+  margin-left: calc(56px + 1rem + 0);
+}
+
+.header-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header-nav a {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s, border-color 0.12s;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.header-nav a[aria-current="page"] {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+/* === MAIN CONTENT === */
+.site-main {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+}
+
+/* === HOME — asymmetric intro + index === */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36ch;
+  gap: 3rem;
+}
+
+.home-intro {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  max-width: 48ch;
+  margin-bottom: 2.5rem;
+  color: var(--text);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.home-intro p {
+  margin-bottom: 1.15rem;
+}
+
+.home-sidebar {
+  padding-top: 0.5rem;
+}
+
+/* === SECTION LABEL — neon tag === */
+.section-label {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* === POST ROW — no card, bare metal === */
+.post-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.post-item:first-child { border-top: 1px solid var(--rule); }
+.post-item:last-child { border-bottom: none; }
+
+.post-number {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.75rem;
+  color: var(--dim);
+  padding-top: 0.1rem;
+  user-select: none;
+}
+
+.post-meta-line { min-width: 0; }
+
+.post-date {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  display: block;
+  margin-bottom: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-title {
+  display: block;
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.post-title:hover { color: var(--amber); }
+
+.post-summary {
+  font-size: 0.8125rem;
+  color: var(--dim);
+  line-height: 1.55;
+  margin-top: 0.125rem;
+  margin-bottom: 0;
+}
+
+.no-posts {
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* No card-frame needed — posts sit directly on dark ground */
+.card-container {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* === ARTICLE — glowing-panel variant === */
+.article-wrapper {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--amber);
+  background: var(--card-bg);
+  padding: 1.75rem 2rem;
+}
+
+.article-wrapper .post-meta {
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.article-wrapper .post-meta h1 {
+  font-size: clamp(1.35rem, 2.2vw + 0.5rem, 1.85rem);
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.article-wrapper .post-date-single {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 0.8125rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+}
+
+.article-wrapper .post-body {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.article-wrapper .post-body p { margin-bottom: 1.5rem; }
+.article-wrapper .post-body img { margin: 1.5rem 0; }
+.article-wrapper .post-body h2 {
+  font-size: 1.25rem;
+  margin: 2.75rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.article-wrapper .post-body h3 {
+  font-size: 1.1rem;
+  margin: 2rem 0 0.5rem;
+}
+.article-wrapper .post-body ul,
+.article-wrapper .post-body ol { margin-bottom: 1.5rem; }
+.article-wrapper .post-body pre { margin: 1.5rem 0; }
+.article-wrapper .post-body code { font-size: 0.9em; }
+.article-wrapper .post-body strong { font-weight: 600; }
+.article-wrapper .post-body em { font-style: italic; }
+
+/* Post-footer */
+.article-footer {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.6875rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+}
+
+/* Post navigation */
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 1.5rem;
+}
+
+.post-nav a {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dim);
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--rule);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.post-nav a:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(255, 155, 60, 0.05);
+}
+
+/* === PAGES — About / CV === */
+.page-wrapper {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--amber);
+  background: var(--card-bg);
+  padding: 1.75rem 2rem;
+}
+
+.page-wrapper .post-meta {
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.page-wrapper .post-meta h1 {
+  font-size: clamp(1.35rem, 2.2vw + 0.5rem, 1.85rem);
+  font-weight: 700;
+  margin-bottom: 0;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.page-wrapper .page-body {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.page-wrapper .page-body p { margin-bottom: 1.5rem; }
+.page-wrapper .page-body img { margin: 1.5rem 0; }
+.page-wrapper .page-body h2 {
+  font-size: 1.25rem;
+  margin: 2.75rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.page-wrapper .page-body h3 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.page-wrapper .page-body ul,
+.page-wrapper .page-body ol { margin-bottom: 1.5rem; }
+.page-wrapper .page-body blockquote {
+  margin: 1.75rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 3px solid var(--amber);
+  color: var(--dim);
+  font-style: italic;
+}
+
+/* === ARCHIVES === */
+.archives-card {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--amber);
+  background: var(--card-bg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.archives-card h1 {
+  font-size: clamp(1.35rem, 2.2vw + 0.5rem, 1.85rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+/* Reuse .post-item — same bare-metal rows as index */
+
+.archives-card .no-posts {
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* === TIMELINE === */
+.timeline-card {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--amber);
+  background: var(--card-bg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-card h1 {
+  font-size: clamp(1.35rem, 2.2vw + 0.5rem, 1.85rem);
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.tl-note {
+  color: var(--dim);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.tl-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  margin-top: 1rem;
+}
+
+.tl-slider {
+  flex: 1 1 14rem;
+  min-width: 10rem;
+  accent-color: var(--amber);
+}
+
+.tl-date {
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tl-btn {
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--dim);
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0 0.5rem;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.tl-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(255, 155, 60, 0.05);
+}
+
+.tl-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tl-frame {
+  width: 100%;
+  height: 70vh;
+  min-height: 22rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  margin-top: 1rem;
+}
+
+@media (max-width: 30rem) {
+  .tl-frame { height: 55vh; }
+}
+
+/* === FOOTER === */
+.site-footer {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--dim);
+  letter-spacing: 0.03em;
+  font-family: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+}
+
+.site-footer a {
+  color: var(--amber);
+}
+
+.site-footer a:hover {
+  color: var(--cyan);
+}
+
+/* === RESPONSIVE — 360px mobile === */
+@media (max-width: 36rem) {
+  .header-nav {
+    flex-direction: column;
+    gap: 0.75rem 0;
+  }
+  .header-inner { padding: 0 1rem; }
+  .site-main { padding: 1.5rem 1rem 2.5rem; }
+
+  .header-portrait-wrap {
+    width: 44px;
+    height: 44px;
+  }
+  .header-name-text {
+    font-size: clamp(1.2rem, 5vw + 0.5rem, 1.6rem);
+  }
+  .header-rule,
+  .nav-row {
+    margin-left: calc(44px + 0.75rem + 0);
+  }
+
+  .home-split {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+  .home-sidebar {
+    padding-top: 0;
+  }
+
+  .article-wrapper,
+  .page-wrapper,
+  .archives-card,
+  .timeline-card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  body::before {
+    background: none !important;
+  }
+}

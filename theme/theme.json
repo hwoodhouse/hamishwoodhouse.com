@@ -1,6 +1,6 @@
 {
-  "name": "Mokuhàn",
-  "summary": "Japanese woodblock print aesthetic with layered paper impressions, carved double-rules, and an indigo-and-sepia ink palette on rice-paper ground. Bold departure into organic craft after recent structural themes.",
-  "model": "claude-sonnet-5-5",
+  "name": "Neon Noir",
+  "summary": "Cinematic late-night streetscape on an electrical black ground — amber neon food-sign glow against rain-slicked pavement, cyan pharmacy-cross accents, scanline texture evoking condensation-fogged glass, condensed sans-serif headlines, asymmetric home split-layout.",
+  "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
