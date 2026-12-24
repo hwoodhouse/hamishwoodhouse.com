@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-24",
+  "name": "Vespers",
+  "summary": "A cathedral interior rendered in code: dark stone-grey walls, warm gold candlelight accents, triptych header with portrait flanking the name, three-column home layout separated by a thin vertical rule, heavy double-rules dividing sections, vast negative space where emptiness itself is the design.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}

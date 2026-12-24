@@ -1,6 +1,6 @@
 {
-  "name": "Neon Noir",
-  "summary": "Cinematic late-night streetscape on an electrical black ground — amber neon food-sign glow against rain-slicked pavement, cyan pharmacy-cross accents, scanline texture evoking condensation-fogged glass, condensed sans-serif headlines, asymmetric home split-layout.",
+  "name": "Vespers",
+  "summary": "A cathedral interior rendered in code: dark stone-grey walls, warm gold candlelight accents, triptych header with portrait flanking the name, three-column home layout separated by a thin vertical rule, heavy double-rules dividing sections, vast negative space where emptiness itself is the design.",
   "model": "qwen/qwen3.7-flash",
   "tokens": null
 }
