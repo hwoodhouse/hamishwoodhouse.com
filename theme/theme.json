@@ -1,6 +1,1 @@
-{
-  "name": "Vespers",
-  "summary": "A cathedral interior rendered in code: dark stone-grey walls, warm gold candlelight accents, triptych header with portrait flanking the name, three-column home layout separated by a thin vertical rule, heavy double-rules dividing sections, vast negative space where emptiness itself is the design.",
-  "model": "qwen/qwen3.7-flash",
-  "tokens": null
-}
+{"name": "Ruled", "summary": "Warm paper ground divided by thin horizontal rulings divides every page into ruled bands — near-black ink type on cream stock, single-column layout constrained to one screen. Structural departure from dark and ornamental themes.", "model": "claude-sonnet-5-5", "tokens": null}
