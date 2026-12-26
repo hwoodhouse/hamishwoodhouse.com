@@ -1,57 +1,49 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="home-layout">
 
-  <!-- Intro pulled from the about page -->
-  <div class="home-intro">
-    {% for p in pages if p.slug == 'about' %}
-      {{ p.content }}
+<!-- Intro pulled from the about page -->
+<div class="home-intro">
+  {% for p in pages if p.slug == 'about' %}
+    {{ p.content }}
+  {% endfor %}
+</div>
+
+<hr class="intro-rule">
+
+<!-- Post listing -->
+<section class="home-section">
+  <div class="section-label">Entries</div>
+  <ul class="post-list">
+    {% for article in articles %}
+      <li class="post-item">
+        <time class="post-date" datetime="{{ article.date.isoformat() }}">
+          {{ article.locale_date }}
+        </time>
+        <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+        {% if article.summary %}
+          <p class="post-summary">{{ article.summary|striptags }}</p>
+        {% endif %}
+      </li>
+    {% else %}
+      <li class="no-posts">No entries to show.</li>
     {% endfor %}
-  </div>
+  </ul>
+</section>
 
-  <hr class="intro-rule">
+<!-- Archive highlights -->
+<section class="home-section">
+  <div class="section-label">Archive Highlights</div>
+  <ul class="post-list">
+    {% for article in dates[:10] if article not in articles %}
+      <li class="post-item">
+        <time class="post-date" datetime="{{ article.date.isoformat() }}">
+          {{ article.locale_date }}
+        </time>
+        <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
 
-  <!-- Post listing -->
-  <section class="home-section">
-    <div class="section-label">Entries</div>
-    <ul class="post-list">
-      {% for article in articles %}
-        <li class="post-item">
-          <span class="post-number">{{ loop.index }}</span>
-          <div class="post-meta-line">
-            <time class="post-date" datetime="{{ article.date.isoformat() }}">
-              {{ article.locale_date }}
-            </time>
-            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-            {% if article.summary %}
-              <p class="post-summary">{{ article.summary|striptags }}</p>
-            {% endif %}
-          </div>
-        </li>
-      {% else %}
-        <li class="no-posts">No entries to show.</li>
-      {% endfor %}
-    </ul>
-  </section>
-
-  <!-- Archive highlights -->
-  <section class="home-section">
-    <div class="section-label">Archive Highlights</div>
-    <ul class="post-list">
-      {% for article in dates[:10] if article not in articles %}
-        <li class="post-item">
-          <span class="post-number">—</span>
-          <div class="post-meta-line">
-            <time class="post-date" datetime="{{ article.date.isoformat() }}">
-              {{ article.locale_date }}
-            </time>
-            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-          </div>
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
-
-</div><!-- /home-layout -->
 {% endblock %}
