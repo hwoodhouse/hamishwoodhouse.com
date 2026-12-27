@@ -9,7 +9,7 @@
   {% endfor %}
 </div>
 
-<hr class="intro-rule">
+<hr class="section-rule">
 
 <!-- Post listing -->
 <section class="home-section">
@@ -20,10 +20,12 @@
         <time class="post-date" datetime="{{ article.date.isoformat() }}">
           {{ article.locale_date }}
         </time>
-        <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-        {% if article.summary %}
-          <p class="post-summary">{{ article.summary|striptags }}</p>
-        {% endif %}
+        <div class="post-content">
+          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+          {% if article.summary %}
+            <p class="post-summary">{{ article.summary|striptags }}</p>
+          {% endif %}
+        </div>
       </li>
     {% else %}
       <li class="no-posts">No entries to show.</li>
@@ -31,9 +33,11 @@
   </ul>
 </section>
 
+<hr class="section-rule">
+
 <!-- Archive highlights -->
 <section class="home-section">
-  <div class="section-label">Archive Highlights</div>
+  <div class="section-label">Archive</div>
   <ul class="post-list">
     {% for article in dates[:10] if article not in articles %}
       <li class="post-item">

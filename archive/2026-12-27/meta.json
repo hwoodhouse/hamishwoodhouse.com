@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-27",
+  "name": "Ledger",
+  "summary": "Stark archival aesthetic: monospace type throughout, heavy horizontal rules as structural grid, tabular post listings with fixed-width dates. Pure black, white and one grey.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}
