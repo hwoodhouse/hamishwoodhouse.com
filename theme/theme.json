@@ -1,1 +1,1 @@
-{"name": "Ledger", "summary": "Stark archival aesthetic: monospace type throughout, heavy horizontal rules as structural grid, tabular post listings with fixed-width dates. Pure black, white and one grey.", "model": "qwen/qwen3.7-flash", "tokens": null}
+{"name": "Almanack", "summary": "A warm cream reference-book layout with dense two-column post grid, Palatino serif type, amber accent ink, and entry-style article formatting — a year-end gazetteer aesthetic departing from recent dark and industrial themes.", "model": "qwen/qwen3.7-flash", "tokens": null}
