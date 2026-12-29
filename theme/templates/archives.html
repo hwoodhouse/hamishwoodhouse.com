@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}All Entries — {{ SITENAME }}{% endblock %}
+{% block title %}Entries — {{ SITENAME }}{% endblock %}
 
 {% block content %}
 <section class="archives-card">
   <hr>
-  <h1>All Entries</h1>
-  <p class="archive-heading">Complete registry</p>
+  <h1>Entries</h1>
+  <p class="archive-heading">Every post, numbered</p>
   <ul class="post-list">
     {% for article in dates %}
       <li class="post-item">
