@@ -11,7 +11,7 @@
 
 <hr class="section-rule">
 
-<!-- Post listing -->
+<!-- Post listing — staggered crystalline grid -->
 <section class="home-section">
   <div class="section-label">Entries</div>
   <ul class="post-list">
@@ -44,7 +44,9 @@
         <time class="post-date" datetime="{{ article.date.isoformat() }}">
           {{ article.locale_date }}
         </time>
-        <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+        <div class="post-content">
+          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+        </div>
       </li>
     {% endfor %}
   </ul>
