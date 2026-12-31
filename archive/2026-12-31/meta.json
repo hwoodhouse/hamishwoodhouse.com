@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-31",
+  "name": "Archives",
+  "summary": "Near-white ground with strict black-and-grey ruled-line structure and generous negative space. Angular portrait clipping, two-panel home layout with ruled card grid for posts — archival precision replacing crystalline metaphor.",
+  "model": "qwen/qwen3.7-flash",
+  "tokens": null,
+  "brief": "Open night"
+}
