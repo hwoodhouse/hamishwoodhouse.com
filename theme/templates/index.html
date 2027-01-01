@@ -1,72 +1,37 @@
-{% extends "base.html" %}
+{%- extends "base.html" -%}
+
+{% block title %}{{ SITENAME }}{% endblock %}
 
 {% block content %}
-
 <div class="home-grid">
-
-<!-- Intro pulled from the about page -->
-<div class="intro-cell">
-  <div class="home-intro">
-    {% for p in pages if p.slug == 'about' %}
-      {{ p.content }}
-    {% endfor %}
+  <div class="intro-cell">
+    <section class="home-section">
+      <div class="section-label">Introduction</div>
+      <div class="home-intro">
+        {% for p in pages if p.slug == 'about' %}
+          {{ p.content }}
+        {% endfor %}
+      </div>
+    </section>
   </div>
-</div>
 
-<!-- Post listing — ruled card grid -->
-<div class="post-cell">
-  <hr class="section-rule">
-
-  <section class="home-section">
-    <div class="section-label">Entries</div>
-    <ul class="post-list">
-      {% for article in articles %}
-        <li class="post-item" data-date="{{ article.locale_date }}">
-          <time class="post-date"></time>
+  <div class="post-cell">
+    <section class="home-section">
+      <div class="section-label">Post Index</div>
+      <ul class="post-list">
+        {% for article in dates %}
+        <li class="post-item route-post">
+          <span class="post-date">{{ article.locale_date }}</span>
           <div class="post-content">
-            <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-            {% if article.summary %}
-              <p class="post-summary">{{ article.summary|striptags }}</p>
-            {% endif %}
+            <a href="{{ SITEURL }}/{{ article.url }}" class="post-title">{{ article.title }}</a>
+            {% if article.summary %}<p class="post-summary">{{ article.summary | striptags | truncate(120) }}</p>{% endif %}
           </div>
         </li>
-      {% else %}
-        <li class="no-posts">No entries to show.</li>
-      {% endfor %}
-    </ul>
-  </section>
+        {% else %}
+        <li class="no-posts">No posts yet.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
 </div>
-
-<hr class="section-rule">
-
-<!-- Archive highlights -->
-<section class="home-section">
-  <div class="section-label">Archive</div>
-  <ul class="post-list">
-    {% for article in dates[:10] if article not in articles %}
-      <li class="post-item" data-date="{{ article.locale_date }}">
-        <time class="post-date"></time>
-        <div class="post-content">
-          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-        </div>
-      </li>
-    {% endfor %}
-  </ul>
-</section>
-
-</div>
-
-<script>
-(function() {
-  document.querySelectorAll('.post-item[data-date]').forEach(function(item) {
-    var dateStr = item.getAttribute('data-date');
-    // Extract day number from common formats: "2026-12-31", "Dec 31, 2026", etc.
-    var match = dateStr.match(/(\d{1,2})\s*\w*$/);
-    var day = match ? match[1] : dateStr;
-    var timeEl = item.querySelector('.post-date');
-    if (timeEl) timeEl.textContent = day;
-  });
-})();
-</script>
-
 {% endblock %}

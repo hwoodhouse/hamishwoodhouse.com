@@ -1,28 +1,24 @@
-{% extends "base.html" %}
+{%- extends "base.html" -%}
 
-{% block title %}Entries — {{ SITENAME }}{% endblock %}
+{% block title %}All Posts — {{ SITENAME }}{% endblock %}
 
 {% block content %}
 <section class="archives-card">
   <hr>
-  <h1>Entries</h1>
-  <p class="archive-heading">Every post, numbered</p>
+  <h1>All Posts</h1>
+  <p class="archive-heading">Complete index</p>
+
   <ul class="post-list">
     {% for article in dates %}
-      <li class="post-item">
-        <span class="post-number">{{ loop.index }}</span>
-        <div class="post-meta-line">
-          <time class="post-date" datetime="{{ article.date.isoformat() }}">
-            {{ article.locale_date }}
-          </time>
-          <a class="post-title" href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-          {% if article.summary %}
-            <p class="post-summary">{{ article.summary|striptags }}</p>
-          {% endif %}
-        </div>
-      </li>
+    <li class="post-item route-post">
+      <span class="post-date">{{ article.locale_date }}</span>
+      <div class="post-content">
+        <a href="{{ SITEURL }}/{{ article.url }}" class="post-title">{{ article.title }}</a>
+        {% if article.summary %}<p class="post-summary">{{ article.summary | striptags | truncate(120) }}</p>{% endif %}
+      </div>
+    </li>
     {% else %}
-      <li class="no-posts">No entries recorded.</li>
+    <li class="no-posts">No posts found.</li>
     {% endfor %}
   </ul>
 </section>

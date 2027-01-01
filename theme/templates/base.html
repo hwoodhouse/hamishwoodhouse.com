@@ -16,18 +16,18 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-triptych">
-        <div class="header-portrait-wrap">
-          <img class="header-portrait" src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
+      <div class="header-row">
+        <div class="portrait-node">
+          <img src="{{ SITEURL }}/images/portrait.jpg" alt="" width="400" height="400">
         </div>
         <a class="header-name-text" href="{{ SITEURL }}/">{{ SITENAME }}</a>
       </div>
       <nav class="nav-row">
         <ul class="header-nav" aria-label="Main">
-          <li><a href="{{ SITEURL }}/" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home</a></li>
-          <li><a href="{{ SITEURL }}/cv/" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV</a></li>
-          <li><a href="{{ SITEURL }}/posts/" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts</a></li>
-          <li><a href="{{ SITEURL }}/timeline/" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline</a></li>
+          <li><a href="{{ SITEURL }}/" class="route-home" {% if page_name == 'index' %}aria-current="page"{% endif %}>Home<span class="nav-icon">&#9670;</span></a></li>
+          <li><a href="{{ SITEURL }}/cv/" class="route-cv" {% if page_name == 'cv' %}aria-current="page"{% endif %}>CV<span class="nav-icon">&#9997;</span></a></li>
+          <li><a href="{{ SITEURL }}/posts/" class="route-post" {% if page_name == 'archives' or page_name == 'archive-index' %}aria-current="page"{% endif %}>Posts<span class="nav-icon">&#10021;</span></a></li>
+          <li><a href="{{ SITEURL }}/timeline/" class="route-tl" {% if page_name == 'timeline' %}aria-current="page"{% endif %}>Timeline<span class="nav-icon">&#9201;</span></a></li>
         </ul>
       </nav>
     </div>

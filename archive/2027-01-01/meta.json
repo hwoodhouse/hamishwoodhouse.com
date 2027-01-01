@@ -1,0 +1,8 @@
+{
+  "date": "2027-01-01",
+  "name": "Plan View",
+  "summary": "A blueprint-board aesthetic with a uniform orthogonal grid covering every surface. Navigation links are color-coded route lines between geometric node markers, giving the entire page the look of an architectural survey drawing.",
+  "model": "claude-sonnet-5-5",
+  "tokens": null,
+  "brief": "Open night"
+}
