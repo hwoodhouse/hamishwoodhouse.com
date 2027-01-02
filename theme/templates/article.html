@@ -8,9 +8,9 @@
   <header class="article-meta">
     <h1>{{ article.title }}</h1>
     <div class="meta-row">
-      <span><span class="label">Date</span><span class="meta-value">{{ article.locale_date }}</span></span>
+      <span>Date: {{ article.locale_date }}</span>
       {% if article.tags %}
-      <span><span class="label">Tags</span><span class="meta-value">{{ article.tags | join(', ') }}</span></span>
+      <span>Tags: {{ article.tags | join(', ') }}</span>
       {% endif %}
     </div>
   </header>
@@ -18,19 +18,15 @@
     {{ article.content }}
   </div>
   <footer class="article-footer">
-    {% if article.next_article %}
     <nav class="post-nav">
+      {% if article.next_article %}
       <a href="{{ SITEURL }}/{{ article.next_article.url }}">&larr; Previous: {{ article.next_article.title }}</a>
-    </nav>
-    {% endif %}
-    {% if article.prev_article %}
-    <nav class="post-nav">
+      {% endif %}
+      {% if article.prev_article %}
       <a href="{{ SITEURL }}/{{ article.prev_article.url }}">Next: {{ article.prev_article.title }} &rarr;</a>
-    </nav>
-    {% endif %}
-    <nav class="post-nav">
-      <a href="{{ SITEURL }}/posts/">All Posts →</a>
-      <a href="{{ SITEURL }}/">Home →</a>
+      {% endif %}
+      <a href="{{ SITEURL }}/posts/">All Posts</a>
+      <a href="{{ SITEURL }}/">Home</a>
     </nav>
   </footer>
 </article>

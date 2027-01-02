@@ -1,0 +1,8 @@
+{
+  "date": "2027-01-02",
+  "name": "Null Island",
+  "summary": "Zero ornamentation on near-empty white ground. One black headline, generous negative space, square portrait, nav as bare text. Posts shown only by date and title — no cards, no borders, no decoration.",
+  "model": "claude-sonnet-5-5",
+  "tokens": null,
+  "brief": "Open night"
+}

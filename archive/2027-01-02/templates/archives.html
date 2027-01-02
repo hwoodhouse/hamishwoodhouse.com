@@ -1,0 +1,25 @@
+{%- extends "base.html" -%}
+
+{% block title %}All Posts — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<section class="archives-card">
+  <hr>
+  <h1>All Posts</h1>
+  <p class="archive-heading">Complete index</p>
+
+  <ul class="post-list">
+    {% for article in dates %}
+    <li class="post-item route-post">
+      <span class="post-date">{{ article.locale_date }}</span>
+      <div class="post-content">
+        <a href="{{ SITEURL }}/{{ article.url }}" class="post-title">{{ article.title }}</a>
+        {% if article.summary %}<p class="post-summary">{{ article.summary | striptags | truncate(120) }}</p>{% endif %}
+      </div>
+    </li>
+    {% else %}
+    <li class="no-posts">No posts found.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

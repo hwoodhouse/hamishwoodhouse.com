@@ -1,0 +1,33 @@
+{%- extends "base.html" -%}
+
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary | striptags | truncate(150) }}{% endblock %}
+
+{% block content %}
+<article class="article-wrapper">
+  <header class="article-meta">
+    <h1>{{ article.title }}</h1>
+    <div class="meta-row">
+      <span>Date: {{ article.locale_date }}</span>
+      {% if article.tags %}
+      <span>Tags: {{ article.tags | join(', ') }}</span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="article-body">
+    {{ article.content }}
+  </div>
+  <footer class="article-footer">
+    <nav class="post-nav">
+      {% if article.next_article %}
+      <a href="{{ SITEURL }}/{{ article.next_article.url }}">&larr; Previous: {{ article.next_article.title }}</a>
+      {% endif %}
+      {% if article.prev_article %}
+      <a href="{{ SITEURL }}/{{ article.prev_article.url }}">Next: {{ article.prev_article.title }} &rarr;</a>
+      {% endif %}
+      <a href="{{ SITEURL }}/posts/">All Posts</a>
+      <a href="{{ SITEURL }}/">Home</a>
+    </nav>
+  </footer>
+</article>
+{% endblock %}

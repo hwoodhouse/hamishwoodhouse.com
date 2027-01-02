@@ -4,34 +4,31 @@
 
 {% block content %}
 <div class="home-grid">
-  <div class="intro-cell">
-    <section class="home-section">
-      <div class="section-label">Introduction</div>
-      <div class="home-intro">
-        {% for p in pages if p.slug == 'about' %}
-          {{ p.content }}
-        {% endfor %}
-      </div>
-    </section>
-  </div>
+  <section class="home-section">
+    <div class="home-intro">
+      {% for p in pages if p.slug == 'about' %}
+        {{ p.content }}
+      {% endfor %}
+    </div>
+  </section>
 
-  <div class="post-cell">
-    <section class="home-section">
-      <div class="section-label">Post Index</div>
-      <ul class="post-list">
-        {% for article in dates %}
-        <li class="post-item route-post">
-          <span class="post-date">{{ article.locale_date }}</span>
-          <div class="post-content">
-            <a href="{{ SITEURL }}/{{ article.url }}" class="post-title">{{ article.title }}</a>
-            {% if article.summary %}<p class="post-summary">{{ article.summary | striptags | truncate(120) }}</p>{% endif %}
-          </div>
-        </li>
-        {% else %}
-        <li class="no-posts">No posts yet.</li>
-        {% endfor %}
-      </ul>
-    </section>
-  </div>
+  <hr class="section-rule">
+
+  <section class="home-section">
+    <div class="section-label">Post Index</div>
+    <ul class="post-list">
+      {% for article in dates %}
+      <li class="post-item route-post">
+        <span class="post-date">{{ article.locale_date }}</span>
+        <div class="post-content">
+          <a href="{{ SITEURL }}/{{ article.url }}" class="post-title">{{ article.title }}</a>
+          {% if article.summary %}<p class="post-summary">{{ article.summary | striptags | truncate(120) }}</p>{% endif %}
+        </div>
+      </li>
+      {% else %}
+      <li class="no-posts">No posts yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
 </div>
 {% endblock %}
